@@ -184,6 +184,89 @@ label.lbl{font-size:13px;font-weight:600;color:var(--muted)}
 .iread{text-align:center;font-style:italic;font-weight:600;color:var(--pri);font-size:15px;line-height:1.5}
 .ari{font-family:var(--ar);font-size:1.18em;unicode-bidi:isolate}
 .foot{font-size:11.5px;color:var(--muted);text-align:center;margin-top:20px;line-height:1.5}
+/* ---- shared ---- */
+.hscroll{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 6px;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.pillb{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 13px;font-weight:600;font-size:13.5px;white-space:nowrap}
+.pillb.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.pillb .ar{font-family:var(--ar);font-size:16px}
+/* ---- duas ---- */
+.dua{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px;box-shadow:var(--shadow)}
+.dua .when{font-size:13px;color:var(--gold);font-weight:600;margin-bottom:4px}
+.dua .iar{font-size:26px}
+.namechip{display:inline-flex;align-items:center;gap:6px;background:var(--soft);color:var(--pri);border-radius:99px;padding:5px 6px 5px 11px;font-size:13.5px;font-weight:600;margin:3px}
+.namechip button{border:0;background:rgba(0,0,0,.08);width:20px;height:20px;border-radius:50%;font-size:12px;line-height:1}
+.remember{background:var(--gold-soft);border-radius:12px;padding:9px 12px;font-size:13.5px;margin:0 0 12px}
+/* ---- tasbih ---- */
+.tasb{text-align:center}
+.ringwrap{position:relative;max-width:340px;margin:0 auto;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.ringwrap svg{width:100%;height:auto;display:block}
+.ringwrap:active .ringcore{transform:scale(.985)}
+#beads{transition:transform .32s cubic-bezier(.3,1.4,.6,1)}
+.bead{transition:opacity .2s}
+.bead.done{opacity:.55}
+.bead.cur{filter:drop-shadow(0 0 4px #fff8)}
+.tcenter{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:58%;pointer-events:none}
+.tcount{font-size:46px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.ttarget{font-size:13px;color:var(--muted);font-weight:600}
+.tdhikr{font-family:var(--ar);font-size:23px;color:var(--pri);line-height:1.7;margin-top:4px}
+.tmean{font-size:12px;color:var(--muted);line-height:1.35}
+.ringwrap.burst .tcount{animation:burst .6s ease}
+@keyframes burst{40%{transform:scale(1.35);color:var(--gold)}}
+.swatch{width:30px;height:30px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);flex:none}
+.swatch.on{box-shadow:0 0 0 3px var(--gold)}
+/* ---- stories ---- */
+.storycard{display:block;width:100%;text-align:left;border:0;border-radius:20px;overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow);background:var(--card);padding:0}
+.storycard .thumb{height:140px;position:relative;overflow:hidden}
+.storycard .thumb svg{width:100%;height:100%}
+.storycard .thumb .ov{position:absolute;inset:auto 0 0 0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff}
+.storycard .thumb .ov b{font-size:17px;display:block}
+.storycard .meta{padding:10px 14px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stage{border-radius:18px;overflow:hidden;position:relative;aspect-ratio:16/10;background:#000;box-shadow:var(--shadow)}
+.stage svg{width:100%;height:100%;display:block}
+.stage .scnum{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px}
+.caption{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;font-size:16.5px;line-height:1.6;min-height:96px}
+.caption .fr2{color:var(--muted);font-size:14px;font-style:italic;margin-top:6px}
+.caption .qref{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--gold);background:var(--gold-soft);padding:3px 8px;border-radius:8px}
+.player{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 10px}
+.player .pbtn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px}
+.player .pbtn.big{width:62px;height:62px;background:var(--pri);color:#fff;border-color:var(--pri);font-size:22px}
+.sdots{display:flex;gap:6px;justify-content:center;margin-bottom:12px}
+.sdots i{width:22px;height:5px;border-radius:9px;background:var(--line)}
+.sdots i.on{background:var(--gold)}.sdots i.done{background:var(--pri)}
+/* ---- scene animations ---- */
+.scene *{transform-box:fill-box}
+.tw{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
+.bob{animation:bob 3.2s ease-in-out infinite;transform-origin:center}@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+.toss{animation:toss 2.2s ease-in-out infinite;transform-origin:center bottom}@keyframes toss{0%,100%{transform:rotate(-10deg) translateY(0)}50%{transform:rotate(9deg) translateY(-10px)}}
+.waves{animation:waves 6s linear infinite}.waves2{animation:waves 5s linear infinite reverse}@keyframes waves{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.rain{animation:rain .7s linear infinite}@keyframes rain{from{transform:translate(0,-40px)}to{transform:translate(-10px,40px)}}
+.rise{animation:rise 6s ease-out forwards;transform-origin:center bottom}@keyframes rise{from{transform:translateY(60px)}to{transform:translateY(0)}}
+.sink{animation:sink 6s ease-out forwards}@keyframes sink{from{transform:translateY(-40px)}to{transform:translateY(30px)}}
+.flash{animation:flash 4s linear infinite}.flash rect{animation:flashr 4s linear infinite}@keyframes flashr{0%,88%,100%{opacity:0}90%{opacity:.55}93%{opacity:.1}95%{opacity:.4}}
+path.flash{animation:flashp 4s linear infinite}@keyframes flashp{0%,88%,100%{opacity:0}90%,95%{opacity:1}}
+.flick{animation:flick .6s ease-in-out infinite alternate;transform-origin:center bottom}@keyframes flick{from{transform:scaleY(.9) scaleX(1.04)}to{transform:scaleY(1.08) scaleX(.95)}}
+.fadeout{animation:fadeout 1.6s ease-in 2.6s forwards}@keyframes fadeout{to{opacity:0;transform:scale(.6)}}
+.garden{opacity:0;animation:fadein 1.8s ease 2.8s forwards}@keyframes fadein{to{opacity:1}}
+.bloom{transform:scale(0);animation:bloom .9s cubic-bezier(.3,1.6,.6,1) forwards}@keyframes bloom{to{transform:scale(1)}}
+.build{opacity:0;animation:build .6s ease forwards}@keyframes build{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.bow{animation:bow 3.4s ease-in-out infinite;transform-origin:center}@keyframes bow{50%{transform:translateY(5px) scale(.96)}}
+.fly{animation:fly 12s linear infinite}@keyframes fly{from{transform:translateX(-60px)}to{transform:translateX(460px)}}
+.drift{animation:drift 12s linear infinite}@keyframes drift{from{transform:translateX(-80px)}to{transform:translateX(440px)}}
+.splitL{animation:splitL 2.6s cubic-bezier(.6,0,.3,1) 1s forwards}@keyframes splitL{to{transform:translateX(-118px)}}
+.splitR{animation:splitR 2.6s cubic-bezier(.6,0,.3,1) 1s forwards}@keyframes splitR{to{transform:translateX(118px)}}
+.swim{animation:swim 7s ease-in-out infinite}@keyframes swim{0%,100%{transform:translate(-20px,0)}50%{transform:translate(40px,-8px)}}
+.bubble{animation:bubble 5s linear infinite}@keyframes bubble{from{transform:translateY(0);opacity:.6}to{transform:translateY(-250px);opacity:0}}
+.pulse{animation:pulse 3s ease-in-out infinite;transform-origin:center}@keyframes pulse{50%{transform:scale(1.12);opacity:.8}}
+.grow{transform:scaleY(0);animation:grow 3s ease-out .6s forwards}@keyframes grow{to{transform:scaleY(1)}}
+.rays{animation:rays 18s linear infinite}@keyframes rays{to{transform:rotate(360deg)}}
+.textin{opacity:0;animation:fadein 1.4s ease forwards}
+.seq1{animation:seq 9s ease-in-out infinite}.seq2{opacity:0;animation:seq 9s ease-in-out 3s infinite}.seq3{opacity:0;animation:seq 9s ease-in-out 6s infinite}@keyframes seq{0%{opacity:0}8%,30%{opacity:1}38%,100%{opacity:0}}
+.sway{animation:sway 3s ease-in-out infinite alternate;transform-origin:center bottom}@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.clouds{animation:waves 20s linear infinite}
+@media (prefers-reduced-motion:reduce){.scene *{animation-duration:0s!important;animation-delay:0s!important}}
+
+button,.ringwrap{touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -197,11 +280,11 @@ label.lbl{font-size:13px;font-weight:600;color:var(--muted)}
 <div class="recbar hidden" id="recbar"><span class="pulse"></span><b id="reclabel">Recording…</b><span id="rectime">0:00</span><button data-act="stoprec">Stop</button></div>
 <nav class="tabs" id="tabs">
   <button data-act="nav" data-v="today"><span class="i">☀︎</span>Today</button>
-  <button data-act="nav" data-v="book"><span class="i" style="font-family:var(--ar)">أب</span>Method</button>
-  <button data-act="nav" data-v="learn"><span class="i">📖</span>Coran</button>
-  <button data-act="nav" data-v="quiz"><span class="i">✦</span>Quiz</button>
-  <button data-act="nav" data-v="recs"><span class="i">🎙</span>Record</button>
-  <button data-act="nav" data-v="progress"><span class="i">▦</span>Progress</button>
+  <button data-act="nav" data-v="book"><span class="i" style="font-family:var(--ar)">أب</span>Learn</button>
+  <button data-act="nav" data-v="duas"><span class="i">🤲</span>Duas</button>
+  <button data-act="nav" data-v="tasbih"><span class="i">📿</span>Tasbih</button>
+  <button data-act="nav" data-v="stories"><span class="i">🎬</span>Stories</button>
+  <button data-act="nav" data-v="more"><span class="i">☰</span>More</button>
 </nav>
 <div class="modal hidden" id="modal"><div class="sheet"><button class="x" data-act="close" aria-label="Close">×</button><div id="mbody"></div></div></div>
 <div class="toast" id="toast"></div>
@@ -430,7 +513,7 @@ const today=()=>dkey(new Date());
 const SU=n=>SURAHS.find(s=>s.n===n);
 const TOTAL_AYAT=SURAHS.reduce((t,s)=>t+s.ayat.length,0);
 const STLBL=["New","Learning","Reviewing","Mastered"];
-const DEF={settings:{lang:'both',order:'ltr',tr:true,pron:'letter',goal:10,rate:1,name:''},ayah:{},words:{},days:{},quiz:{t:0,c:0},last:null,book:{},prayer:null};
+const DEF={settings:{lang:'both',order:'ltr',tr:true,pron:'letter',goal:10,rate:1,name:''},ayah:{},words:{},days:{},quiz:{t:0,c:0},last:null,book:{},prayer:null,names:[],favs:[],stories:{},tasbih:null};
 let S;
 function load(){let o=null;try{o=JSON.parse(localStorage.getItem('mdc_v1'))}catch(e){}S=Object.assign(JSON.parse(JSON.stringify(DEF)),o||{});S.settings=Object.assign({},DEF.settings,(o&&o.settings)||{});}
 function save(){try{localStorage.setItem('mdc_v1',JSON.stringify(S))}catch(e){}}
@@ -467,7 +550,7 @@ function pron(word,mid){
    if(i===0)t=mid?'—':(nc[0]==='ل')?'a':'i';
    else if(pc.includes(FF))t='—';
    else if(i===n-1&&pc[0]==='و')t='—';
-   else if(nc&&(nc.includes(SK)||(nc[0]==='ل'&&nc.length===1)||(i===1&&'وفبلك'.includes(pc[0])&&nc.includes(SH))))t='—';
+   else if(nc&&(nc.includes(SK)||(nc[0]==='ل'&&nc.length===1)||(i===1&&'وفبلك'.includes(pc[0])&&nc[0]==='ل'&&nc.includes(SH))))t='—';
    else t='a';
   }
   else if(b==='آ')t=i===0?'aa':'ʾaa';
@@ -693,6 +776,308 @@ async function prayerSave(){const D=prayDraft;
    savePrayer({name:T('My location','Ma position')+` (${la.toFixed(2)}, ${lo.toFixed(2)})`,lat:la,lon:lo,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,method:m})},
    ()=>toast(T('Location permission denied','Autorisation de position refusée')),{timeout:15000})}}
 
+/* ================= DUAS ================= */
+// {id, cat, ar, en, fr, ref, when:[en,fr], s, a (Quran audio), alt:{ar,en,fr} (feminine form)}
+const DUA_CATS=[["deceased","🕊️","Those who passed away","Nos défunts"],["children","👶","Our children","Nos enfants"],["family","💞","Our loved ones","Nos proches"],["self","🤲","Ourselves","Nous-mêmes"]];
+const DUAS=[
+{id:"d1",cat:"deceased",ar:"إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ",en:"Indeed we belong to Allah, and to Him we will return.",fr:"Nous appartenons à Allah, et c’est vers Lui que nous retournerons.",ref:"Al-Baqarah 2:156",s:2,a:156,when:["When you hear of a death or face any loss.","À l’annonce d’un décès ou face à toute perte."]},
+{id:"d2",cat:"deceased",ar:"اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ وَأَكْرِمْ نُزُلَهُ وَوَسِّعْ مُدْخَلَهُ",en:"O Allah, forgive him and have mercy on him, give him peace and pardon him, honour his arrival and make his resting place spacious.",fr:"Ô Allah, pardonne-lui et fais-lui miséricorde, accorde-lui le salut et efface ses fautes ; honore son accueil et élargis sa demeure.",
+ alt:{ar:"اللَّهُمَّ اغْفِرْ لَهَا وَارْحَمْهَا وَعَافِهَا وَاعْفُ عَنْهَا وَأَكْرِمْ نُزُلَهَا وَوَسِّعْ مُدْخَلَهَا",en:"O Allah, forgive her and have mercy on her, give her peace and pardon her, honour her arrival and make her resting place spacious.",fr:"Ô Allah, pardonne-lui et fais-lui miséricorde, accorde-lui le salut et efface ses fautes ; honore son accueil et élargis sa demeure."},
+ ref:"Ḥadīth · Muslim (funeral prayer)",when:["For a believer who has passed away — the Prophet ﷺ said it in the funeral prayer.","Pour un croyant décédé — le Prophète ﷺ la disait lors de la prière funéraire."]},
+{id:"d3",cat:"deceased",ar:"رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",en:"My Lord, have mercy on them as they raised me when I was small.",fr:"Seigneur, fais-leur miséricorde comme ils m’ont élevé tout petit.",ref:"Al-Isrāʾ 17:24",s:17,a:24,when:["For your parents — living or passed away.","Pour vos parents — vivants ou décédés."]},
+{id:"d4",cat:"deceased",ar:"رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ",en:"Our Lord, forgive us and our brothers and sisters who went before us in faith.",fr:"Seigneur, pardonne-nous, ainsi qu’à nos frères et sœurs qui nous ont précédés dans la foi.",ref:"Al-Ḥashr 59:10",s:59,a:10,when:["For all the believers who passed away before us.","Pour tous les croyants partis avant nous."]},
+{id:"c1",cat:"children",ar:"رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",en:"Our Lord, let our spouses and children be the comfort of our eyes, and make us an example for the God-conscious.",fr:"Seigneur, fais de nos conjoints et de nos enfants la joie de nos yeux, et fais de nous un exemple pour les pieux.",ref:"Al-Furqān 25:74",s:25,a:74,when:["For your family and children, every day.","Pour votre famille et vos enfants, chaque jour."]},
+{id:"c2",cat:"children",ar:"رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ",en:"My Lord, make me steadfast in prayer, and my children too. Our Lord, accept my prayer.",fr:"Seigneur, fais que j’accomplisse assidûment la prière, ainsi que mes enfants. Seigneur, exauce ma prière.",ref:"Ibrāhīm 14:40",s:14,a:40,when:["That your children love and keep the prayer.","Pour que vos enfants aiment et gardent la prière."]},
+{id:"c3",cat:"children",ar:"وَأَصْلِحْ لِي فِي ذُرِّيَّتِي إِنِّي تُبْتُ إِلَيْكَ وَإِنِّي مِنَ الْمُسْلِمِينَ",en:"And make my children righteous. I turn to You in repentance, and I am one of those who submit to You.",fr:"Et rends mes enfants vertueux. Je me repens à Toi, et je suis du nombre des soumis.",ref:"Al-Aḥqāf 46:15",s:46,a:15,when:["For the goodness and guidance of your children.","Pour la piété et la bonne guidée de vos enfants."]},
+{id:"c4",cat:"children",ar:"رَبِّ هَبْ لِي مِن لَّدُنكَ ذُرِّيَّةً طَيِّبَةً إِنَّكَ سَمِيعُ الدُّعَاءِ",en:"My Lord, grant me from Yourself good offspring. You hear every prayer.",fr:"Seigneur, accorde-moi de Ta part une bonne descendance. Tu entends toute prière.",ref:"Āl ʿImrān 3:38",s:3,a:38,when:["Hoping for children, or for their goodness — the prayer of Zakariyyā.","Pour avoir des enfants, ou pour leur bien — la prière de Zakariyyā."]},
+{id:"c5",cat:"children",ar:"أُعِيذُكَ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ",en:"I place you under the protection of Allah’s perfect words, from every devil and harmful creature, and from every evil eye.",fr:"Je te place sous la protection des paroles parfaites d’Allah contre tout diable, toute bête nuisible et tout mauvais œil.",ref:"Ḥadīth · al-Bukhārī",when:["Protection for a child — the Prophet ﷺ said it over his grandsons al-Ḥasan and al-Ḥusayn (for two children: أُعِيذُكُمَا).","Protection d’un enfant — le Prophète ﷺ la disait sur ses petits-fils al-Ḥasan et al-Ḥusayn (pour deux enfants : أُعِيذُكُمَا)."]},
+{id:"l1",cat:"family",ar:"رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِمَن دَخَلَ بَيْتِيَ مُؤْمِنًا وَلِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ",en:"My Lord, forgive me and my parents, whoever enters my home as a believer, and all believing men and women.",fr:"Seigneur, pardonne-moi ainsi qu’à mes parents, à quiconque entre dans ma maison en croyant, et aux croyants et croyantes.",ref:"Nūḥ 71:28",s:71,a:28,when:["For your household and everyone you love.","Pour votre foyer et tous ceux que vous aimez."]},
+{id:"l2",cat:"family",ar:"أَذْهِبِ الْبَأْسَ رَبَّ النَّاسِ اشْفِ وَأَنْتَ الشَّافِي لَا شِفَاءَ إِلَّا شِفَاؤُكَ شِفَاءً لَا يُغَادِرُ سَقَمًا",en:"Remove the harm, Lord of mankind. Heal, for You are the Healer; there is no healing but Yours — a healing that leaves no illness behind.",fr:"Éloigne le mal, Seigneur des hommes. Guéris, car Tu es Celui qui guérit ; il n’y a de guérison que la Tienne — une guérison qui ne laisse aucune maladie.",ref:"Ḥadīth · al-Bukhārī & Muslim",when:["For a loved one who is ill — the Prophet ﷺ would wipe with his right hand while saying it.","Pour un proche malade — le Prophète ﷺ passait sa main droite en la disant."]},
+{id:"l3",cat:"family",ar:"رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ",en:"Our Lord, forgive me, my parents and the believers on the Day the reckoning takes place.",fr:"Seigneur, pardonne-moi, ainsi qu’à mes parents et aux croyants, le Jour où se dressera le compte.",ref:"Ibrāhīm 14:41",s:14,a:41,when:["For your parents and the whole community.","Pour vos parents et toute la communauté."]},
+{id:"l4",cat:"family",ar:"بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ",en:"May Allah bless you, pour His blessings upon you, and unite you both in goodness.",fr:"Qu’Allah te bénisse, répande Sa bénédiction sur toi et vous unisse dans le bien.",ref:"Ḥadīth · Abū Dāwūd, at-Tirmidhī",when:["For newlyweds — said by the Prophet ﷺ.","Pour de jeunes mariés — dite par le Prophète ﷺ."]},
+{id:"l5",cat:"family",ar:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",en:"Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",fr:"Seigneur, accorde-nous une belle part ici-bas et une belle part dans l’au-delà, et protège-nous du châtiment du Feu.",ref:"Al-Baqarah 2:201",s:2,a:201,when:["The prayer the Prophet ﷺ made most often — for all of us.","La prière que le Prophète ﷺ faisait le plus souvent — pour nous tous."]},
+{id:"s1",cat:"self",ar:"رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي",en:"My Lord, open my heart for me and make my task easy for me.",fr:"Seigneur, ouvre-moi ma poitrine et facilite-moi ma tâche.",ref:"Ṭā-Hā 20:25–26",s:20,a:25,a2:26,when:["Before studying, working or any challenge — the prayer of Mūsā.","Avant d’étudier, de travailler ou toute épreuve — la prière de Mūsā."]},
+{id:"s2",cat:"self",ar:"رَبِّ زِدْنِي عِلْمًا",en:"My Lord, increase me in knowledge.",fr:"Seigneur, accroît ma science.",ref:"Ṭā-Hā 20:114",s:20,a:114,when:["Before every lesson.","Avant chaque leçon."]},
+{id:"s3",cat:"self",ar:"رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً إِنَّكَ أَنتَ الْوَهَّابُ",en:"Our Lord, do not let our hearts turn away after You have guided us, and grant us mercy from Yourself. You are the Giver.",fr:"Seigneur, ne laisse pas dévier nos cœurs après nous avoir guidés, et accorde-nous Ta miséricorde. C’est Toi le Donateur.",ref:"Āl ʿImrān 3:8",s:3,a:8,when:["To stay firm in faith.","Pour rester ferme dans la foi."]},
+{id:"s4",cat:"self",ar:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى",en:"O Allah, I ask You for guidance, God-consciousness, purity and contentment.",fr:"Ô Allah, je Te demande la guidée, la piété, la pureté et la suffisance.",ref:"Ḥadīth · Muslim",when:["A complete prayer for your life.","Une prière complète pour votre vie."]},
+{id:"s5",cat:"self",ar:"اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",en:"O Allah, help me to remember You, to thank You and to worship You well.",fr:"Ô Allah, aide-moi à T’évoquer, à Te remercier et à bien T’adorer.",ref:"Ḥadīth · Abū Dāwūd, an-Nasāʾī",when:["After each prayer — the Prophet ﷺ taught it to Muʿādh out of love.","Après chaque prière — le Prophète ﷺ l’enseigna à Muʿādh par amour."]},
+{id:"s6",cat:"self",ar:"لَا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ",en:"There is no god but You. Glory be to You! I have been among the wrongdoers.",fr:"Il n’y a de divinité que Toi. Gloire à Toi ! J’ai été parmi les injustes.",ref:"Al-Anbiyāʾ 21:87",s:21,a:87,when:["In distress or sadness — the prayer of Yūnus inside the whale.","Dans la détresse ou la tristesse — la prière de Yūnus dans la baleine."]},
+{id:"s7",cat:"self",ar:"رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ",en:"My Lord, forgive me and accept my repentance. You are the Accepter of repentance, the Most Merciful.",fr:"Seigneur, pardonne-moi et accepte mon repentir. C’est Toi qui accueilles le repentir, le Très Miséricordieux.",ref:"Ḥadīth · Abū Dāwūd, at-Tirmidhī",when:["The Prophet ﷺ would say it 100 times in one sitting.","Le Prophète ﷺ la disait 100 fois en une seule assise."]}
+];
+
+/* ================= TASBIH ================= */
+const DHIKR=[
+{id:"after",n:["After prayer (33 · 33 · 33 + 1)","Après la prière (33 · 33 · 33 + 1)"],seq:[0,1,2]},
+{id:"subhan",ar:"سُبْحَانَ اللَّهِ",en:"Glory be to Allah",fr:"Gloire à Allah",target:33},
+{id:"hamd",ar:"الْحَمْدُ لِلَّهِ",en:"All praise is for Allah",fr:"Louange à Allah",target:33},
+{id:"akbar",ar:"اللَّهُ أَكْبَرُ",en:"Allah is the Greatest",fr:"Allah est le Plus Grand",target:33},
+{id:"tahlil",ar:"لَا إِلَٰهَ إِلَّا اللَّهُ",en:"There is no god but Allah",fr:"Il n’y a de divinité qu’Allah",target:99},
+{id:"istighfar",ar:"أَسْتَغْفِرُ اللَّهَ",en:"I seek Allah’s forgiveness",fr:"Je demande pardon à Allah",target:99},
+{id:"salawat",ar:"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ",en:"O Allah, send blessings upon Muhammad",fr:"Ô Allah, prie sur Muhammad",target:99},
+{id:"bihamdihi",ar:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",en:"Glory be to Allah and praise be to Him",fr:"Gloire et louange à Allah",target:99},
+{id:"names",n:["The 99 Names of Allah","Les 99 Noms d’Allah"],target:99}
+];
+const SEAL={ar:"لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",en:"There is no god but Allah alone, without partner. His is the dominion and His is the praise, and He has power over all things.",fr:"Il n’y a de divinité qu’Allah, seul, sans associé. À Lui la royauté, à Lui la louange, et Il est capable de toute chose.",ref:"Ḥadīth · Muslim — completes the hundred after the prayer"};
+const NAMES=[["الرَّحْمَٰنُ","ar-Raḥmān","The Most Gracious","Le Tout Miséricordieux"],["الرَّحِيمُ","ar-Raḥīm","The Most Merciful","Le Très Miséricordieux"],["الْمَلِكُ","al-Malik","The King","Le Souverain"],["الْقُدُّوسُ","al-Quddūs","The Most Holy","Le Pur"],["السَّلَامُ","as-Salām","The Source of Peace","La Paix"],["الْمُؤْمِنُ","al-Muʾmin","The Giver of Security","Celui qui accorde la sécurité"],["الْمُهَيْمِنُ","al-Muhaymin","The Guardian","Le Préservateur"],["الْعَزِيزُ","al-ʿAzīz","The Almighty","Le Tout-Puissant"],["الْجَبَّارُ","al-Jabbār","The Compeller","Le Contraignant"],["الْمُتَكَبِّرُ","al-Mutakabbir","The Supreme","Le Suprême"],
+["الْخَالِقُ","al-Khāliq","The Creator","Le Créateur"],["الْبَارِئُ","al-Bāriʾ","The Maker","Le Producteur"],["الْمُصَوِّرُ","al-Muṣawwir","The Fashioner","Le Formateur"],["الْغَفَّارُ","al-Ghaffār","The Ever-Forgiving","Celui qui pardonne sans cesse"],["الْقَهَّارُ","al-Qahhār","The Subduer","Le Dominateur"],["الْوَهَّابُ","al-Wahhāb","The Bestower","Le Donateur"],["الرَّزَّاقُ","ar-Razzāq","The Provider","Le Pourvoyeur"],["الْفَتَّاحُ","al-Fattāḥ","The Opener","Celui qui ouvre"],["الْعَلِيمُ","al-ʿAlīm","The All-Knowing","L’Omniscient"],["الْقَابِضُ","al-Qābiḍ","The Withholder","Celui qui restreint"],
+["الْبَاسِطُ","al-Bāsiṭ","The Extender","Celui qui étend"],["الْخَافِضُ","al-Khāfiḍ","The Abaser","Celui qui abaisse"],["الرَّافِعُ","ar-Rāfiʿ","The Exalter","Celui qui élève"],["الْمُعِزُّ","al-Muʿizz","The Giver of Honour","Celui qui honore"],["الْمُذِلُّ","al-Mudhill","The Humiliator","Celui qui humilie"],["السَّمِيعُ","as-Samīʿ","The All-Hearing","Celui qui entend tout"],["الْبَصِيرُ","al-Baṣīr","The All-Seeing","Celui qui voit tout"],["الْحَكَمُ","al-Ḥakam","The Judge","Le Juge"],["الْعَدْلُ","al-ʿAdl","The Just","Le Juste"],["اللَّطِيفُ","al-Laṭīf","The Gentle","Le Doux"],
+["الْخَبِيرُ","al-Khabīr","The All-Aware","Le Parfaitement Informé"],["الْحَلِيمُ","al-Ḥalīm","The Forbearing","Le Longanime"],["الْعَظِيمُ","al-ʿAẓīm","The Magnificent","L’Immense"],["الْغَفُورُ","al-Ghafūr","The Forgiving","Le Pardonneur"],["الشَّكُورُ","ash-Shakūr","The Appreciative","Le Reconnaissant"],["الْعَلِيُّ","al-ʿAliyy","The Most High","Le Très-Haut"],["الْكَبِيرُ","al-Kabīr","The Most Great","Le Grand"],["الْحَفِيظُ","al-Ḥafīẓ","The Preserver","Le Gardien"],["الْمُقِيتُ","al-Muqīt","The Nourisher","Le Nourricier"],["الْحَسِيبُ","al-Ḥasīb","The Reckoner","Celui qui suffit"],
+["الْجَلِيلُ","al-Jalīl","The Majestic","Le Majestueux"],["الْكَرِيمُ","al-Karīm","The Generous","Le Généreux"],["الرَّقِيبُ","ar-Raqīb","The Watchful","Le Vigilant"],["الْمُجِيبُ","al-Mujīb","The Responsive","Celui qui exauce"],["الْوَاسِعُ","al-Wāsiʿ","The All-Encompassing","Le Vaste"],["الْحَكِيمُ","al-Ḥakīm","The Wise","Le Sage"],["الْوَدُودُ","al-Wadūd","The Loving","Le Bienveillant"],["الْمَجِيدُ","al-Majīd","The Glorious","Le Glorieux"],["الْبَاعِثُ","al-Bāʿith","The Resurrector","Celui qui ressuscite"],["الشَّهِيدُ","ash-Shahīd","The Witness","Le Témoin"],
+["الْحَقُّ","al-Ḥaqq","The Truth","La Vérité"],["الْوَكِيلُ","al-Wakīl","The Trustee","Le Garant"],["الْقَوِيُّ","al-Qawiyy","The Strong","Le Fort"],["الْمَتِينُ","al-Matīn","The Firm","L’Inébranlable"],["الْوَلِيُّ","al-Waliyy","The Protecting Friend","Le Protecteur"],["الْحَمِيدُ","al-Ḥamīd","The Praiseworthy","Le Digne de louange"],["الْمُحْصِي","al-Muḥṣī","The Counter of All","Celui qui dénombre tout"],["الْمُبْدِئُ","al-Mubdiʾ","The Originator","Celui qui commence"],["الْمُعِيدُ","al-Muʿīd","The Restorer","Celui qui recommence"],["الْمُحْيِي","al-Muḥyī","The Giver of Life","Celui qui donne la vie"],
+["الْمُمِيتُ","al-Mumīt","The Taker of Life","Celui qui donne la mort"],["الْحَيُّ","al-Ḥayy","The Ever-Living","Le Vivant"],["الْقَيُّومُ","al-Qayyūm","The Self-Sustaining","Celui qui subsiste par Lui-même"],["الْوَاجِدُ","al-Wājid","The Finder","Celui qui trouve"],["الْمَاجِدُ","al-Mājid","The Noble","Le Noble"],["الْوَاحِدُ","al-Wāḥid","The One","L’Unique"],["الْأَحَدُ","al-Aḥad","The Only One","L’Un"],["الصَّمَدُ","aṣ-Ṣamad","The Eternal Refuge","Le Soutien universel"],["الْقَادِرُ","al-Qādir","The Able","Le Capable"],["الْمُقْتَدِرُ","al-Muqtadir","The All-Powerful","Le Détenteur de la toute-puissance"],
+["الْمُقَدِّمُ","al-Muqaddim","The Expediter","Celui qui fait avancer"],["الْمُؤَخِّرُ","al-Muʾakhkhir","The Delayer","Celui qui retarde"],["الْأَوَّلُ","al-Awwal","The First","Le Premier"],["الْآخِرُ","al-Ākhir","The Last","Le Dernier"],["الظَّاهِرُ","aẓ-Ẓāhir","The Manifest","L’Apparent"],["الْبَاطِنُ","al-Bāṭin","The Hidden","Le Caché"],["الْوَالِي","al-Wālī","The Governor","Le Gouverneur"],["الْمُتَعَالِي","al-Mutaʿālī","The Most Exalted","Le Très-Élevé"],["الْبَرُّ","al-Barr","The Source of Goodness","Le Bienfaisant"],["التَّوَّابُ","at-Tawwāb","The Accepter of Repentance","Celui qui accueille le repentir"],
+["الْمُنْتَقِمُ","al-Muntaqim","The Avenger","Le Vengeur"],["الْعَفُوُّ","al-ʿAfuww","The Pardoner","L’Indulgent"],["الرَّءُوفُ","ar-Raʾūf","The Most Kind","Le Compatissant"],["مَالِكُ الْمُلْكِ","Mālik al-Mulk","Owner of All Sovereignty","Le Possesseur du Royaume"],["ذُو الْجَلَالِ وَالْإِكْرَامِ","Dhul-Jalāli wal-Ikrām","Lord of Majesty and Generosity","Le Détenteur de la Majesté et de la Générosité"],["الْمُقْسِطُ","al-Muqsiṭ","The Equitable","L’Équitable"],["الْجَامِعُ","al-Jāmiʿ","The Gatherer","Celui qui rassemble"],["الْغَنِيُّ","al-Ghaniyy","The Self-Sufficient","Le Riche"],["الْمُغْنِي","al-Mughnī","The Enricher","Celui qui enrichit"],["الْمَانِعُ","al-Māniʿ","The Preventer","Celui qui empêche"],
+["الضَّارُّ","aḍ-Ḍārr","The Bringer of Harm","Celui qui afflige"],["النَّافِعُ","an-Nāfiʿ","The Bringer of Benefit","Celui qui accorde le bien"],["النُّورُ","an-Nūr","The Light","La Lumière"],["الْهَادِي","al-Hādī","The Guide","Le Guide"],["الْبَدِيعُ","al-Badīʿ","The Incomparable Originator","L’Inventeur"],["الْبَاقِي","al-Bāqī","The Everlasting","L’Éternel"],["الْوَارِثُ","al-Wārith","The Inheritor","L’Héritier"],["الرَّشِيدُ","ar-Rashīd","The Guide to the Right Path","Le Guide vers la droiture"],["الصَّبُورُ","aṣ-Ṣabūr","The Patient","Le Patient"]];
+
+/* ================= PROPHET STORIES ================= */
+// scene: visual id; k = kids [en,fr]; g = grown-ups [en,fr]
+const STORIES=[
+{id:"nuh",ar:"نُوحٌ عَلَيْهِ السَّلَامُ",name:["Prophet Nūḥ (Noah)","Le prophète Nūḥ (Noé)"],sub:["The great ship","Le grand navire"],color:"#2a4f80",
+ scenes:[
+ {v:"village",k:["Long ago, Prophet Nūḥ, peace be upon him, called his people to worship Allah alone. He spoke to them kindly, day and night, for many, many years.","Il y a très longtemps, le prophète Nūḥ, paix sur lui, appelait son peuple à adorer Allah seul. Il leur parlait avec douceur, jour et nuit, pendant de très nombreuses années."],
+  g:["Nūḥ called his people to worship Allah alone for nine hundred and fifty years, in public and in private. Only a few believed.","Nūḥ appela son peuple à adorer Allah seul pendant neuf cent cinquante ans, en public comme en privé. Seuls quelques-uns crurent."],r:"29:14 · 71:5–9"},
+ {v:"arkbuild",k:["Allah told Nūḥ to build a very big ship. Some people laughed at him, but Nūḥ kept building, with patience.","Allah ordonna à Nūḥ de construire un très grand navire. Certains se moquaient de lui, mais Nūḥ continuait, avec patience."],
+  g:["Allah commanded: build the Ark under Our eyes and Our inspiration. Whenever the chiefs passed by, they mocked him — and he answered that they would soon know.","Allah ordonna : construis l’Arche sous Nos yeux et selon Notre révélation. Chaque fois que les notables passaient, ils se moquaient de lui — il répondait qu’ils sauraient bientôt."],r:"11:37–39"},
+ {v:"flood",k:["Then rain poured from the sky and water rushed out of the earth. Nūḥ, the believers and pairs of animals went into the ship.","Puis la pluie tomba du ciel et l’eau jaillit de la terre. Nūḥ, les croyants et des couples d’animaux montèrent dans le navire."],
+  g:["The gates of the sky opened with pouring water, and the earth burst with springs. He carried a pair of every kind and the believers, saying: In the name of Allah it sails and it anchors.","Les portes du ciel s’ouvrirent sur une eau torrentielle et la terre fit jaillir des sources. Il embarqua un couple de chaque espèce et les croyants, en disant : Au nom d’Allah sont sa course et son ancrage."],r:"54:11–12 · 11:40–41"},
+ {v:"arkwaves",k:["The ship sailed over waves as tall as mountains. Allah kept everyone inside safe.","Le navire voguait sur des vagues hautes comme des montagnes. Allah protégeait tous ceux qui étaient à bord."],
+  g:["The Ark sailed with them through waves like mountains. Nūḥ called to his son, who refused to board — and was among those who drowned. Faith is not inherited; each soul must choose.","L’Arche voguait au milieu de vagues comme des montagnes. Nūḥ appela son fils, qui refusa d’embarquer et fut parmi les noyés. La foi ne s’hérite pas : chaque âme doit choisir."],r:"11:42–43"},
+ {v:"judi",k:["At last the water went down, and the ship rested on a mountain called al-Jūdī. Everyone stepped out, with peace and blessings.","Enfin l’eau se retira, et le navire se posa sur une montagne appelée al-Jūdī. Tous descendirent, avec paix et bénédictions."],
+  g:["It was said: O earth, swallow your water; O sky, hold back. The Ark came to rest on al-Jūdī, and they descended with peace and blessings from Allah.","Il fut dit : Ô terre, absorbe ton eau ; ô ciel, cesse. L’Arche s’immobilisa sur al-Jūdī, et ils descendirent avec la paix et les bénédictions d’Allah."],r:"11:44 · 11:48"}],
+ lesson:{k:["Be patient and keep doing good, even when others laugh.","Sois patient et continue de faire le bien, même quand les autres se moquent."],g:["Steadfastness in truth — and salvation comes through faith, not family ties.","La constance dans la vérité — et le salut vient de la foi, non des liens familiaux."]},
+ verse:{ar:"وَلَقَدْ تَرَكْنَاهَا آيَةً فَهَلْ مِن مُّدَّكِرٍ",en:"And We left it as a sign. So is there anyone who will remember?",fr:"Et Nous l’avons laissée comme un signe. Y a-t-il quelqu’un pour s’en souvenir ?",ref:"Al-Qamar 54:15",s:54,a:15}},
+{id:"ibrahim",ar:"إِبْرَاهِيمُ عَلَيْهِ السَّلَامُ",name:["Prophet Ibrāhīm (Abraham)","Le prophète Ibrāhīm (Abraham)"],sub:["The fire that became cool","Le feu devenu fraîcheur"],color:"#b0822a",
+ scenes:[
+ {v:"stars",k:["Young Ibrāhīm looked at a star, then the moon, then the sun. They all set and disappear, he thought — they cannot be God. My Lord is the One who made them all!","Le jeune Ibrāhīm regarda une étoile, puis la lune, puis le soleil. Ils se couchent et disparaissent, pensa-t-il — ils ne peuvent pas être Dieu. Mon Seigneur est Celui qui les a tous créés !"],
+  g:["Ibrāhīm reasoned with his people using the star, the moon and the sun that set, then declared: I turn my face to the One who created the heavens and the earth.","Ibrāhīm raisonna avec son peuple à partir de l’étoile, de la lune et du soleil qui se couchent, puis déclara : Je tourne mon visage vers Celui qui a créé les cieux et la terre."],r:"6:76–79"},
+ {v:"idols",k:["His people prayed to statues of stone that could not hear, see or help. Ibrāhīm wanted them to think: why pray to things that cannot even move?","Son peuple priait des statues de pierre qui ne pouvaient ni entendre, ni voir, ni aider. Ibrāhīm voulait les faire réfléchir : pourquoi prier ce qui ne peut même pas bouger ?"],
+  g:["He broke their idols, leaving only the largest, and told them to ask it. They knew the idols could not speak — the truth was clear, yet they turned away in pride.","Il brisa leurs idoles, ne laissant que la plus grande, et leur dit de l’interroger. Ils savaient que les idoles ne parlent pas — la vérité était claire, mais ils se détournèrent par orgueil."],r:"21:57–67"},
+ {v:"fire",k:["Angry, they threw Ibrāhīm into a huge fire. But Allah said: O fire, be cool and safe for Ibrāhīm! And the fire did not hurt him at all.","En colère, ils jetèrent Ibrāhīm dans un immense feu. Mais Allah dit : Ô feu, sois fraîcheur et paix pour Ibrāhīm ! Et le feu ne lui fit aucun mal."],
+  g:["They built a great fire and cast him into it. Allah commanded: O fire, be coolness and safety upon Ibrāhīm. Their plot failed and they were the losers.","Ils allumèrent un grand brasier et l’y jetèrent. Allah ordonna : Ô feu, sois fraîcheur et salut pour Ibrāhīm. Leur ruse échoua et ce sont eux les perdants."],r:"21:68–70"},
+ {v:"kaaba",k:["Later, Ibrāhīm and his son Ismāʿīl built the Kaaba in Makkah, stone by stone, praying: Our Lord, accept this from us!","Plus tard, Ibrāhīm et son fils Ismāʿīl construisirent la Kaaba à La Mecque, pierre après pierre, en priant : Seigneur, accepte cela de nous !"],
+  g:["Ibrāhīm and Ismāʿīl raised the foundations of the House, praying: Our Lord, accept this from us; You are the All-Hearing, the All-Knowing.","Ibrāhīm et Ismāʿīl élevèrent les fondations de la Maison en priant : Seigneur, accepte cela de nous ; Tu es Celui qui entend et sait tout."],r:"2:127"}],
+ lesson:{k:["Think for yourself, and trust Allah — He protects those who believe.","Réfléchis par toi-même et fais confiance à Allah — Il protège les croyants."],g:["Faith built on reflection, and complete trust in Allah when facing the impossible.","Une foi fondée sur la réflexion, et une confiance totale en Allah face à l’impossible."]},
+ verse:{ar:"قُلْنَا يَا نَارُ كُونِي بَرْدًا وَسَلَامًا عَلَىٰ إِبْرَاهِيمَ",en:"We said: O fire, be coolness and safety for Ibrāhīm.",fr:"Nous dîmes : Ô feu, sois fraîcheur et salut pour Ibrāhīm.",ref:"Al-Anbiyāʾ 21:69",s:21,a:69}},
+{id:"yusuf",ar:"يُوسُفُ عَلَيْهِ السَّلَامُ",name:["Prophet Yūsuf (Joseph)","Le prophète Yūsuf (Joseph)"],sub:["The dream that came true","Le rêve devenu réalité"],color:"#6a4597",
+ scenes:[
+ {v:"dream",k:["Young Yūsuf had a wonderful dream: eleven stars, the sun and the moon were bowing to him. His father Yaʿqūb told him to keep it secret.","Le jeune Yūsuf fit un rêve merveilleux : onze étoiles, le soleil et la lune se prosternaient devant lui. Son père Yaʿqūb lui dit de le garder secret."],
+  g:["Yūsuf saw eleven stars, the sun and the moon prostrating to him. His father knew it was a sign of a great future, and warned him not to tell his brothers.","Yūsuf vit onze étoiles, le soleil et la lune se prosterner devant lui. Son père sut que c’était le signe d’un grand avenir et lui conseilla de ne rien dire à ses frères."],r:"12:4–6"},
+ {v:"well",k:["His jealous brothers threw him into a deep well. But Allah was with Yūsuf, and travellers found him and took him to Egypt.","Ses frères jaloux le jetèrent au fond d’un puits. Mais Allah était avec Yūsuf : des voyageurs le trouvèrent et l’emmenèrent en Égypte."],
+  g:["Out of jealousy his brothers cast him into the well. A caravan drew him out and sold him in Egypt for a few coins — yet Allah was preparing his rise.","Par jalousie, ses frères le jetèrent dans le puits. Une caravane l’en sortit et le vendit en Égypte pour quelques pièces — mais Allah préparait son élévation."],r:"12:15–21"},
+ {v:"nile",k:["Yūsuf grew up in Egypt. He was honest and kind, even when life was hard — even when he was put in prison for doing what was right.","Yūsuf grandit en Égypte. Il resta honnête et bon, même quand la vie était dure — même en prison, alors qu’il avait fait ce qui est juste."],
+  g:["Tested in the minister’s house, he chose prison over wrongdoing: My Lord, prison is dearer to me. In prison he invited others to Allah and interpreted dreams.","Éprouvé dans la maison du ministre, il préféra la prison au péché : Seigneur, la prison m’est plus chère. En prison, il appela à Allah et interpréta des rêves."],r:"12:23–42"},
+ {v:"wheat",k:["The king dreamed of seven fat cows and seven thin cows. Yūsuf explained: seven good years, then seven hard years — so save the grain! He was put in charge of the food of Egypt.","Le roi rêva de sept vaches grasses et de sept vaches maigres. Yūsuf expliqua : sept bonnes années, puis sept années difficiles — gardez le grain ! On lui confia les réserves de l’Égypte."],
+  g:["He interpreted the king’s dream and planned for the famine. He was given charge of the storehouses of the land, and saved many lives.","Il interpréta le rêve du roi et prépara la famine. On lui confia les réserves du pays, et il sauva de nombreuses vies."],r:"12:43–56"},
+ {v:"reunion",k:["Years later his family came to Egypt. Yūsuf forgave his brothers and welcomed his parents. The dream came true!","Des années plus tard, sa famille vint en Égypte. Yūsuf pardonna à ses frères et accueillit ses parents. Le rêve s’était réalisé !"],
+  g:["He forgave his brothers: No blame upon you today. His parents came, and the dream of the stars, the sun and the moon was fulfilled.","Il pardonna à ses frères : Aucun reproche contre vous aujourd’hui. Ses parents vinrent, et le rêve des étoiles, du soleil et de la lune se réalisa."],r:"12:92–100"}],
+ lesson:{k:["Be patient, stay honest, and forgive — Allah has a beautiful plan.","Sois patient, reste honnête et pardonne — Allah a un beau projet pour toi."],g:["Patience through trials, integrity under temptation, and the nobility of forgiveness.","La patience dans l’épreuve, l’intégrité face à la tentation et la noblesse du pardon."]},
+ verse:{ar:"لَا تَثْرِيبَ عَلَيْكُمُ الْيَوْمَ يَغْفِرُ اللَّهُ لَكُمْ",en:"No blame upon you today. Allah will forgive you.",fr:"Aucun reproche contre vous aujourd’hui. Qu’Allah vous pardonne.",ref:"Yūsuf 12:92",s:12,a:92}},
+{id:"musa",ar:"مُوسَىٰ عَلَيْهِ السَّلَامُ",name:["Prophet Mūsā (Moses)","Le prophète Mūsā (Moïse)"],sub:["The sea that opened","La mer qui s’ouvrit"],color:"#0f6b5c",
+ scenes:[
+ {v:"basket",k:["When Mūsā was a baby, his mother placed him in a little basket on the river Nile. Allah promised to bring him back to her.","Quand Mūsā était bébé, sa mère le plaça dans un petit panier sur le Nil. Allah lui promit de le lui rendre."],
+  g:["Allah inspired Mūsā’s mother: place him in the river and do not fear — We will return him to you. He was raised in Pharaoh’s own palace and returned to his mother’s arms.","Allah inspira à la mère de Mūsā : confie-le au fleuve et ne crains rien — Nous te le rendrons. Il fut élevé dans le palais même de Pharaon, puis rendu à sa mère."],r:"28:7–13"},
+ {v:"mountainfire",k:["Years later, Mūsā saw a light of fire on a mountain. There, Allah spoke to him and made him a prophet.","Des années plus tard, Mūsā vit un feu sur une montagne. Là, Allah lui parla et fit de lui un prophète."],
+  g:["Near Mount Ṭūr, Mūsā saw a fire. There he was called: I am your Lord. He was given signs and sent to Pharaoh, with his brother Hārūn to help him.","Près du mont Ṭūr, Mūsā vit un feu. Là, il fut appelé : Je suis ton Seigneur. Il reçut des signes et fut envoyé vers Pharaon, avec son frère Hārūn pour l’aider."],r:"20:9–36"},
+ {v:"palace",k:["Mūsā asked Pharaoh to stop hurting the Children of Israel and to believe in Allah. But Pharaoh was proud and said no.","Mūsā demanda à Pharaon de cesser de maltraiter les Enfants d’Israël et de croire en Allah. Mais Pharaon, orgueilleux, refusa."],
+  g:["Pharaoh rejected the clear signs, claimed greatness for himself and oppressed the Children of Israel. Mūsā was commanded to lead them out by night.","Pharaon rejeta les signes évidents, s’attribua la grandeur et opprima les Enfants d’Israël. Mūsā reçut l’ordre de les faire partir de nuit."],r:"20:47–56 · 26:52"},
+ {v:"seapart",k:["At the sea, Pharaoh’s army was coming behind them. Allah told Mūsā to strike the sea with his staff — and the sea split into two walls with a dry path in between!","Au bord de la mer, l’armée de Pharaon arrivait derrière eux. Allah dit à Mūsā de frapper la mer de son bâton — et la mer s’ouvrit en deux murs, avec un chemin sec au milieu !"],
+  g:["When the two groups saw each other, his people cried: we are caught! Mūsā said: No — my Lord is with me; He will guide me. He struck the sea, and it parted, each side like a great mountain.","Quand les deux troupes se virent, son peuple s’écria : nous sommes rattrapés ! Mūsā dit : Non — mon Seigneur est avec moi ; Il me guidera. Il frappa la mer, qui se fendit, chaque partie comme une immense montagne."],r:"26:61–63"},
+ {v:"calmsea",k:["Everyone walked across safely. Allah saved them!","Tous traversèrent en sécurité. Allah les avait sauvés !"],
+  g:["The believers were saved and Pharaoh’s army was drowned. In that is a sign — and your Lord is the Almighty, the Most Merciful.","Les croyants furent sauvés et l’armée de Pharaon engloutie. Il y a là un signe — et ton Seigneur est le Tout-Puissant, le Très Miséricordieux."],r:"26:65–68"}],
+ lesson:{k:["When something feels impossible, remember: Allah is with you.","Quand quelque chose semble impossible, souviens-toi : Allah est avec toi."],g:["Certainty in Allah’s help at the darkest moment, and the end of every tyranny.","La certitude du secours d’Allah au moment le plus sombre, et la fin de toute tyrannie."]},
+ verse:{ar:"قَالَ كَلَّا إِنَّ مَعِيَ رَبِّي سَيَهْدِينِ",en:"He said: No! My Lord is with me; He will guide me.",fr:"Il dit : Non ! Mon Seigneur est avec moi ; Il me guidera.",ref:"Ash-Shuʿarāʾ 26:62",s:26,a:62}},
+{id:"yunus",ar:"يُونُسُ عَلَيْهِ السَّلَامُ",name:["Prophet Yūnus (Jonah)","Le prophète Yūnus (Jonas)"],sub:["Inside the whale","Dans le ventre de la baleine"],color:"#14284a",
+ scenes:[
+ {v:"storm",k:["Prophet Yūnus left his people in anger, before Allah told him to go. He boarded a ship, and a big storm came.","Le prophète Yūnus quitta son peuple en colère, avant qu’Allah ne le lui permette. Il monta sur un bateau, et une grande tempête arriva."],
+  g:["Yūnus left in anger and boarded a laden ship. In the storm, lots were cast to lighten the ship, and he was among those thrown into the sea.","Yūnus partit en colère et monta sur un navire chargé. Dans la tempête, on tira au sort pour l’alléger, et il fut parmi ceux jetés à la mer."],r:"21:87 · 37:139–141"},
+ {v:"whale",k:["A huge whale swallowed Yūnus! Inside it was very dark — the darkness of the night, the sea and the whale.","Une énorme baleine avala Yūnus ! À l’intérieur, il faisait très noir — l’obscurité de la nuit, de la mer et de la baleine."],
+  g:["The great fish swallowed him while he blamed himself. He was in layers of darkness — and there, he turned to his Lord.","Le grand poisson l’avala alors qu’il se blâmait lui-même. Il était dans des couches de ténèbres — et là, il se tourna vers son Seigneur."],r:"37:142"},
+ {v:"glow",k:["Yūnus prayed: Lā ilāha illā anta, subḥānaka, innī kuntu mina ẓ-ẓālimīn. Allah heard him!","Yūnus pria : Lā ilāha illā anta, subḥānaka, innī kuntu mina ẓ-ẓālimīn. Allah l’entendit !"],
+  g:["He called out in the darkness: There is no god but You, glory be to You, I was among the wrongdoers. We answered him and saved him from distress — and so We save the believers.","Il appela dans les ténèbres : Il n’y a de divinité que Toi, gloire à Toi, j’ai été parmi les injustes. Nous l’exauçâmes et le sauvâmes de l’angoisse — ainsi sauvons-Nous les croyants."],r:"21:87–88"},
+ {v:"shore",k:["The whale left Yūnus on the beach. Allah made a plant grow over him to give him shade until he was strong again.","La baleine déposa Yūnus sur la plage. Allah fit pousser une plante au-dessus de lui pour lui donner de l’ombre jusqu’à ce qu’il reprenne des forces."],
+  g:["He was cast onto open shore, weak and ill, and Allah caused a gourd plant to grow over him.","Il fut rejeté sur une plage nue, faible et malade, et Allah fit pousser au-dessus de lui une plante de courge."],r:"37:145–146"},
+ {v:"sunrise",k:["Yūnus went back to his people — and this time, they all believed!","Yūnus retourna vers son peuple — et cette fois, ils crurent tous !"],
+  g:["He was sent to a hundred thousand or more. They believed, and Allah granted them enjoyment of life for a time.","Il fut envoyé à cent mille personnes ou plus. Ils crurent, et Allah leur accorda la jouissance de la vie pour un temps."],r:"37:147–148"}],
+ lesson:{k:["Never give up — Allah always hears you, even in the dark.","N’abandonne jamais — Allah t’entend toujours, même dans le noir."],g:["Never despair of Allah’s mercy; turning back to Him opens every door.","Ne jamais désespérer de la miséricorde d’Allah ; revenir à Lui ouvre toutes les portes."]},
+ verse:{ar:"لَا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ",en:"There is no god but You. Glory be to You! I have been among the wrongdoers.",fr:"Il n’y a de divinité que Toi. Gloire à Toi ! J’ai été parmi les injustes.",ref:"Al-Anbiyāʾ 21:87",s:21,a:87}},
+{id:"muhammad",ar:"مُحَمَّدٌ ﷺ",name:["Prophet Muhammad ﷺ","Le Prophète Muhammad ﷺ"],sub:["Read! — the first revelation","Lis ! — la première révélation"],color:"#7a4a6e",
+ scenes:[
+ {v:"mecca",k:["In Makkah lived an honest man whom everyone trusted: Muhammad, peace and blessings be upon him. People called him al-Amīn — the trustworthy.","À La Mecque vivait un homme honnête en qui tout le monde avait confiance : Muhammad, paix et bénédictions sur lui. On l’appelait al-Amīn — le digne de confiance."],
+  g:["Before prophethood he was known as al-Amīn for his honesty. He turned away from idol worship and would retreat to reflect and worship.","Avant la prophétie, on l’appelait al-Amīn pour son honnêteté. Il se détournait du culte des idoles et se retirait pour méditer et adorer."],r:"Sīrah"},
+ {v:"cave",k:["He liked to pray and think in a cave called Ḥirāʾ. One night the angel Jibrīl came and said: Iqraʾ — Read!","Il aimait prier et réfléchir dans une grotte appelée Ḥirāʾ. Une nuit, l’ange Jibrīl vint et dit : Iqraʾ — Lis !"],
+  g:["In the cave of Ḥirāʾ, at the age of forty, Jibrīl brought the first revelation: Read, in the name of your Lord who created.","Dans la grotte de Ḥirāʾ, à quarante ans, Jibrīl apporta la première révélation : Lis, au nom de ton Seigneur qui a créé."],r:"96:1–5"},
+ {v:"home",k:["He hurried home to his wife Khadījah. She comforted him: Allah will never let you down — you are kind to your family and you help people in need.","Il rentra vite chez lui auprès de son épouse Khadījah. Elle le rassura : Allah ne t’abandonnera jamais — tu es bon envers ta famille et tu aides ceux qui sont dans le besoin."],
+  g:["Khadījah reassured him, recalling his kindness to relatives, his help to the weak and his generosity to guests — and she was the first to believe.","Khadījah le rassura en rappelant sa bonté envers ses proches, son aide aux faibles et sa générosité envers les invités — et elle fut la première à croire."],r:"al-Bukhārī"},
+ {v:"cavenight",k:["Later, he travelled to Madinah with his friend Abū Bakr. They hid in a cave. Abū Bakr was worried, but the Prophet said: Do not be sad — Allah is with us.","Plus tard, il partit pour Médine avec son ami Abū Bakr. Ils se cachèrent dans une grotte. Abū Bakr s’inquiétait, mais le Prophète dit : Ne sois pas triste — Allah est avec nous."],
+  g:["During the Hijrah they hid in the cave of Thawr while they were pursued. He said to his companion: Do not grieve; indeed Allah is with us.","Pendant l’Hégire, ils se cachèrent dans la grotte de Thawr, poursuivis. Il dit à son compagnon : Ne t’afflige pas ; Allah est avec nous."],r:"9:40"},
+ {v:"madinah",k:["The people of Madinah welcomed them with joy and songs. Islam spread with mercy and kindness.","Les habitants de Médine les accueillirent avec joie et des chants. L’islam se répandit avec miséricorde et bonté."],
+  g:["In Madinah he built a community of faith, brotherhood and justice. He was sent as a mercy to all the worlds.","À Médine, il bâtit une communauté de foi, de fraternité et de justice. Il fut envoyé comme miséricorde pour l’univers."],r:"21:107"}],
+ lesson:{k:["Be honest and kind — that is the way of the Prophet ﷺ.","Sois honnête et gentil — c’est la voie du Prophète ﷺ."],g:["Truthfulness, trust in Allah, and mercy toward all creation.","La véracité, la confiance en Allah et la miséricorde envers toute la création."]},
+ verse:{ar:"وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ",en:"And We have not sent you except as a mercy to the worlds.",fr:"Et Nous ne t’avons envoyé qu’en miséricorde pour l’univers.",ref:"Al-Anbiyāʾ 21:107",s:21,a:107}}
+];
+
+/* ================= ANIMATED STORY SCENES (no depiction of prophets or people) ================= */
+function sceneSVG(v){const W=400,H=250,uid='sc'+Math.random().toString(36).slice(2,7);let d='',b='';const r=rng(v.split('').reduce((a,c)=>a*31+c.charCodeAt(0)|0,9));
+ const grad=(id,c1,c2,vert=true)=>{d+=`<linearGradient id="${uid}${id}" x1="0" y1="0" x2="${vert?0:1}" y2="${vert?1:0}"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>`;return `url(#${uid}${id})`};
+ const glowDef=(id,c)=>{d+=`<radialGradient id="${uid}${id}"><stop offset="0" stop-color="${c}" stop-opacity=".95"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`;return `url(#${uid}${id})`};
+ const sky=(c1,c2)=>`<rect width="${W}" height="${H}" fill="${grad('sky',c1,c2)}"/>`;
+ const stars=(n,maxY=150)=>{let o='';for(let i=0;i<n;i++)o+=`<circle class="tw" style="animation-delay:${(r()*3).toFixed(2)}s" cx="${(r()*W).toFixed(1)}" cy="${(r()*maxY).toFixed(1)}" r="${(r()*1.2+.4).toFixed(2)}" fill="#fff"/>`;return o};
+ const moon=(cx,cy,rad,c='#f6efd0')=>{d+=`<mask id="${uid}m"><rect width="${W}" height="${H}" fill="#fff"/><circle cx="${cx+rad*.45}" cy="${cy-rad*.2}" r="${rad*.85}" fill="#000"/></mask>`;return `<circle cx="${cx}" cy="${cy}" r="${rad*3}" fill="${glowDef('mg',c)}" opacity=".35"/><circle cx="${cx}" cy="${cy}" r="${rad}" fill="${c}" mask="url(#${uid}m)"/>`};
+ const sun=(cx,cy,rad,c='#ffe8a8',cls='')=>`<g class="${cls}"><circle cx="${cx}" cy="${cy}" r="${rad*3.2}" fill="${glowDef('sg',c)}"/><circle cx="${cx}" cy="${cy}" r="${rad}" fill="${c}"/></g>`;
+ const hills=(c,y,amp=25)=>`<path d="M0,${y} C70,${y-amp} 140,${y+amp*.4} 210,${y-amp*.6} C280,${y-amp*1.2} 340,${y+amp*.2} 400,${y-amp*.3} L400,${H} L0,${H}Z" fill="${c}"/>`;
+ const mountain=(x,y,w,h,c)=>`<path d="M${x-w/2},${y} L${x-w*.12},${y-h} L${x+w*.05},${y-h*.86} L${x+w/2},${y}Z" fill="${c}"/>`;
+ const waves=(y,c,amp=8,cls='waves',dur=6)=>{let p=`M0,${y}`;for(let x=0;x<=800;x+=50)p+=` Q${x+25},${y-amp} ${x+50},${y}`;p+=` L800,${H} L0,${H}Z`;return `<g class="${cls}" style="animation-duration:${dur}s"><path d="${p}" fill="${c}"/></g>`};
+ const ark=(x,y,s=1,cls='bob')=>`<g transform="translate(${x},${y}) scale(${s})"><g class="${cls}"><path d="M-60,0 L60,0 L48,22 L-48,22Z" fill="#7a4a24"/><path d="M-60,0 L60,0 L56,6 L-56,6Z" fill="#9c6436"/><rect x="-32" y="-22" width="64" height="22" fill="#a8743f"/><path d="M-38,-22 L0,-38 L38,-22Z" fill="#7a4a24"/><rect x="-22" y="-16" width="9" height="8" fill="#ffd98a"/><rect x="13" y="-16" width="9" height="8" fill="#ffd98a"/></g></g>`;
+ const ship=(x,y,s=1,cls='toss')=>`<g transform="translate(${x},${y}) scale(${s})"><g class="${cls}"><path d="M-34,0 L34,0 L26,14 L-26,14Z" fill="#5a3a20"/><line x1="0" y1="0" x2="0" y2="-44" stroke="#3a2614" stroke-width="2.5"/><path d="M2,-42 L30,-8 L2,-8Z" fill="#efe6d2"/><path d="M-2,-38 L-24,-8 L-2,-8Z" fill="#d9ccb0"/></g></g>`;
+ const palm=(x,y,h,c)=>{let o=`<path d="M${x},${y} Q${x+8},${y-h*.5} ${x+4},${y-h}" stroke="${c}" stroke-width="${h/14}" fill="none" stroke-linecap="round"/>`;for(let i=0;i<7;i++){const a=(-170+i*27)*Math.PI/180,rr=h*.42,ex=x+4+Math.cos(a)*rr,ey=y-h+Math.sin(a)*rr*.7+rr*.25;o+=`<path class="sway" d="M${x+4},${y-h} Q${(x+4+ex)/2},${y-h-h*.12} ${ex.toFixed(1)},${ey.toFixed(1)}" stroke="${c}" stroke-width="${h/22}" fill="none" stroke-linecap="round"/>`}return o};
+ const houses=(y,c,win,n=7,x0=30,step=50)=>{let o='';for(let i=0;i<n;i++){const x=x0+i*step+(r()-.5)*10,w=26+r()*16,h=18+r()*22;o+=`<rect x="${x}" y="${y-h}" width="${w}" height="${h}" fill="${c}"/>`;if(win&&r()>.3)o+=`<rect class="tw" style="animation-duration:${3+r()*3}s" x="${x+w/2-3}" y="${y-h+6}" width="6" height="7" fill="${win}"/>`}return o};
+ const birds=(n=3)=>{let o='<g class="fly">';for(let i=0;i<n;i++){const x=20+i*26,y=60+(i%2)*12;o+=`<path d="M${x},${y} q6,-6 12,0 q6,-6 12,0" stroke="#2a2a3a" stroke-width="1.8" fill="none"/>`}return o+'</g>'};
+ const flames=(cx,by,s=1,cls='')=>{let o=`<g class="${cls}" transform="translate(${cx},${by}) scale(${s})">`;[[-40,70,'#ff7a2a'],[0,95,'#ff5a1f'],[38,75,'#ff8f2e'],[-18,58,'#ffc24a'],[20,62,'#ffd35a'],[0,45,'#fff0a0']].forEach(([x,h,c],i)=>{o+=`<path class="flick" style="animation-delay:${i*.13}s" d="M${x-22},0 C${x-24},${-h*.45} ${x-6},${-h*.6} ${x},${-h} C${x+6},${-h*.6} ${x+24},${-h*.45} ${x+22},0Z" fill="${c}" opacity=".92"/>`});return o+'</g>'};
+ const flowers=(cls='bloom')=>{let o='';const cols=['#ff8fb1','#ffd35a','#ffffff','#c79bff','#ff9f6b'];for(let i=0;i<16;i++){const x=120+r()*160,y=170+r()*55,c=cols[i%5];o+=`<g class="${cls}" style="animation-delay:${(3.2+r()*1.5).toFixed(2)}s;transform-box:view-box;transform-origin:${x}px ${y}px"><line x1="${x}" y1="${y}" x2="${x}" y2="${y+18}" stroke="#3f9a55" stroke-width="2"/>${[0,72,144,216,288].map(a=>`<circle cx="${(x+Math.cos(a*Math.PI/180)*4).toFixed(1)}" cy="${(y+Math.sin(a*Math.PI/180)*4).toFixed(1)}" r="3.4" fill="${c}"/>`).join('')}<circle cx="${x}" cy="${y}" r="2.4" fill="#ffb000"/></g>`}return o};
+ const txt=(t,y,size,c,cls='textin',delay=1)=>`<text class="${cls}" style="animation-delay:${delay}s" x="200" y="${y}" text-anchor="middle" font-family="Amiri Quran, Amiri, serif" font-size="${size}" fill="${c}" direction="rtl">${t}</text>`;
+ switch(v){
+ case 'village':b=sky('#0b1a3a','#2b4a7a')+stars(60)+moon(320,50,16)+mountain(90,190,240,90,'#1b2d52')+hills('#162544',200,18)+houses(210,'#0d1830','#ffd98a',8,20,48);break;
+ case 'arkbuild':{b=sky('#bfe3f2','#f6e7c8')+sun(330,60,20)+hills('#d9b77a',205,10);let planks='';for(let i=0;i<7;i++)planks+=`<rect class="build" style="animation-delay:${(i*.45).toFixed(2)}s" x="${110+i*26}" y="${150-(i%2)*2}" width="26" height="40" fill="${i%2?'#9c6436':'#8a5530'}" stroke="#6b3f1f"/>`;b+=`<path d="M100,190 L300,190 L285,212 L115,212Z" fill="#6b3f1f"/>${planks}<g class="build" style="animation-delay:3.3s"><rect x="160" y="122" width="80" height="28" fill="#a8743f"/><path d="M152,122 L200,104 L248,122Z" fill="#7a4a24"/></g>`;break}
+ case 'flood':{b=sky('#2c3440','#56606e');let rain='<g class="rain">';for(let i=0;i<70;i++){const x=r()*440,y=r()*250;rain+=`<line x1="${x}" y1="${y}" x2="${x-6}" y2="${y+16}" stroke="#cfe3ff" stroke-width="1.2" opacity=".6"/>`}rain+='</g>';b+=`<g class="flash"><rect width="${W}" height="${H}" fill="#fff" opacity="0"/></g>`+rain+mountain(320,250,220,120,'#3a4452')+`<g class="rise">${waves(170,'#2f5f8a',6,'waves',5)}</g>`+ark(170,168,.9);break}
+ case 'arkwaves':b=sky('#3a4a5c','#7a8a98')+waves(150,'#2b5a85',26,'waves',7)+ark(200,142,1)+waves(185,'#1f4a72',20,'waves2',5)+waves(215,'#163a5c',14,'waves',4);break;
+ case 'judi':b=sky('#ffd7a8','#a8d8f0')+`<g class="textin" style="animation-delay:1.2s"><path d="M60,200 A140,140 0 0 1 340,200" fill="none" stroke="#ff6b6b" stroke-width="6" opacity=".55"/><path d="M68,200 A132,132 0 0 1 332,200" fill="none" stroke="#ffd35a" stroke-width="6" opacity=".55"/><path d="M76,200 A124,124 0 0 1 324,200" fill="none" stroke="#6bd38a" stroke-width="6" opacity=".55"/><path d="M84,200 A116,116 0 0 1 316,200" fill="none" stroke="#6ba8ff" stroke-width="6" opacity=".55"/></g>`+mountain(200,215,300,120,'#7a8f6a')+ark(205,104,.62,'')+`<g class="sink">${waves(200,'#4a8ab8',6,'waves',6)}</g>`+birds(3);break;
+ case 'stars':b=sky('#06102a','#1d3060')+stars(80)+`<g class="seq1"><circle cx="110" cy="70" r="5" fill="#fff"/><circle cx="110" cy="70" r="16" fill="${glowDef('st','#ffffff')}"/></g><g class="seq2">${moon(210,60,18)}</g>`+`<g class="seq3">${sun(300,120,22,'#ffd27a')}</g>`+hills('#0b1730',215,20);break;
+ case 'idols':{b=sky('#f3c98b','#c97b5a')+hills('#a8643f',205,8);const p=[[110,70,0],[160,55,18],[230,62,-14],[285,48,8]];p.forEach(([x,h,rot],i)=>{b+=`<g transform="rotate(${rot} ${x} 205)"><rect x="${x-10}" y="${205-h}" width="20" height="${h}" fill="#8a7a6a"/><rect x="${x-13}" y="${205-h-6}" width="26" height="6" fill="#7a6a5a"/></g>`});b+=`<rect x="320" y="115" width="28" height="90" fill="#9a8a7a"/><rect x="316" y="108" width="36" height="8" fill="#8a7a6a"/>`;for(let i=0;i<10;i++)b+=`<rect x="${100+r()*200}" y="${200+r()*15}" width="${4+r()*8}" height="${3+r()*5}" fill="#7a6a5a"/>`;break}
+ case 'fire':b=sky('#1a0e0a','#4a1e12')+`<g class="garden"><rect width="${W}" height="${H}" fill="${grad('gd','#a8e0b0','#5fb878')}"/></g>`+hills('#3a1a10',225,6)+flames(200,225,1.15,'fadeout')+flowers();break;
+ case 'kaaba':{b=sky('#ffd7a0','#e8a070')+sun(80,70,18,'#fff0c8')+mountain(60,215,200,80,'#b07a4a')+mountain(345,215,180,70,'#a06a3a')+hills('#e0b07a',215,4);for(let row=0;row<5;row++)for(let c=0;c<4;c++)b+=`<rect class="build" style="animation-delay:${(row*.55+c*.12).toFixed(2)}s" x="${160+c*20}" y="${195-row*16}" width="20" height="16" fill="#2a2420" stroke="#1a1614"/>`;b+=`<rect class="build" style="animation-delay:3.2s" x="160" y="128" width="80" height="7" fill="#d9b160"/>`;break}
+ case 'dream':{b=sky('#0c0a2e','#3a2a6e')+stars(40);let st='<g class="bow">';for(let i=0;i<11;i++){const a=Math.PI*(0.12+i*0.076),x=200-Math.cos(a)*150,y=150-Math.sin(a)*110;st+=`<g class="tw" style="animation-delay:${i*.2}s"><path d="M${x},${y-7} L${x+2},${y-2} L${x+7},${y-2} L${x+3},${y+1} L${x+5},${y+7} L${x},${y+3} L${x-5},${y+7} L${x-3},${y+1} L${x-7},${y-2} L${x-2},${y-2}Z" fill="#ffe9a8"/></g>`}st+='</g>';b+=st+`<g class="bow" style="animation-delay:.6s">${sun(150,185,14,'#ffc86a')}</g><g class="bow" style="animation-delay:1s">${moon(250,185,13)}</g>`;break}
+ case 'well':b=sky('#0a1430','#24406a')+stars(50)+moon(80,50,14)+`<polygon points="70,0 110,0 230,250 150,250" fill="#f6efd0" opacity=".08"/>`+hills('#3a3a3a',215,6)+`<rect x="160" y="160" width="80" height="50" fill="#6b6b74"/><ellipse cx="200" cy="160" rx="40" ry="9" fill="#2a2a34"/><rect x="164" y="100" width="5" height="62" fill="#5a3a20"/><rect x="231" y="100" width="5" height="62" fill="#5a3a20"/><path d="M156,104 L200,84 L244,104Z" fill="#7a4a24"/><line x1="200" y1="104" x2="200" y2="150" stroke="#c8b48a" stroke-width="1.5" class="sway"/>`;break;
+ case 'nile':b=sky('#bfe6f5','#f6e3b0')+sun(320,55,18)+hills('#e8c98a',170,6)+`<rect y="175" width="${W}" height="40" fill="#3a8ab8"/>`+waves(180,'#4a9acc',3,'waves',8)+palm(60,200,70,'#2f5a3a')+palm(100,205,55,'#2f5a3a')+palm(330,200,65,'#2f5a3a')+`<g class="drift" style="animation-duration:14s">${ship(80,188,.45,'bob')}</g><rect y="215" width="${W}" height="35" fill="#d9b77a"/>`;break;
+ case 'wheat':{b=sky('#ffe8b0','#ffd080')+sun(80,60,20)+`<path d="M280,200 L280,140 Q310,100 340,140 L340,200Z" fill="#c08a4a"/><rect x="300" y="170" width="20" height="30" fill="#7a4a24"/>`+hills('#e8b850',205,6);let w='';for(let i=0;i<40;i++){const x=10+i*7+(r()-.5)*4,h=40+r()*25;w+=`<g class="sway" style="animation-delay:${(r()*2).toFixed(2)}s;transform-box:view-box;transform-origin:${x}px 250px"><line x1="${x}" y1="250" x2="${x}" y2="${250-h}" stroke="#c99a2e" stroke-width="1.6"/><ellipse cx="${x}" cy="${250-h}" rx="2.6" ry="7" fill="#e0b040"/></g>`}b+=w;break}
+ case 'reunion':b=sky('#ffcf9a','#ff8a8a')+sun(200,170,30,'#fff1c8','rise')+houses(215,'#7a3a4a','#ffd98a',9,10,44)+birds(4)+`<g class="textin" style="animation-delay:1.5s">${[0,1,2,3,4,5].map(i=>`<circle class="tw" style="animation-delay:${i*.3}s" cx="${60+i*58}" cy="${40+(i%2)*25}" r="2.4" fill="#fff"/>`).join('')}</g>`;break;
+ case 'basket':b=sky('#ffd9b0','#bfe3f2')+sun(330,70,16,'#fff2c8')+`<rect y="150" width="${W}" height="100" fill="#3a8ab8"/>`+waves(155,'#4a9acc',3,'waves',9)+`<g class="drift"><g class="bob"><ellipse cx="40" cy="178" rx="26" ry="10" fill="#c89a5a"/><path d="M14,176 Q40,160 66,176" fill="#e8d0a0"/><path d="M18,178 h44" stroke="#a87a3a" stroke-width="1.5"/></g></g>`+(()=>{let o='';for(let i=0;i<22;i++){const x=i<11?i*9:320+(i-11)*8,h=40+r()*30;o+=`<line class="sway" style="animation-delay:${(r()*2).toFixed(2)}s;transform-box:view-box;transform-origin:${x}px 250px" x1="${x}" y1="250" x2="${x+3}" y2="${250-h}" stroke="#4a7a3a" stroke-width="2.4"/>`}return o})();break;
+ case 'mountainfire':b=sky('#0a1430','#2a2a5a')+stars(70)+mountain(210,240,380,190,'#1a2240')+`<circle cx="232" cy="92" r="40" fill="${glowDef('fg','#ffb04a')}"/>`+flames(232,100,.32)+hills('#10162e',235,8);break;
+ case 'palace':b=sky('#5a2a2a','#a8584a')+`<g class="clouds"><ellipse cx="80" cy="50" rx="60" ry="16" fill="#3a1e1e" opacity=".7"/><ellipse cx="300" cy="40" rx="80" ry="18" fill="#3a1e1e" opacity=".7"/><ellipse cx="520" cy="55" rx="70" ry="15" fill="#3a1e1e" opacity=".7"/></g>`+`<g fill="#2a1414"><rect x="90" y="120" width="220" height="95"/><rect x="80" y="110" width="240" height="12"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="${100+i*30}" y="135" width="10" height="80" fill="#3e1e1e"/>`).join('')}<path d="M80,110 L200,70 L320,110Z"/></g>`+hills('#2a1010',220,4);break;
+ case 'seapart':b=sky('#8ac6e8','#e6f4fa')+`<rect y="120" width="${W}" height="130" fill="#e0c890"/><path d="M175,250 L190,120 L210,120 L225,250Z" fill="#d4b878"/>`+`<g class="splitL"><rect x="0" y="104" width="200" height="146" fill="${grad('wl','#4aa6e0','#123c78')}"/><rect x="0" y="104" width="200" height="5" fill="#bfe6ff" opacity=".8"/><rect x="194" y="104" width="6" height="146" fill="#7cc4f0" opacity=".7"/></g><g class="splitR"><rect x="200" y="104" width="200" height="146" fill="${grad('wr','#4aa6e0','#123c78')}"/><rect x="200" y="104" width="200" height="5" fill="#bfe6ff" opacity=".8"/><rect x="200" y="104" width="6" height="146" fill="#7cc4f0" opacity=".7"/></g>`;break;
+ case 'calmsea':b=sky('#ffd2a0','#9ad0ee')+sun(200,150,24,'#fff0c0','rise')+`<rect y="150" width="${W}" height="100" fill="#3a8ac0"/>`+waves(152,'#5aa6d8',2,'waves',10)+(()=>{let o='';for(let i=0;i<10;i++)o+=`<rect class="tw" style="animation-delay:${i*.25}s" x="${185-i}" y="${160+i*8}" width="${30+i*2}" height="2" rx="1" fill="#fff1c0" opacity=".7"/>`;return o})()+birds(3);break;
+ case 'storm':b=sky('#1a2230','#3a4658')+`<g class="flash"><rect width="${W}" height="${H}" fill="#fff" opacity="0"/></g><path class="flash" d="M300,0 L285,60 L298,60 L280,120" stroke="#fff6c0" stroke-width="3" fill="none"/>`+waves(160,'#2a4a6a',22,'waves',5)+ship(200,150,1)+waves(195,'#1a3452',18,'waves2',4)+waves(225,'#10243c',10,'waves',3);break;
+ case 'whale':{b=`<rect width="${W}" height="${H}" fill="${grad('deep','#0a3050','#020a18')}"/>`;for(let i=0;i<14;i++)b+=`<circle class="bubble" style="animation-delay:${(r()*4).toFixed(2)}s" cx="${(r()*W).toFixed(0)}" cy="250" r="${(1.5+r()*3).toFixed(1)}" fill="#9ad8ff" opacity=".5"/>`;b+=`<g class="swim"><path d="M90,130 C120,85 240,80 290,120 C305,132 305,150 290,160 C240,190 130,185 90,150 C70,165 50,175 40,170 C50,155 50,140 40,120 C52,118 72,124 90,130Z" fill="#1d4a6e"/><path d="M110,160 C170,178 240,175 288,152" stroke="#6aa0c8" stroke-width="3" fill="none" opacity=".6"/><circle cx="262" cy="125" r="4" fill="#0a1a2a"/></g>`;break}
+ case 'glow':b=`<rect width="${W}" height="${H}" fill="#04070f"/><circle class="pulse" cx="200" cy="125" r="95" fill="${glowDef('gl','#ffe8a0')}"/>`+txt('لَا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ',118,26,'#fff4cf','textin',.6)+txt('إِنِّي كُنتُ مِنَ الظَّالِمِينَ',158,22,'#ffe8a8','textin',1.6);break;
+ case 'shore':b=sky('#bfe6f5','#fff4d8')+sun(80,55,18)+`<rect y="140" width="${W}" height="50" fill="#3a9ad0"/>`+waves(145,'#5ab0e0',4,'waves',8)+`<path d="M0,180 C100,165 300,170 400,160 L400,250 L0,250Z" fill="#ecd29a"/><g class="grow" style="transform-box:view-box;transform-origin:250px 210px"><path d="M250,210 C246,180 252,160 262,140" stroke="#3f8a45" stroke-width="4" fill="none"/><ellipse cx="226" cy="150" rx="30" ry="14" fill="#4aa85a"/><ellipse cx="280" cy="140" rx="34" ry="15" fill="#3f9a50"/><ellipse cx="258" cy="125" rx="30" ry="13" fill="#5ab86a"/><circle cx="240" cy="168" r="7" fill="#e8c040"/></g>`;break;
+ case 'sunrise':b=sky('#ffb88a','#ffe8c0')+sun(200,190,32,'#fff3c8','rise')+hills('#c86a4a',205,14)+houses(225,'#8a3a2a','#ffe0a0',9,8,46)+birds(5);break;
+ case 'mecca':b=sky('#07122e','#26406e')+stars(70)+moon(320,45,14)+mountain(80,210,220,110,'#14204a')+mountain(330,210,200,90,'#14204a')+houses(222,'#0c1636','#ffd98a',10,0,42)+`<rect x="185" y="196" width="30" height="26" fill="#1a1614"/><rect x="185" y="200" width="30" height="3" fill="#d9b160"/>`;break;
+ case 'cave':b=sky('#050a1e','#1a2450')+stars(80)+`<g class="rays" style="transform-box:view-box;transform-origin:210px 140px">${[...Array(12)].map((_,i)=>`<polygon points="210,140 ${210+Math.cos(i*Math.PI/6)*260},${140+Math.sin(i*Math.PI/6)*260} ${210+Math.cos(i*Math.PI/6+.12)*260},${140+Math.sin(i*Math.PI/6+.12)*260}" fill="#fff3c0" opacity=".10"/>`).join('')}</g>`+mountain(200,250,420,190,'#2a2a3e')+`<ellipse class="pulse" cx="210" cy="140" rx="22" ry="16" fill="#fff3c8"/>`+txt('اقْرَأْ',90,40,'#fff6d6','textin',1.2);break;
+ case 'home':b=sky('#0a1636','#2a3a6a')+stars(50)+moon(70,45,13)+hills('#1a2444',215,8)+palm(320,215,80,'#0e1830')+`<rect x="140" y="140" width="110" height="75" fill="#3a2a2a"/><path d="M130,142 L195,105 L260,142Z" fill="#2a1e1e"/><circle class="pulse" cx="195" cy="172" r="40" fill="${glowDef('lamp','#ffcf7a')}"/><rect x="180" y="160" width="30" height="28" fill="#ffd98a"/><rect x="155" y="185" width="18" height="30" fill="#2a1a10"/>`;break;
+ case 'cavenight':b=sky('#040a1c','#162048')+stars(90)+moon(300,48,15)+mountain(190,250,400,170,'#1e2236')+`<ellipse cx="190" cy="168" rx="30" ry="22" fill="#05060c"/>`+txt('إِنَّ اللَّهَ مَعَنَا',225,30,'#fff1c8','textin',1.2);break;
+ case 'madinah':b=sky('#ffcf9a','#bfe6f5')+sun(320,70,22,'#fff3c8','rise')+hills('#e0c08a',200,8)+palm(40,215,80,'#2f5a3a')+palm(85,220,60,'#2f5a3a')+palm(360,215,75,'#2f5a3a')+houses(220,'#c89a6a','#ffefc0',7,110,34)+birds(4);break;
+ default:b=sky('#0f6b5c','#41b59d');
+ }
+ return `<svg class="scene" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs>${d}</defs>${b}</svg>`}
+
+/* ================= DUAS VIEW ================= */
+let duaCat='deceased',duaFem={};
+function duaText(dd){return duaFem[dd.id]&&dd.alt?Object.assign({},dd,dd.alt):dd}
+function duaCard(dd0){const dd=duaText(dd0);const fav=(S.favs||[]).includes(dd0.id);
+ return `<div class="dua"><div class="when">${TL(dd0.when)}</div>
+ ${dd0.alt?`<div class="seg" style="margin:4px 0 8px">${[[0,T('For a man','Pour un homme')],[1,T('For a woman','Pour une femme')]].map(([v,l])=>`<button class="${(!!duaFem[dd0.id])===!!v?'on':''}" data-act="duafem" data-id="${dd0.id}" data-v="${v}">${l}</button>`).join('')}</div>`:''}
+ <p class="iar" dir="rtl" lang="ar">${dd.ar}</p>
+ <div class="iwords" dir="rtl">${dd.ar.split(/\s+/).map((w,i)=>`<span class="iw">${letterRow(w,false,i>0)}</span>`).join('')}</div>
+ <div class="iread">${readLine(dd.ar)}</div>
+ <div style="margin-top:8px">${meanHTML(dd.en,dd.fr)}</div><div class="iref">— ${dd0.ref}</div>
+ <div class="row" style="margin-top:10px"><button class="btn sm" data-act="dualisten" data-id="${dd0.id}">▶ ${T('Listen','Écouter')}</button><button class="btn sm ${fav?'gold':''}" data-act="duafav" data-id="${dd0.id}">${fav?'★':'☆'} ${T('Save','Favori')}</button><button class="btn sm" data-act="duashare" data-id="${dd0.id}">↗ ${T('Share','Partager')}</button></div></div>`}
+function vDuas(){const names=S.names||[];const cats=[...DUA_CATS,["favs","★","Saved","Favoris"]];
+ let list=duaCat==='favs'?DUAS.filter(x=>(S.favs||[]).includes(x.id)):DUAS.filter(x=>x.cat===duaCat);
+ const mine=names.filter(n=>n.c===duaCat);
+ return `<h2>🤲 ${T('Duas — prayers for those we love','Douas — prières pour ceux que nous aimons')}</h2>
+ <div class="hscroll">${cats.map(c=>`<button class="pillb ${duaCat===c[0]?'on':''}" data-act="duacat" data-c="${c[0]}">${c[1]} ${T(c[2],c[3])}</button>`).join('')}</div>
+ <div class="card"><h3>📿 ${T('My prayer list','Ma liste de prières')}</h3><p class="small muted" style="margin-top:-2px">${T('Add the names of those you want to remember in your prayers. They stay private on this device.','Ajoutez les noms de ceux que vous voulez évoquer dans vos prières. Ils restent privés sur cet appareil.')}</p>
+ <div>${names.length?names.map((n,i)=>`<span class="namechip">${DUA_CATS.find(c=>c[0]===n.c)[1]} ${n.n.replace(/</g,'&lt;')}<button data-act="namedel" data-i="${i}" aria-label="remove">×</button></span>`).join(''):`<span class="small muted">${T('No names yet.','Aucun nom pour l’instant.')}</span>`}</div>
+ <div class="row" style="margin-top:10px;flex-wrap:nowrap"><input class="inp" id="namein" placeholder="${T('Name (e.g. Grandma Aïcha)','Nom (ex. Grand-mère Aïcha)')}" style="margin:0;flex:1"><select class="inp" id="namecat" style="margin:0;width:auto">${DUA_CATS.map(c=>`<option value="${c[0]}" ${c[0]===(duaCat==='favs'?'deceased':duaCat)?'selected':''}>${c[1]}</option>`).join('')}</select><button class="btn pri sm" data-act="nameadd">+</button></div></div>
+ ${mine.length?`<div class="remember">🤍 ${T('Remembering today','Pensées du jour')}: <b>${mine.map(n=>n.n.replace(/</g,'&lt;')).join(', ')}</b></div>`:''}
+ ${list.length?list.map(duaCard).join(''):`<div class="card muted small">${T('Tap ☆ Save on any dua to keep it here.','Touchez ☆ Favori sur une doua pour la garder ici.')}</div>`}
+ <p class="foot">${T('Duas from the Quran and authentic hadith. Quranic duas play the recitation of the full verse.','Douas du Coran et de hadiths authentiques. Les douas coraniques jouent la récitation du verset complet.')}</p>`}
+
+/* ================= TASBIH VIEW ================= */
+const BEAD_THEMES={emerald:['#7ff0c8','#13906e','#064a3a'],amber:['#ffe3a0','#e0952a','#8a4a0c'],pearl:['#ffffff','#e6e1ee','#a9a2bc'],wood:['#e8b48a','#a0683c','#5a3018'],lapis:['#a8c0ff','#3a5ad0','#14246a'],rose:['#ffd0de','#d8708e','#7a2a48']};
+function tsS(){if(!S.tasbih)S.tasbih={mode:'after',theme:'emerald',count:0,phase:0,rounds:0,total:0,vib:true,snd:true};return S.tasbih}
+function curDhikr(){const t=tsS();const m=DHIKR.find(x=>x.id===t.mode)||DHIKR[0];
+ if(m.id==='after'){if(t.phase>=3)return Object.assign({seal:true,target:1},SEAL);return Object.assign({},DHIKR[1+t.phase],{target:33})}
+ if(m.id==='names'){const n=NAMES[Math.min(t.count,98)];return{ar:n[0],en:n[2],fr:n[3],tr:n[1],target:99,names:true}}
+ return m}
+function ringSVG(){const t=tsS(),th=BEAD_THEMES[t.theme]||BEAD_THEMES.emerald,cx=170,cy=168,R=132;let s='';
+ s+=`<defs><radialGradient id="bd" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="${th[0]}"/><stop offset=".55" stop-color="${th[1]}"/><stop offset="1" stop-color="${th[2]}"/></radialGradient><radialGradient id="bg2" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff6d6"/><stop offset=".55" stop-color="#d9b160"/><stop offset="1" stop-color="#7a5a20"/></radialGradient></defs>`;
+ s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${th[2]}" stroke-opacity=".35" stroke-width="1.2"/>`;
+ s+=`<g id="beads" style="transform-origin:${cx}px ${cy}px">`;
+ for(let i=1;i<=99;i++){const a=(90+i*3.6)*Math.PI/180,x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R,big=i===33||i===66;s+=`<circle class="bead" data-i="${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${big?6.6:4.9}" fill="url(#${big?'bg2':'bd'})"/>`}
+ s+=`</g>`;
+ const iy=cy+R;s+=`<g class="ringcore"><ellipse cx="${cx}" cy="${iy+6}" rx="7.5" ry="12" fill="url(#bg2)"/><circle cx="${cx}" cy="${iy+21}" r="4" fill="url(#bg2)"/>${[-6,-3,0,3,6].map(dx=>`<line x1="${cx}" y1="${iy+24}" x2="${cx+dx*1.6}" y2="${iy+52}" stroke="${th[1]}" stroke-width="2" stroke-linecap="round"/>`).join('')}</g>`;
+ return `<svg viewBox="0 0 340 360" xmlns="http://www.w3.org/2000/svg">${s}</svg>`}
+function vTasbih(){const t=tsS();const dk=curDhikr();const md=DHIKR.find(x=>x.id===t.mode)||DHIKR[0];const today=(day().dh||0);
+ return `<h2>📿 ${T('Tasbih — 99 beads','Tasbih — 99 perles')}</h2>
+ <div class="hscroll">${DHIKR.map(m=>`<button class="pillb ${t.mode===m.id?'on':''}" data-act="tmode" data-m="${m.id}">${m.ar?`<span class="ar">${m.ar}</span>`:TL(m.n)}</button>`).join('')}</div>
+ <div class="card tasb"><div class="ringwrap" id="ringwrap" data-act="tcount" role="button" aria-label="Count">${ringSVG()}
+ <div class="tcenter" id="tcenter"></div></div>
+ <div class="row" style="justify-content:center;margin-top:6px"><button class="btn pri" data-act="tcount" style="min-width:150px;justify-content:center;font-size:16px">${T('Tap to count','Touchez pour compter')}</button></div>
+ <div class="row" style="justify-content:center;margin-top:10px"><button class="btn sm" data-act="tundo">↶ −1</button><button class="btn sm" data-act="treset">⟲ ${T('Reset','Remettre à zéro')}</button><button class="btn sm" data-act="tsay">▶ ${T('Listen','Écouter')}</button></div></div>
+ <div class="card"><h3>${T('Bead colour','Couleur des perles')}</h3><div class="row">${Object.entries(BEAD_THEMES).map(([k,c])=>`<button class="swatch ${t.theme===k?'on':''}" data-act="ttheme" data-k="${k}" style="background:radial-gradient(circle at 35% 30%,${c[0]},${c[1]} 55%,${c[2]})" aria-label="${k}"></button>`).join('')}</div>
+ <div class="switch" style="margin-top:12px"><span class="small">📳 ${T('Vibrate on each bead','Vibrer à chaque perle')}</span><div class="seg" style="margin:0;width:120px">${[[1,T('On','Oui')],[0,T('Off','Non')]].map(([v,l])=>`<button class="${(!!t.vib)===!!v?'on':''}" data-act="tvib" data-v="${v}">${l}</button>`).join('')}</div></div>
+ <div class="switch"><span class="small">🔈 ${T('Click sound','Son du clic')}</span><div class="seg" style="margin:0;width:120px">${[[1,T('On','Oui')],[0,T('Off','Non')]].map(([v,l])=>`<button class="${(!!t.snd)===!!v?'on':''}" data-act="tsnd" data-v="${v}">${l}</button>`).join('')}</div></div>
+ ${t.mode==='names'?`<div class="switch"><span class="small">🗣 ${T('Say each name aloud','Prononcer chaque nom')}</span><div class="seg" style="margin:0;width:120px">${[[1,T('On','Oui')],[0,T('Off','Non')]].map(([v,l])=>`<button class="${(!!t.sayNames)===!!v?'on':''}" data-act="tnames" data-v="${v}">${l}</button>`).join('')}</div></div>`:''}
+ <div class="grid3" style="margin-top:4px"><div class="tile"><b>${today}</b><span>${T('today','aujourd’hui')}</span></div><div class="tile"><b>${t.rounds}</b><span>${T('rounds','tours')}</span></div><div class="tile"><b>${t.total}</b><span>${T('all time','au total')}</span></div></div></div>
+ ${md.id==='after'?`<p class="foot">${T('After each prayer: 33 × Subḥān Allāh, 33 × al-Ḥamdu lillāh, 33 × Allāhu akbar, then one Lā ilāha illā Allāh… to complete the hundred (Muslim).','Après chaque prière : 33 × Subḥān Allāh, 33 × al-Ḥamdu lillāh, 33 × Allāhu akbar, puis une fois Lā ilāha illā Allāh… pour compléter la centaine (Muslim).')}</p>`:''}`}
+function tUpdate(anim){const t=tsS(),dk=curDhikr(),el=$('#tcenter');if(!el)return;const cnt=dk.seal?0:t.count;
+ const g=$('#beads');if(g)g.style.transform=`rotate(${-(cnt%99)*3.6}deg)`;
+ document.querySelectorAll('.bead').forEach(b=>{const i=+b.dataset.i;b.classList.toggle('done',i<=cnt);b.classList.toggle('cur',i===cnt+1)});
+ el.innerHTML=dk.seal?`<div class="tdhikr" style="font-size:17px">${dk.ar}</div><div class="tmean">${M(dk.en,dk.fr)}</div><div class="ttarget" style="margin-top:4px">${T('Say it once to complete the 100','Dites-la une fois pour compléter les 100')}</div>`
+ :`<div class="tcount">${cnt}</div><div class="ttarget">/ ${dk.target}${dk.names?` · ${T('Name','Nom')} ${Math.min(cnt+1,99)}`:''}</div><div class="tdhikr">${dk.ar}</div><div class="tmean">${dk.tr?dk.tr+' · ':''}${M(dk.en,dk.fr)}</div>`;
+ if(anim){const w=$('#ringwrap');w.classList.remove('burst');void w.offsetWidth;w.classList.add('burst')}}
+let actx=null;function tick(big){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=big?660:1400;g.gain.setValueAtTime(.0001,actx.currentTime);g.gain.exponentialRampToValueAtTime(big?.35:.18,actx.currentTime+.005);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+(big?.35:.06));o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+(big?.4:.08))}catch(e){}}
+function vib(p){try{if(tsS().vib&&navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+function tCount(){const t=tsS(),dk=curDhikr();const d=day();d.dh=(d.dh||0)+1;t.total++;lastAct=Date.now();
+ if(dk.seal){t.phase=0;t.count=0;t.rounds++;d.xp+=10;vib([60,50,120]);if(t.snd)tick(true);toast(T('Tasbih complete — 100 ✓ May Allah accept it','Tasbih terminé — 100 ✓ Qu’Allah l’accepte'));save();tUpdate(true);return}
+ t.count++;const fin=t.count>=dk.target;
+ if(t.snd)tick(fin||t.count===33||t.count===66);vib(fin?[50,40,90]:(t.count===33||t.count===66)?35:12);
+ if(fin){if(t.mode==='after'){t.phase++;t.count=0;toast(t.phase<3?'✓ '+DHIKR[t.phase].ar:'✓ 99');}else{t.rounds++;t.count=0;d.xp+=5;toast(T('Round complete ✓','Tour terminé ✓'))}save();tUpdate(true);return}
+ if(t.mode==='names'&&S.tasbih.sayNames)speak(NAMES[t.count-1][0],null,true);
+ save();tUpdate(false)}
+
+/* ================= STORIES ================= */
+let ST={id:null,i:0,mode:'k',playing:false,voice:true},storyTok=0,storyTimer=null;
+function vStories(){const done=S.stories||{};
+ return `<h2>🎬 ${T('Stories of the Prophets','Histoires des prophètes')}</h2>
+ <p class="muted small" style="margin-top:-6px">${T('Short animated stories with narration, from the Quran — in a Kids or Grown-ups version.','De courtes histoires animées et racontées, tirées du Coran — en version Enfants ou Adultes.')}</p>
+ <div class="seg">${[['k','🧒 '+T('Kids','Enfants')],['g','🧑 '+T('Grown-ups','Adultes')]].map(([m,l])=>`<button class="${ST.mode===m?'on':''}" data-act="smode" data-m="${m}">${l}</button>`).join('')}</div>`+
+ STORIES.map(s=>`<button class="storycard" data-act="sopen" data-id="${s.id}"><div class="thumb">${sceneSVG(s.scenes[0].v)}<div class="ov"><b>${TL(s.name)}</b><span class="small">${TL(s.sub)} · ${s.scenes.length} ${T('scenes','scènes')}</span></div></div>
+ <div class="meta"><span class="sar" style="font-size:20px">${s.ar}</span><span class="stat ${done[s.id]?'s3':''}">${done[s.id]?'✓ '+T('Watched','Vu'):'▶ '+T('Watch','Regarder')}</span></div></button>`).join('')+
+ `<p class="foot">${T('Out of respect, prophets, angels and people are never drawn — only places, nature and signs.','Par respect, les prophètes, les anges et les personnes ne sont jamais dessinés — seulement des lieux, la nature et des signes.')}</p>`}
+function narrLang(){return S.settings.lang==='fr'?'fr':'en'}
+function stopStory(){storyTok++;clearTimeout(storyTimer);try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}if(AB){try{AB.stopSpeaking()}catch(e){}}}
+function narrate(text,cb){const tok=++storyTok;let fired=false;const done=()=>{if(fired||tok!==storyTok)return;fired=true;cb&&cb()};const lang=narrLang();
+ const timer=()=>{clearTimeout(storyTimer);storyTimer=setTimeout(done,Math.max(4500,text.split(/\s+/).length*390))};
+ if(!ST.voice){timer();return}
+ if(AB&&AB.speakLang){try{ttsCb=done;AB.speakLang(text,0.92*S.settings.rate,lang==='fr'?'fr-FR':'en-US');return}catch(e){}}
+ if('speechSynthesis' in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==='fr'?'fr-FR':'en-US';const vv=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.toLowerCase().startsWith(lang));if(vv)u.voice=vv;u.rate=(ST.mode==='k'?.9:.97)*S.settings.rate;let started=false;u.onstart=()=>{started=true};u.onend=done;u.onerror=()=>{if(!started)timer();else done()};speechSynthesis.speak(u);setTimeout(()=>{if(tok===storyTok&&!started&&!speechSynthesis.speaking)timer()},2500);return}catch(e){}}
+ timer()}
+function vStory(){const s=STORIES.find(x=>x.id===ST.id);if(!s)return vStories();const n=s.scenes.length,end=ST.i>=n;
+ const dots=`<div class="sdots">${s.scenes.map((_,i)=>`<i class="${i<ST.i?'done':i===ST.i?'on':''}"></i>`).join('')}<i class="${end?'on':''}" style="width:10px"></i></div>`;
+ const head=`<div class="row" style="justify-content:space-between;margin-bottom:10px"><button class="btn sm" data-act="nav" data-v="stories">← ${T('Stories','Histoires')}</button><div class="seg" style="margin:0;width:170px">${[['k','🧒'],['g','🧑']].map(([m,l])=>`<button class="${ST.mode===m?'on':''}" data-act="smode" data-m="${m}">${l} ${m==='k'?T('Kids','Enfants'):T('Adults','Adultes')}</button>`).join('')}</div></div>
+ <h2 style="margin:0 0 2px">${TL(s.name)}</h2><div class="sar" style="font-size:20px;margin-bottom:10px">${s.ar}</div>`;
+ if(end){const v=s.verse,L=s.lesson[ST.mode];
+  return head+`<div class="stage">${sceneSVG(s.scenes[n-1].v)}</div>${dots}
+  <div class="card"><h3>💡 ${T('The lesson','La leçon')}</h3><p style="font-size:16px;line-height:1.5;margin:0">${TL(L)}</p></div>
+  <div class="dua"><div class="when">${T('Verse to remember','Verset à retenir')}</div><p class="iar" dir="rtl" lang="ar">${v.ar}</p><div class="iwords" dir="rtl">${v.ar.split(/\s+/).map((w,i)=>`<span class="iw">${letterRow(w,false,i>0)}</span>`).join('')}</div><div class="iread">${readLine(v.ar)}</div><div style="margin-top:8px">${meanHTML(v.en,v.fr)}</div><div class="iref">— ${v.ref}</div>
+  <div class="row" style="margin-top:10px"><button class="btn sm" data-act="sverse">▶ ${T('Listen to the recitation','Écouter la récitation')}</button></div></div>
+  <div class="row" style="justify-content:center"><button class="btn" data-act="sreplay">↺ ${T('Watch again','Revoir')}</button>${(()=>{const k=STORIES.indexOf(s);const nx=STORIES[(k+1)%STORIES.length];return `<button class="btn pri" data-act="sopen" data-id="${nx.id}">${T('Next story','Histoire suivante')} →</button>`})()}</div>`}
+ const sc=s.scenes[ST.i],txt=sc[ST.mode];
+ return head+`<div class="stage">${sceneSVG(sc.v)}<span class="scnum">${ST.i+1} / ${n}</span></div>
+ <div class="caption"><div>${TL(txt)}</div>${S.settings.lang==='both'?`<div class="fr2">${txt[1]}</div>`:''}${ST.mode==='g'&&sc.r?`<span class="qref">📖 ${sc.r}</span>`:''}</div>
+ <div class="player"><button class="pbtn" data-act="sprev" aria-label="previous">⏮</button><button class="pbtn big" data-act="splay" aria-label="play">${ST.playing?'⏸':'▶'}</button><button class="pbtn" data-act="snext" aria-label="next">⏭</button><button class="pbtn" data-act="svoice" aria-label="voice">${ST.voice?'🔊':'🔇'}</button></div>${dots}`}
+function storyGo(i,autoplay){stopStory();const s=STORIES.find(x=>x.id===ST.id);ST.i=Math.max(0,Math.min(i,s.scenes.length));if(autoplay!==undefined)ST.playing=autoplay;
+ if(ST.i>=s.scenes.length){ST.playing=false;S.stories=S.stories||{};if(!S.stories[s.id]){S.stories[s.id]=true;day().xp+=20;toast(T('Story complete ✓ +20 XP','Histoire terminée ✓ +20 XP'))}save()}
+ render();scrollTo(0,0);
+ if(ST.playing&&ST.i<s.scenes.length){const sc=s.scenes[ST.i];narrate(TL(sc[ST.mode]),()=>{storyTimer=setTimeout(()=>{if(view==='story'&&ST.playing)storyGo(ST.i+1)},1400)})}}
+
+/* ================= MORE VIEW ================= */
+function vMore(){const tile=(act,v,ic,en,fr,sub)=>`<button class="tile" data-act="${act}" ${v?`data-v="${v}"`:''} style="text-align:left"><b>${ic}</b><span>${T(en,fr)}${sub?`<br><small>${sub}</small>`:''}</span></button>`;
+ return `<h2>☰ ${T('More','Plus')}</h2><div class="grid2">
+ ${tile('nav','quiz','✦','Quiz','Quiz')}${tile('nav','recs','🎙','Recordings','Enregistrements')}${tile('nav','progress','▦','Progress','Progression')}${tile('prayset','','🕌','Prayer times','Horaires de prière')}${tile('soundcheck','','🔊','Sound check','Test du son')}${tile('settings','','⚙︎','Settings','Réglages')}</div>
+ <p class="foot">My Daily Coran · ${T('Read · Recognize · Understand','Lire · Reconnaître · Comprendre')}</p>`}
+
 /* ================= UI HELPERS ================= */
 let view='today',curS=1,curL=1;
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
@@ -729,7 +1114,7 @@ function speak(text,cb,quiet){
  let started=false;u.onstart=()=>{started=true};u.onend=()=>cb&&cb();u.onerror=()=>{cb&&cb()};
  speechSynthesis.speak(u);setTimeout(()=>{if(!quiet&&!started&&!speechSynthesis.speaking&&!arVoice)soundHelp('voice')},2500)}
 let qToken=0,stallTimer=null;
-function stopAudio(){qToken++;if(AB){try{AB.stopSpeaking()}catch(e){}}clearTimeout(stallTimer);player.pause();player.onended=null;player.onerror=null;player.onplaying=null;if('speechSynthesis' in window)speechSynthesis.cancel();document.querySelectorAll('.ayah.playing').forEach(e=>e.classList.remove('playing'))}
+function stopAudio(){qToken++;try{storyTok++;clearTimeout(storyTimer)}catch(e){}if(AB){try{AB.stopSpeaking()}catch(e){}}clearTimeout(stallTimer);player.pause();player.onended=null;player.onerror=null;player.onplaying=null;if('speechSynthesis' in window)speechSynthesis.cancel();document.querySelectorAll('.ayah.playing').forEach(e=>e.classList.remove('playing'))}
 // items: [{url: string | string[], text, onstart}]
 function playItems(items,done){stopAudio();const tok=qToken;let i=0;
  const next=()=>{if(tok!==qToken)return;clearTimeout(stallTimer);if(i>=items.length){document.querySelectorAll('.ayah.playing').forEach(e=>e.classList.remove('playing'));done&&done();return}
@@ -807,7 +1192,7 @@ function recExt(type){return /mp4|aac|m4a/.test(type)?'m4a':/ogg/.test(type)?'og
 
 /* ================= VIEWS ================= */
 function render(){
- document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view||(view==='surah'&&b.dataset.v==='learn')||(view==='lesson'&&b.dataset.v==='book')));
+ const TABMAP={today:'today',book:'book',lesson:'book',learn:'book',surah:'book',duas:'duas',tasbih:'tasbih',stories:'stories',story:'stories',more:'more',quiz:'more',recs:'more',progress:'more'};document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===(TABMAP[view]||view)));
  const m=$('#main');
  if(view==='today')m.innerHTML=vToday();
  else if(view==='learn')m.innerHTML=vLearn();
@@ -817,6 +1202,11 @@ function render(){
  else if(view==='quiz')m.innerHTML=Q?vQuiz():vQuizHome();
  else if(view==='recs'){m.innerHTML=`<h2>Recitation sessions</h2><div class="card">Loading…</div>`;vRecs().then(h=>{if(view==='recs')m.innerHTML=h})}
  else if(view==='progress')m.innerHTML=vProgress();
+ else if(view==='duas')m.innerHTML=vDuas();
+ else if(view==='tasbih'){m.innerHTML=vTasbih();tUpdate(false)}
+ else if(view==='stories')m.innerHTML=vStories();
+ else if(view==='story')m.innerHTML=vStory();
+ else if(view==='more')m.innerHTML=vMore();
  updateHeader()}
 
 function vToday(){
@@ -835,10 +1225,12 @@ function vToday(){
   ${cont}
   <div class="card"><h3>${T('Word of the day','Mot du jour')}</h3><div class="wod"><button class="chip" data-act="word" data-s="${wd.s}" data-a="${wd.a}" data-w="${wd.w-1}" style="min-width:90px"><span class="car">${wd.ar}</span></button>
   <div><div style="font-weight:700">${wd.tr}</div>${meanHTML(wd.en,wd.fr)}<div class="small muted">${SU(wd.s).name} ${wd.s}:${wd.a}</div></div></div></div>
-  <div class="grid2">
-   <button class="tile" data-act="quickquiz" style="text-align:left"><b>✦</b><span>${T('Quick quiz · 8 questions','Quiz rapide · 8 questions')}</span></button>
-   <button class="tile" data-act="recfree" style="text-align:left"><b>🎙</b><span>${T('Record a free session','Enregistrer une séance libre')}</span></button>
-   <button class="tile" data-act="nav" data-v="book" style="text-align:left"><b style="font-family:var(--ar)">أ ب ت</b><span>${T('The method (your book)','La méthode (votre livre)')}</span></button>
+  <div class="grid3">
+   <button class="tile" data-act="nav" data-v="duas" style="text-align:left"><b>🤲</b><span>${T('Duas for loved ones','Douas pour nos proches')}</span></button>
+   <button class="tile" data-act="nav" data-v="tasbih" style="text-align:left"><b>📿 ${day().dh||0}</b><span>${T('Tasbih today','Tasbih du jour')}</span></button>
+   <button class="tile" data-act="nav" data-v="stories" style="text-align:left"><b>🎬</b><span>${T('Prophet stories','Histoires des prophètes')}</span></button>
+   <button class="tile" data-act="quickquiz" style="text-align:left"><b>✦</b><span>${T('Quick quiz','Quiz rapide')}</span></button>
+   <button class="tile" data-act="recfree" style="text-align:left"><b>🎙</b><span>${T('Record','S’enregistrer')}</span></button>
    <button class="tile" data-act="nav" data-v="progress" style="text-align:left"><b>${mastered()}/${TOTAL_AYAT}</b><span>${T('verses mastered','versets maîtrisés')}</span></button>
   </div>
   <div class="card" style="margin-top:14px"><h3>${T('Your daily method','Votre méthode quotidienne')}</h3>
@@ -1029,7 +1421,7 @@ function vProgress(){
  return `<h2>${T('Your progress','Votre progression')}</h2>
  <div class="grid3"><div class="tile"><b>🔥 ${streak()}</b><span>${T('day streak','jours de suite')}</span></div><div class="tile"><b>${mastered()}/${TOTAL_AYAT}</b><span>${T('verses mastered','versets maîtrisés')}</span></div><div class="tile"><b>${wordsKnown()}/${WORDS.length}</b><span>${T('words known','mots connus')}</span></div>
  <div class="tile"><b>${totalMins()}</b><span>${T('total minutes','minutes au total')}</span></div><div class="tile"><b>${acc}%</b><span>${T('quiz accuracy','réussite au quiz')}</span></div><div class="tile"><b>${recs}</b><span>${T('recordings','enregistrements')}</span></div></div>
- <div class="tile" style="margin-top:10px"><b>${booksDone()}/${BOOK.length}</b><span>${T('method lessons complete','leçons de la méthode terminées')}</span></div>
+ <div class="grid3" style="margin-top:10px"><div class="tile"><b>${booksDone()}/${BOOK.length}</b><span>${T('method lessons','leçons de la méthode')}</span></div><div class="tile"><b>${Object.keys(S.stories||{}).length}/${STORIES.length}</b><span>${T('stories watched','histoires vues')}</span></div><div class="tile"><b>${(S.tasbih&&S.tasbih.total)||0}</b><span>${T('dhikr counted','dhikr comptés')}</span></div></div>
  <div class="card" style="margin-top:14px"><h3>${T('Last 7 days (minutes)','7 derniers jours (minutes)')}</h3><div class="week">${days.map((d,i)=>`<div><small>${vals[i]||''}</small><i class="${vals[i]>=g?'goal':''}" style="height:${vals[i]/mx*80}%"></i><small>${d.toLocaleDateString(S.settings.lang==='fr'?'fr-FR':'en-US',{weekday:'narrow'})}</small></div>`).join('')}</div><div class="small muted" style="margin-top:6px">${T('Gold = daily goal reached','Or = objectif du jour atteint')} (${g} min)</div></div>
  <div class="card"><h3>${T('The method — lessons','La méthode — leçons')}</h3>${CHAPTERS.slice(0,6).map(c=>{const ls=BOOK.filter(L=>L.ch===c[0]);const d=ls.filter(L=>bst(L.id).done).length;return `<div style="margin:10px 0"><div class="row" style="justify-content:space-between"><b class="small">${c[0]}. ${T(c[1],c[2])}</b><span class="small muted">${d}/${ls.length}</span></div><div class="bar"><i style="width:${d/ls.length*100}%"></i></div></div>`}).join('')}</div>
  <div class="card"><h3>${T('Chapter 7 — by surah','Chapitre 7 — par sourate')}</h3>${SURAHS.map(su=>{const p=surahProg(su);return `<div style="margin:10px 0"><div class="row" style="justify-content:space-between"><b class="small">${su.name} <span style="font-family:var(--ar);font-weight:400">${su.ar}</span></b><span class="small muted">${p.m}/${p.t}${p.l?` · ${p.l} ${T('in progress','en cours')}`:''}</span></div><div class="bar"><i style="width:${p.m/p.t*100}%"></i></div></div>`}).join('')}</div>
@@ -1071,6 +1463,30 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  case 'prayasr':prayDraft.asr=+d.v;openPraySetup();break;
  case 'praysave':prayerSave();break;
  case 'prayoff':S.prayer=null;save();closeModal();render();break;
+ case 'duacat':duaCat=d.c;render();break;
+ case 'duafem':duaFem[d.id]=d.v==='1';render();break;
+ case 'dualisten':{const d0=DUAS.find(x=>x.id===d.id),dd=duaText(d0);if(d0.s&&!(d0.alt&&duaFem[d0.id])){const it=[{url:ayUrl(d0.s,d0.a),text:dd.ar}];if(d0.a2)it.push({url:ayUrl(d0.s,d0.a2)});playItems(it)}else speak(dd.ar);break}
+ case 'duafav':{S.favs=S.favs||[];const i=S.favs.indexOf(d.id);if(i>=0)S.favs.splice(i,1);else{S.favs.push(d.id);toast(T('Saved to ★','Ajouté aux ★'))}save();render();break}
+ case 'duashare':{const dd=duaText(DUAS.find(x=>x.id===d.id));const txt=`${dd.ar}\n\n${dd.en}\n${dd.fr}\n— ${DUAS.find(x=>x.id===d.id).ref}\n\nMy Daily Coran`;if(AB){try{AB.share(txt);break}catch(e){}}if(navigator.share)navigator.share({text:txt}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast(T('Copied','Copié')));break}
+ case 'nameadd':{const v=($('#namein').value||'').trim();if(!v){toast(T('Type a name first','Saisissez d’abord un nom'));break}S.names=S.names||[];S.names.push({n:v.slice(0,40),c:$('#namecat').value});save();render();break}
+ case 'namedel':S.names.splice(+d.i,1);save();render();break;
+ case 'tmode':{const t=tsS();t.mode=d.m;t.count=0;t.phase=0;save();render();break}
+ case 'tcount':tCount();break;
+ case 'tundo':{const t=tsS();if(t.count>0){t.count--;t.total=Math.max(0,t.total-1);day().dh=Math.max(0,(day().dh||0)-1)}else if(t.mode==='after'&&t.phase>0){t.phase--;t.count=32}save();tUpdate(false);break}
+ case 'treset':{const t=tsS();t.count=0;t.phase=0;save();tUpdate(false);break}
+ case 'tsay':speak(curDhikr().ar,null,false);break;
+ case 'ttheme':tsS().theme=d.k;save();render();break;
+ case 'tvib':tsS().vib=d.v==='1';save();render();break;
+ case 'tsnd':tsS().snd=d.v==='1';save();render();break;
+ case 'tnames':tsS().sayNames=d.v==='1';save();render();break;
+ case 'smode':ST.mode=d.m;if(view==='story')storyGo(ST.i,ST.playing);else render();break;
+ case 'sopen':ST.id=d.id;view='story';storyGo(0,true);break;
+ case 'splay':if(ST.playing){ST.playing=false;stopStory();render()}else storyGo(ST.i,true);break;
+ case 'snext':storyGo(ST.i+1,ST.playing);break;
+ case 'sprev':storyGo(ST.i-1,ST.playing);break;
+ case 'svoice':ST.voice=!ST.voice;storyGo(ST.i,ST.playing);break;
+ case 'sreplay':storyGo(0,true);break;
+ case 'sverse':{const v=STORIES.find(x=>x.id===ST.id).verse;playItems([{url:ayUrl(v.s,v.a),text:v.ar}]);break}
  case 'soundcheck':openSoundCheck();break;
  case 'sctest':scTest(d.k);break;
  case 'soundhelp':soundHelp(d.k,true);break;
@@ -1109,7 +1525,7 @@ $('#importfile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)r
 if(AB){document.addEventListener('click',async e=>{const a=e.target.closest&&e.target.closest('a[download]');if(!a)return;e.preventDefault();
  try{const blob=await (await fetch(a.href)).blob();const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(blob)});
   const ok=AB.saveFile(b64,a.getAttribute('download')||'file',blob.type||'application/octet-stream');toast(ok?T('Saved to Downloads ✓','Enregistré dans Téléchargements ✓'):T('Could not save the file','Impossible d’enregistrer le fichier'))}catch(err){toast(T('Could not save the file','Impossible d’enregistrer le fichier'))}},true)}
-window.__androidBack=()=>{if(!$('#modal').classList.contains('hidden')){closeModal();return true}if(rec){stopRec();return true}if(view==='surah'){view='learn';render();return true}if(view==='lesson'){view='book';render();return true}if(view!=='today'){Q=null;view='today';render();scrollTo(0,0);return true}return false};
+window.__androidBack=()=>{if(!$('#modal').classList.contains('hidden')){closeModal();return true}if(rec){stopRec();return true}if(view==='story'){stopStory();view='stories';render();return true}if(view==='surah'){view='book';render();return true}if(view==='lesson'){view='book';render();return true}if(view!=='today'){Q=null;view='today';render();scrollTo(0,0);return true}return false};
 
 /* ================= TIME TRACKING ================= */
 let lastAct=Date.now();['pointerdown','keydown','scroll','touchstart'].forEach(ev=>addEventListener(ev,()=>lastAct=Date.now(),{passive:true}));
