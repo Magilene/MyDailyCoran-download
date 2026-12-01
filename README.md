@@ -13,9 +13,19 @@ Learn to **read, recognize and understand the Quran** in English and French: les
 
 Updates install over the previous version and keep your progress.
 
-## 💻 Any device (iPhone, computer)
+## 🍎 iPhone and iPad
 
-**[⬇ Download my-daily-coran.html](https://github.com/Magilene/MyDailyCoran-download/raw/main/my-daily-coran.html)**. This is the same app as a single web page. Open it in Safari or Chrome.
+**[Open My Daily Coran](https://magilene.github.io/MyDailyCoran-download/)** in **Safari**, then:
+
+1. Tap the **Share** button ⬆︎ at the bottom of the screen.
+2. Choose **Add to Home Screen**, then **Add**.
+3. Open **Daily Coran** from your home screen. It runs full screen like an app and works offline.
+
+For the Arabic voice: **Settings → Accessibility → Spoken Content → Voices → Arabic**, then download a voice. Turn off silent mode to hear it.
+
+## 💻 Computer or sharing a single file
+
+**[⬇ Download my-daily-coran.html](https://github.com/Magilene/MyDailyCoran-download/raw/main/my-daily-coran.html)**. This is the same app as a single web page. Open it in Chrome, Safari or Edge.
 
 ---
 
