@@ -182,6 +182,12 @@ label.lbl{font-size:13px;font-weight:600;color:var(--muted)}
 .iw{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px 8px 6px}
 .iw .la{font-size:24px}
 .iread{text-align:center;font-style:italic;font-weight:600;color:var(--pri);font-size:15px;line-height:1.5}
+.pic .dphoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.pic .dphoto.ok{opacity:1}
+.pic{height:220px}
+.pcredit{position:absolute;right:8px;top:8px;max-width:70%;font-size:9.5px;line-height:1.3;color:#fff;background:rgba(0,0,0,.38);padding:3px 7px;border-radius:8px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:2}
+.picbtn{z-index:3;top:auto;bottom:12px}
+.picov{z-index:2}
 .ari{font-family:var(--ar);font-size:1.18em;unicode-bidi:isolate}
 .foot{font-size:11.5px;color:var(--muted);text-align:center;margin-top:20px;line-height:1.5}
 /* ---- shared ---- */
@@ -662,7 +668,7 @@ function picSVG(seedN){const r=rng(seedN*7919+13);const scene=seedN%7;let P=PAL[
 function inspCard(greet){const dn=dayNum();const q=INSP[dn%INSP.length];const ch=CHEER[(dn*3+1)%CHEER.length];const st=streak();
  const dateStr=new Date().toLocaleDateString(S.settings.lang==='fr'?'fr-FR':'en-US',{weekday:'long',month:'long',day:'numeric'});
  let extra='';if(st>=2)extra=T(`🔥 ${st} days in a row — keep the chain alive!`,`🔥 ${st} jours de suite — ne brisez pas la chaîne !`);else if(day().goalHit)extra=T('🎉 Today’s goal is done. Beautiful.','🎉 Objectif du jour atteint. Magnifique.');
- return `<div class="insp"><div class="pic">${picSVG(dn+picShift)}<div class="picov"><div class="pdate">${dateStr}</div><div class="pgreet">${greet}${S.settings.name?', '+S.settings.name:''}</div></div><button class="picbtn" data-act="newpic" aria-label="New picture">↻</button></div>
+ return `<div class="insp"><div class="pic">${picSVG(dn+picShift)}<div id="pichost"></div><div class="picov"><div class="pdate">${dateStr}</div><div class="pgreet">${greet}${S.settings.name?', '+S.settings.name:''}</div></div><button class="picbtn" data-act="newpic" aria-label="New picture">↻</button></div>
  <div class="ibody"><div class="ilabel">✦ ${T('Words for today','Paroles du jour')}</div>
  <p class="iar" dir="rtl" lang="ar">${q.ar}</p><div class="iwords" dir="rtl">${q.ar.split(/\s+/).map((w,i)=>`<span class="iw">${letterRow(w,false,i>0)}</span>`).join('')}</div><div class="iread">${readLine(q.ar)}</div><div class="lkey" style="text-align:center;margin:4px 0 8px">${T('“a a” = hold 2 beats · “—” = silent · read right ← left','« a a » = tenir 2 temps · « — » = muet · lire de droite ← à gauche')}</div>${meanHTML(q.en,q.fr)}<div class="iref">— ${q.ref}</div>
  <div class="cheer">💛 ${T(ch[0],ch[1])}${extra?`<br>${extra}`:''}</div>
@@ -1078,6 +1084,39 @@ function vMore(){const tile=(act,v,ic,en,fr,sub)=>`<button class="tile" data-act
  ${tile('nav','quiz','✦','Quiz','Quiz')}${tile('nav','recs','🎙','Recordings','Enregistrements')}${tile('nav','progress','▦','Progress','Progression')}${tile('prayset','','🕌','Prayer times','Horaires de prière')}${tile('soundcheck','','🔊','Sound check','Test du son')}${tile('settings','','⚙︎','Settings','Réglages')}</div>
  <p class="foot">My Daily Coran · ${T('Read · Recognize · Understand','Lire · Reconnaître · Comprendre')}</p>`}
 
+/* ================= DAILY PHOTO (Wikimedia Commons featured pictures) ================= */
+// Every photo is a Commons "featured picture" under a free licence; credit and licence come from Commons itself.
+const FP='incategory:"Featured_pictures_on_Wikimedia_Commons"';
+const PHOTO_TOPICS=[['mosque','Mosques','Mosquées'],['waterfall','Waterfalls','Cascades'],['minaret','Minarets','Minarets'],['desert dunes','Deserts','Déserts'],['masjid','Mosques','Mosquées'],['mountain lake','Mountains & lakes','Montagnes et lacs'],['Islamic architecture','Islamic architecture','Architecture islamique'],['sunrise landscape','Sunrise','Lever du soleil'],['oasis palm','Oases','Oasis'],['autumn forest','Forests','Forêts'],['Milky Way night sky','Night sky','Ciel nocturne'],['flowers meadow','Flowers','Fleurs'],['mosque interior dome','Domes','Coupoles'],['snow mountains','Mountains','Montagnes']];
+const PHOTO_BLOCK=/\b(people|person|persons|man|men|woman|women|girl|girls|boy|boys|child|children|kid|portrait|nude|naked|bikini|swim\w*|beach|wedding|bride|selfie|crowd|tourist\w*|model|fashion|church|cathedral|temple|shrine|statue|idol|cross|pig|alcohol|wine|beer|bar)\b/i;
+let photoState=null;
+function photoKey(){return 'mdc_photo_'+today()}
+function photoCached(){try{const j=JSON.parse(localStorage.getItem(photoKey())||'null');return j}catch(e){return null}}
+function photoSave(p){try{Object.keys(localStorage).filter(k=>k.startsWith('mdc_photo_')&&k!==photoKey()).forEach(k=>localStorage.removeItem(k));localStorage.setItem(photoKey(),JSON.stringify(p))}catch(e){}}
+async function fetchPhoto(shift){
+ const dn=dayNum()+(shift||0);const topic=PHOTO_TOPICS[((dn%PHOTO_TOPICS.length)+PHOTO_TOPICS.length)%PHOTO_TOPICS.length];
+ const tryOnce=async off=>{const q=new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',generator:'search',gsrnamespace:'6',gsrlimit:'30',gsroffset:String(off),gsrsearch:topic[0]+' '+FP,prop:'imageinfo',iiprop:'url|size|mime|extmetadata',iiurlwidth:'1280',iiextmetadatafilter:'LicenseShortName|Artist|ObjectName|ImageDescription|Categories'});
+  const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),9000);
+  const res=await fetch('https://commons.wikimedia.org/w/api.php?'+q,{signal:ctl.signal});clearTimeout(to);if(!res.ok)throw new Error('http');
+  const j=await res.json();const pages=((j.query||{}).pages||[]).filter(p=>p.imageinfo&&p.imageinfo[0]);
+  const strip=h=>String(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  return pages.map(p=>{const ii=p.imageinfo[0],md=ii.extmetadata||{},v=k=>strip((md[k]||{}).value);return{title:p.title,url:ii.thumburl,page:ii.descriptionurl,w:ii.width,h:ii.height,mime:ii.mime,lic:v('LicenseShortName'),artist:v('Artist').slice(0,60),name:(v('ObjectName')||p.title.replace(/^File:/,'').replace(/\.[a-z]+$/i,'').replace(/_/g,' ')).slice(0,70),text:(p.title+' '+v('ImageDescription')+' '+v('Categories'))}})
+   .filter(x=>x.url&&x.mime==='image/jpeg'&&x.w>=1400&&x.w>=x.h*1.2&&/^(CC|Public domain|PD)/i.test(x.lic)&&!PHOTO_BLOCK.test(x.text))};
+ let list=[];try{list=await tryOnce((dn*7)%90)}catch(e){}
+ if(!list.length){try{list=await tryOnce(0)}catch(e){}}
+ if(!list.length)return null;
+ const p=list[((dn*13)%list.length+list.length)%list.length];
+ return{url:p.url,page:p.page,name:p.name,artist:p.artist,lic:p.lic,topic:[topic[1],topic[2]]}}
+function photoHTML(p){if(!p)return '';const safe=s=>String(s||'').replace(/[<>"]/g,'');
+ return `<img class="dphoto" src="${safe(p.url)}" alt="${safe(p.name)}" referrerpolicy="no-referrer" onload="this.classList.add('ok')" onerror="this.remove()"><a class="pcredit" href="${safe(p.page)}" target="_blank" rel="noopener">📷 ${safe(p.name)} · ${safe(p.artist)||'Wikimedia Commons'} · ${safe(p.lic)}</a>`}
+async function loadDailyPhoto(force){
+ const box=document.getElementById('pichost');if(!box)return;
+ if(!force){const c=photoCached();if(c){box.innerHTML=photoHTML(c);return}}
+ if(!navigator.onLine)return;
+ const p=await fetchPhoto(picShift);if(!p)return;
+ if(!force||picShift===0)photoSave(p);
+ const b2=document.getElementById('pichost');if(b2)b2.innerHTML=photoHTML(p)}
+
 /* ================= UI HELPERS ================= */
 let view='today',curS=1,curL=1;
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
@@ -1194,7 +1233,7 @@ function recExt(type){return /mp4|aac|m4a/.test(type)?'m4a':/ogg/.test(type)?'og
 function render(){
  const TABMAP={today:'today',book:'book',lesson:'book',learn:'book',surah:'book',duas:'duas',tasbih:'tasbih',stories:'stories',story:'stories',more:'more',quiz:'more',recs:'more',progress:'more'};document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===(TABMAP[view]||view)));
  const m=$('#main');
- if(view==='today')m.innerHTML=vToday();
+ if(view==='today'){m.innerHTML=vToday();loadDailyPhoto(picShift!==0)}
  else if(view==='learn')m.innerHTML=vLearn();
  else if(view==='surah'){m.innerHTML=vSurah(curS);SU(curS).ayat.forEach((_,i)=>{if(ast(curS,i+1).r)showLatest(curS,i+1)})}
  else if(view==='book')m.innerHTML=vBook();
