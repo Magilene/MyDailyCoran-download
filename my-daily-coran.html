@@ -200,6 +200,16 @@ label.lbl{font-size:13px;font-weight:600;color:var(--muted)}
 .chal{background:var(--soft);border-radius:12px;padding:10px 12px}
 .chal b{color:var(--pri);font-size:13px}.chal p{margin:4px 0 8px;font-size:14.5px;line-height:1.5}
 .chal.done{background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.tchbar{position:fixed;left:10px;right:10px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:41;background:var(--pri);color:#fff;border-radius:16px;padding:10px 12px 8px;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:560px;margin:0 auto}
+.tchbar.hidden{display:none}
+.tchtop{display:flex;align-items:center;gap:8px}
+.tchlab{flex:1;min-width:0;display:flex;flex-direction:column;font-size:13px;line-height:1.3}
+.tchlab span{opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tchbar button{border:0;background:rgba(255,255,255,.18);color:#fff;width:38px;height:38px;border-radius:50%;font-size:16px;flex:none}
+.tchbar button#tchrep.on{background:#fff;color:var(--pri)}
+.tchtrack{height:4px;background:rgba(255,255,255,.25);border-radius:9px;margin-top:8px;overflow:hidden}.tchtrack i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.speaking{outline:3px solid var(--gold)!important;outline-offset:2px;background:var(--gold-soft)!important;transform:scale(1.06);transition:transform .15s;z-index:1;position:relative}
+.tchbtn{width:100%;justify-content:center;font-size:15.5px;padding:12px;margin-top:12px}
 .ari{font-family:var(--ar);font-size:1.18em;unicode-bidi:isolate}
 .foot{font-size:11.5px;color:var(--muted);text-align:center;margin-top:20px;line-height:1.5}
 /* ---- shared ---- */
@@ -299,6 +309,7 @@ button,.ringwrap{touch-action:manipulation}
   <button class="iconbtn" data-act="settings" aria-label="Settings">⚙︎</button>
 </header>
 <main id="main"></main>
+<div class="tchbar hidden" id="tchbar"><div class="tchtop"><div id="tchlab" class="tchlab"></div><button id="tchrep" data-act="tchrep" title="Repeat pauses">🔁</button><button id="tchplay" data-act="tchplay">⏸</button><button data-act="tchstop">⏹</button></div><div class="tchtrack"><i id="tchprog"></i></div></div>
 <div class="recbar hidden" id="recbar"><span class="pulse"></span><b id="reclabel">Recording…</b><span id="rectime">0:00</span><button data-act="stoprec">Stop</button></div>
 <nav class="tabs" id="tabs">
   <button data-act="nav" data-v="today"><span class="i">☀︎</span>Today</button>
@@ -1281,6 +1292,46 @@ async function loadDailyPhoto(force){
  if(!force||picShift===0)photoSave(p);
  const b2=document.getElementById('pichost');if(b2)b2.innerHTML=photoHTML(p)}
 
+/* ================= TEACHER MODE (Method lessons read aloud like an instructor) ================= */
+let TCH=null,tchTok=0;
+function sayTo(text,lang,cb){const tok=++tchTok;let fired=false;const done=()=>{if(fired||tok!==tchTok)return;fired=true;cb&&cb()};
+ const est=()=>setTimeout(done,Math.max(1200,text.length*(lang==='ar'?170:62)/S.settings.rate));
+ if(AB){try{ttsCb=done;if(lang==='ar')AB.speak(text,0.7*S.settings.rate);else AB.speakLang(text,0.95*S.settings.rate,lang==='fr'?'fr-FR':'en-US');return}catch(e){}}
+ if('speechSynthesis' in window){const vs=speechSynthesis.getVoices();if(voicesLoaded&&(!vs.length||(lang==='ar'&&!arVoice))){if(lang==='ar')soundHelp('voice');est();return}
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==='ar'?'ar-SA':lang==='fr'?'fr-FR':'en-US';
+  const vv=lang==='ar'?arVoice:speechSynthesis.getVoices().find(x=>x.lang&&x.lang.toLowerCase().startsWith(lang));if(vv)u.voice=vv;u.rate=(lang==='ar'?0.7:0.95)*S.settings.rate;
+  let started=false;u.onstart=()=>{started=true};u.onend=done;u.onerror=()=>{if(!started)est();else done()};speechSynthesis.speak(u);
+  setTimeout(()=>{if(tok===tchTok&&!started&&!speechSynthesis.speaking)est()},2500);return}catch(e){}}
+ est()}
+// split a sentence into Latin parts (instructor voice) and Arabic parts (Arabic voice)
+function mixedSteps(text,lang){const out=[];const re=/[؀-ۿ][؀-ۿـً-ٰٟۥۦ ،]*/g;let last=0,m;
+ while((m=re.exec(text))){const before=text.slice(last,m.index).replace(/[=()«»“”]/g,' ').replace(/\s+/g,' ').trim();if(before.replace(/[^\p{L}\p{N}]/gu,'').length)out.push({l:lang,t:before});out.push({l:'ar',t:m[0].trim()});last=m.index+m[0].length}
+ const rest=text.slice(last).replace(/[=()«»“”]/g,' ').replace(/\s+/g,' ').trim();if(rest.replace(/[^\p{L}\p{N}]/gu,'').length)out.push({l:lang,t:rest});return out}
+function gridTexts(L){if(L.gen==='letters'||L.gen==='forms')return LETTERS.map(l=>l[2]);
+ if(L.gen==='lunar')return LUNAR.map(c=>'الْ'+c);if(L.gen==='solar')return SOLAR.map(c=>'ال'+c+'ّ');
+ return LETTERS.map((_,i)=>syl(L.gen,i)[0])}
+function teacherSteps(L,part){const lang=narrLang(),E=(en,fr)=>lang==='fr'?fr:en,st=[];
+ if(part==='all'){st.push({l:lang,t:E(`Lesson ${L.id}: ${L.t[0]}.`,`Leçon ${L.id} : ${L.t[1]}.`),lab:E('Introduction','Introduction')});
+  st.push(...mixedSteps(L.ex[lang==='fr'?1:0],lang).map(x=>Object.assign(x,{lab:E('The rule','La règle')})));
+  st.push(...mixedSteps(E('Advice: ','Conseil : ')+L.tip[lang==='fr'?1:0],lang).map(x=>Object.assign(x,{lab:E('Advice','Conseil')})))}
+ if(part==='all'||part==='grid'){const tx=gridTexts(L);
+  st.push({l:lang,t:L.gen==='letters'?E('Now listen to each letter, and repeat after me.','Maintenant, écoute chaque lettre et répète après moi.'):L.gen==='forms'?E('Listen to each letter name, and look at its four shapes. Repeat after me.','Écoute le nom de chaque lettre et regarde ses quatre formes. Répète après moi.'):E('Now listen, and repeat after me.','Maintenant, écoute et répète après moi.'),lab:E('Read the grid','Lecture de la grille')});
+  tx.forEach((t,i)=>st.push({l:'ar',t,tk:'g'+i,gap:true,lab:E('Repeat after me','Répète après moi')}))}
+ if((part==='all'||part==='words')&&L.words.length){st.push({l:lang,t:E('Now the words from the book. Listen, repeat, and learn the meaning.','Maintenant, les mots du livre. Écoute, répète, et apprends le sens.'),lab:E('Words from the book','Mots du livre')});
+  L.words.forEach((w,j)=>{st.push({l:'ar',t:w[0],tk:'w'+j,gap:true,lab:E('Repeat after me','Répète après moi')});st.push({l:lang,t:lang==='fr'?w[3]:w[2],tk:'w'+j,lab:E('Meaning','Sens')})})}
+ st.push({l:lang,t:part==='all'?E('Excellent! Now read the whole lesson aloud by yourself, and record your voice to compare. Bārak Allāhu fīk!','Excellent ! Maintenant, lis toute la leçon seul à voix haute, et enregistre-toi pour comparer. Bārak Allāhu fīk !'):E('Well done! Try it again on your own.','Bravo ! Essaie encore tout seul.'),lab:E('Well done','Bravo')});
+ return st}
+function startTeacher(id,part){stopAudio();const L=BOOK.find(x=>x.id===id);TCH={id,steps:teacherSteps(L,part),i:0,paused:false,rep:S.settings.tchRep!==false,timer:null};tchBar();tchRun()}
+function tchHighlight(tk){document.querySelectorAll('.speaking').forEach(e=>e.classList.remove('speaking'));if(!tk)return;const el=document.querySelector(`[data-tk="${tk}"]`);if(el){el.classList.add('speaking');el.scrollIntoView({block:'center',behavior:'smooth'})}}
+function tchRun(){if(!TCH||TCH.paused)return;const s=TCH.steps[TCH.i];if(!s){tchStop(true);return}
+ tchHighlight(s.tk);tchBar();
+ sayTo(s.t,s.l,()=>{if(!TCH)return;TCH.i++;const g=s.gap&&TCH.rep?Math.max(1300,(1500+s.t.length*70)/S.settings.rate):300;clearTimeout(TCH.timer);TCH.timer=setTimeout(tchRun,g)})}
+function tchStop(finished){if(!TCH)return;clearTimeout(TCH.timer);tchTok++;try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}if(AB){try{AB.stopSpeaking()}catch(e){}}
+ const id=TCH.id;TCH=null;tchHighlight(null);tchBar();if(finished){day().xp+=5;save();toast(T('Lesson read with the teacher ✓ +5 XP','Leçon lue avec l’enseignant ✓ +5 XP'))}}
+function tchBar(){const bar=$('#tchbar');if(!TCH){bar.classList.add('hidden');return}const s=TCH.steps[Math.min(TCH.i,TCH.steps.length-1)]||{};
+ bar.classList.remove('hidden');$('#tchlab').innerHTML=`<b>👩‍🏫 ${s.lab||''}</b><span>${s.l==='ar'?`<span style="font-family:var(--ar);font-size:18px">${s.t}</span>`:String(s.t||'').slice(0,70)}</span>`;
+ $('#tchprog').style.width=(TCH.i/TCH.steps.length*100)+'%';$('#tchplay').textContent=TCH.paused?'▶':'⏸';$('#tchrep').classList.toggle('on',TCH.rep)}
+
 /* ================= UI HELPERS ================= */
 let view='today',curS=1,curL=1;
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
@@ -1317,7 +1368,7 @@ function speak(text,cb,quiet){
  let started=false;u.onstart=()=>{started=true};u.onend=()=>cb&&cb();u.onerror=()=>{cb&&cb()};
  speechSynthesis.speak(u);setTimeout(()=>{if(!quiet&&!started&&!speechSynthesis.speaking&&!arVoice)soundHelp('voice')},2500)}
 let qToken=0,stallTimer=null;
-function stopAudio(){qToken++;try{storyTok++;clearTimeout(storyTimer)}catch(e){}if(AB){try{AB.stopSpeaking()}catch(e){}}clearTimeout(stallTimer);player.pause();player.onended=null;player.onerror=null;player.onplaying=null;if('speechSynthesis' in window)speechSynthesis.cancel();document.querySelectorAll('.ayah.playing').forEach(e=>e.classList.remove('playing'))}
+function stopAudio(){qToken++;try{if(TCH)tchStop(false)}catch(e){}try{storyTok++;clearTimeout(storyTimer)}catch(e){}if(AB){try{AB.stopSpeaking()}catch(e){}}clearTimeout(stallTimer);player.pause();player.onended=null;player.onerror=null;player.onplaying=null;if('speechSynthesis' in window)speechSynthesis.cancel();document.querySelectorAll('.ayah.playing').forEach(e=>e.classList.remove('playing'))}
 // items: [{url: string | string[], text, onstart}]
 function playItems(items,done){stopAudio();const tok=qToken;let i=0;
  const next=()=>{if(tok!==qToken)return;clearTimeout(stallTimer);if(i>=items.length){document.querySelectorAll('.ayah.playing').forEach(e=>e.classList.remove('playing'));done&&done();return}
@@ -1502,19 +1553,20 @@ function vBook(){
   BOOK.filter(L=>L.ch===c[0]).forEach(L=>{const b=bst(L.id);h+=`<button class="surahcard" data-act="lesson" data-i="${L.id}"><span class="snum" style="${b.done?'background:var(--ok);color:#fff':''}">${b.done?'✓':L.id}</span><span class="sname"><b>${TL(L.t)}</b><span class="small muted">${T('Read','Lu')} ${Math.min(b.reads,L.target)}/${L.target} · ${T('quiz','quiz')} ${b.best}/8</span></span><span class="sar" style="font-size:20px">${L.ar}</span></button>`})});
  return h}
 function sylGrid(L){
- if(L.gen==='letters')return `<div class="lgrid" dir="${S.settings.order}">${LETTERS.map((l,i)=>`<button class="lbtn" data-act="letter" data-i="${i}"><span class="car" lang="ar">${l[0]}</span><small>${l[1]}</small></button>`).join('')}</div>`;
- if(L.gen==='forms'){const J='ـ';return `<div class="small muted" style="display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-weight:600;margin-bottom:4px" dir="rtl"><span>${T('alone','isolée')}</span><span>${T('start','début')}</span><span>${T('middle','milieu')}</span><span>${T('end','fin')}</span></div>`+LETTERS.map((l,i)=>{const c=l[0];return `<button class="forms" data-act="letter" data-i="${i}" dir="rtl" style="width:100%;border:0;background:none;padding:0;margin:4px 0"><div><span class="car">${c}</span></div><div><span class="car">${l[6]?c+J:c}</span></div><div><span class="car">${l[6]?J+c+J:J+c}</span></div><div><span class="car">${J+c}</span></div></button>`}).join('')}
- if(L.gen==='lunar'||L.gen==='solar'){const set=L.gen==='lunar'?LUNAR:SOLAR;return `<div class="lgrid" dir="rtl">${set.map(c=>{const i=LETTERS.findIndex(l=>l[0]===c);return `<button class="lbtn" data-act="say" data-t="${L.gen==='lunar'?'الْ'+c:'ال'+c+'ّ'}"><span class="car">${c}</span><small>${i>=0?LETTERS[i][1]:'Hamza'}</small></button>`}).join('')}</div><p class="small muted" style="margin-top:8px">${L.gen==='lunar'?T('Lām pronounced: al-q…, al-k…, al-b…','Lām prononcé : al-q…, al-k…, al-b…'):T('Lām silent, letter doubled: ash-sh…, ar-r…, an-n…','Lām muet, lettre doublée : ach-ch…, ar-r…, an-n…')}</p>`}
- return `<div class="lgrid" dir="rtl">${LETTERS.map((_,i)=>{const s=syl(L.gen,i);return `<button class="lbtn" data-act="say" data-t="${s[0]}"><span class="car" lang="ar">${s[0]}</span><small>${s[1]}</small></button>`}).join('')}</div>`}
+ if(L.gen==='letters')return `<div class="lgrid" dir="${S.settings.order}">${LETTERS.map((l,i)=>`<button class="lbtn" data-tk="g${i}" data-act="letter" data-i="${i}"><span class="car" lang="ar">${l[0]}</span><small>${l[1]}</small></button>`).join('')}</div>`;
+ if(L.gen==='forms'){const J='ـ';return `<div class="small muted" style="display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-weight:600;margin-bottom:4px" dir="rtl"><span>${T('alone','isolée')}</span><span>${T('start','début')}</span><span>${T('middle','milieu')}</span><span>${T('end','fin')}</span></div>`+LETTERS.map((l,i)=>{const c=l[0];return `<button class="forms" data-tk="g${i}" data-act="letter" data-i="${i}" dir="rtl" style="width:100%;border:0;background:none;padding:0;margin:4px 0"><div><span class="car">${c}</span></div><div><span class="car">${l[6]?c+J:c}</span></div><div><span class="car">${l[6]?J+c+J:J+c}</span></div><div><span class="car">${J+c}</span></div></button>`}).join('')}
+ if(L.gen==='lunar'||L.gen==='solar'){const set=L.gen==='lunar'?LUNAR:SOLAR;return `<div class="lgrid" dir="rtl">${set.map((c,k)=>{const i=LETTERS.findIndex(l=>l[0]===c);return `<button class="lbtn" data-tk="g${k}" data-act="say" data-t="${L.gen==='lunar'?'الْ'+c:'ال'+c+'ّ'}"><span class="car">${c}</span><small>${i>=0?LETTERS[i][1]:'Hamza'}</small></button>`}).join('')}</div><p class="small muted" style="margin-top:8px">${L.gen==='lunar'?T('Lām pronounced: al-q…, al-k…, al-b…','Lām prononcé : al-q…, al-k…, al-b…'):T('Lām silent, letter doubled: ash-sh…, ar-r…, an-n…','Lām muet, lettre doublée : ach-ch…, ar-r…, an-n…')}</p>`}
+ return `<div class="lgrid" dir="rtl">${LETTERS.map((_,i)=>{const s=syl(L.gen,i);return `<button class="lbtn" data-tk="g${i}" data-act="say" data-t="${s[0]}"><span class="car" lang="ar">${s[0]}</span><small>${s[1]}</small></button>`}).join('')}</div>`}
 function vLesson(id){const L=BOOK.find(x=>x.id===id),b=bst(id);const i=BOOK.indexOf(L);
  let h=`<button class="btn sm" data-act="nav" data-v="book">← ${T('The Method','La Méthode')}</button>
  <div class="card surahhead" style="margin-top:12px"><div class="small muted">${T('Chapter','Chapitre')} ${L.ch} · ${TL(L.chT)} · ${T('Lesson','Leçon')} ${L.id}</div><span class="sar" lang="ar" style="font-size:32px">${L.ar}</span><b style="font-size:18px">${TL(L.t)}</b>
  ${b.done?`<div style="margin-top:8px"><span class="stat s3">✓ ${T('Complete','Terminée')}</span></div>`:''}</div>
- <div class="card"><h3>${T('The rule','La règle')}</h3>${S.settings.lang!=='fr'?`<p style="line-height:1.6;margin:0 0 8px">${bd(L.ex[0])}</p>`:''}${S.settings.lang!=='en'?`<p style="line-height:1.6;margin:0" class="${S.settings.lang==='both'?'muted':''}">${bd(L.ex[1])}</p>`:''}</div>
+ <div class="card"><h3>${T('The rule','La règle')}</h3>${S.settings.lang!=='fr'?`<p style="line-height:1.6;margin:0 0 8px">${bd(L.ex[0])}</p>`:''}${S.settings.lang!=='en'?`<p style="line-height:1.6;margin:0" class="${S.settings.lang==='both'?'muted':''}">${bd(L.ex[1])}</p>`:''}
+ <button class="btn pri tchbtn" data-act="teach" data-i="${L.id}" data-p="all">👩‍🏫 ${T('Learn with the teacher — read aloud','Apprendre avec l’enseignant — lecture à voix haute')}</button></div>
  <div class="note" style="margin:0 0 14px"><b>${T('From the teacher’s guide','Guide de l’enseignant')}</b><p>${bd(TL(L.tip))}</p></div>`;
  if(L.id===3)h+=`<div class="card"><h3>${T('The vowel marks at a glance','Les signes-voyelles en un coup d’œil')}</h3><div class="lgrid" dir="rtl">${HARAKAT.map((x,j)=>`<button class="lbtn" data-act="harakah" data-i="${j}"><span class="car">${x[0]}</span><small>${x[2]}</small></button>`).join('')}</div></div>`;
- h+=`<div class="card"><h3>${L.gen==='letters'?T('Tap a letter','Touchez une lettre'):L.gen==='forms'?T('The 4 shapes of each letter','Les 4 formes de chaque lettre'):T('Read the grid aloud (right → left)','Lisez la grille à voix haute (de droite à gauche)')}</h3>${sylGrid(L)}<p class="small muted" style="margin:10px 0 0">${T('Tap to hear (device Arabic voice).','Touchez pour écouter (voix arabe de l’appareil).')}</p></div>`;
- if(L.words.length)h+=`<div class="card"><h3>${T('Words from the book','Mots du livre')}</h3>${pronKey()}<div class="chips" dir="${S.settings.order}">${L.words.map((w,j)=>`<button class="chip${S.settings.pron==='letter'?' lm':''}" data-act="lword" data-i="${L.id}" data-w="${j}">${S.settings.pron==='letter'?letterRow(w[0]):`<span class="car" lang="ar">${w[0]}</span>${S.settings.tr?`<span class="ctr">${w[1]}</span>`:''}`}${S.settings.lang!=='fr'?`<span class="cm">${w[2]}</span>`:''}${S.settings.lang!=='en'?`<span class="cm fr">${w[3]}</span>`:''}${w[4]?'<i class="dot"></i>':''}</button>`).join('')}</div></div>`;
+ h+=`<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><span></span><button class="btn sm" data-act="teach" data-i="${L.id}" data-p="grid">👩‍🏫 ${T('Teacher','Enseignant')}</button></div><h3>${L.gen==='letters'?T('Tap a letter','Touchez une lettre'):L.gen==='forms'?T('The 4 shapes of each letter','Les 4 formes de chaque lettre'):T('Read the grid aloud (right → left)','Lisez la grille à voix haute (de droite à gauche)')}</h3>${sylGrid(L)}<p class="small muted" style="margin:10px 0 0">${T('Tap to hear (device Arabic voice).','Touchez pour écouter (voix arabe de l’appareil).')}</p></div>`;
+ if(L.words.length)h+=`<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h3 style="margin:0">${T('Words from the book','Mots du livre')}</h3><button class="btn sm" data-act="teach" data-i="${L.id}" data-p="words">👩‍🏫 ${T('Teacher','Enseignant')}</button></div>${pronKey()}<div class="chips" dir="${S.settings.order}">${L.words.map((w,j)=>`<button class="chip${S.settings.pron==='letter'?' lm':''}" data-tk="w${j}" data-act="lword" data-i="${L.id}" data-w="${j}">${S.settings.pron==='letter'?letterRow(w[0]):`<span class="car" lang="ar">${w[0]}</span>${S.settings.tr?`<span class="ctr">${w[1]}</span>`:''}`}${S.settings.lang!=='fr'?`<span class="cm">${w[2]}</span>`:''}${S.settings.lang!=='en'?`<span class="cm fr">${w[3]}</span>`:''}${w[4]?'<i class="dot"></i>':''}</button>`).join('')}</div></div>`;
  const rd=Math.min(b.reads,L.target);
  h+=`<div class="card"><h3>${T('Your practice','Votre entraînement')}</h3>
  <div class="row" style="justify-content:space-between"><span class="small">${T('Read the whole lesson aloud','Lire toute la leçon à voix haute')}: <b>${rd}/${L.target}</b></span><button class="btn pri sm" data-act="readplus" data-i="${L.id}">+1 ${T('read','lecture')}</button></div>
@@ -1687,6 +1739,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  case 'tvib':tsS().vib=d.v==='1';save();render();break;
  case 'tsnd':tsS().snd=d.v==='1';save();render();break;
  case 'tnames':tsS().sayNames=d.v==='1';save();render();break;
+ case 'teach':startTeacher(+d.i,d.p);break;
+ case 'tchplay':if(TCH){TCH.paused=!TCH.paused;if(TCH.paused){clearTimeout(TCH.timer);tchTok++;try{speechSynthesis.cancel()}catch(e){}if(AB){try{AB.stopSpeaking()}catch(e){}}tchBar()}else tchRun()}break;
+ case 'tchstop':tchStop(false);break;
+ case 'tchrep':if(TCH){TCH.rep=!TCH.rep;S.settings.tchRep=TCH.rep;save();tchBar();toast(TCH.rep?T('Repeat-after-me pauses on','Pauses « répète après moi » activées'):T('Repeat-after-me pauses off','Pauses « répète après moi » désactivées'))}break;
  case 'hideinstall':S.installTipHidden=true;save();render();break;
  case 'chaldone':{S.challenges=S.challenges||{};if(S.challenges[d.id])delete S.challenges[d.id];else{S.challenges[d.id]=today();day().xp+=15;toast(T('Challenge done ✓ +15 XP','Défi réussi ✓ +15 XP'))}save();render();break}
  case 'smode':ST.mode=d.m;if(view==='story')storyGo(ST.i,ST.playing);else render();break;
@@ -1735,7 +1791,7 @@ $('#importfile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)r
 if(AB){document.addEventListener('click',async e=>{const a=e.target.closest&&e.target.closest('a[download]');if(!a)return;e.preventDefault();
  try{const blob=await (await fetch(a.href)).blob();const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(blob)});
   const ok=AB.saveFile(b64,a.getAttribute('download')||'file',blob.type||'application/octet-stream');toast(ok?T('Saved to Downloads ✓','Enregistré dans Téléchargements ✓'):T('Could not save the file','Impossible d’enregistrer le fichier'))}catch(err){toast(T('Could not save the file','Impossible d’enregistrer le fichier'))}},true)}
-window.__androidBack=()=>{if(!$('#modal').classList.contains('hidden')){closeModal();return true}if(rec){stopRec();return true}if(view==='story'){stopStory();view='stories';render();return true}if(view==='surah'){view='book';render();return true}if(view==='lesson'){view='book';render();return true}if(view!=='today'){Q=null;view='today';render();scrollTo(0,0);return true}return false};
+window.__androidBack=()=>{if(TCH){tchStop(false);return true}if(!$('#modal').classList.contains('hidden')){closeModal();return true}if(rec){stopRec();return true}if(view==='story'){stopStory();view='stories';render();return true}if(view==='surah'){view='book';render();return true}if(view==='lesson'){view='book';render();return true}if(view!=='today'){Q=null;view='today';render();scrollTo(0,0);return true}return false};
 
 /* ================= TIME TRACKING ================= */
 let lastAct=Date.now();['pointerdown','keydown','scroll','touchstart'].forEach(ev=>addEventListener(ev,()=>lastAct=Date.now(),{passive:true}));
