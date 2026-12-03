@@ -210,6 +210,11 @@ label.lbl{font-size:13px;font-weight:600;color:var(--muted)}
 .tchtrack{height:4px;background:rgba(255,255,255,.25);border-radius:9px;margin-top:8px;overflow:hidden}.tchtrack i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
 .speaking{outline:3px solid var(--gold)!important;outline-offset:2px;background:var(--gold-soft)!important;transform:scale(1.06);transition:transform .15s;z-index:1;position:relative}
 .tchbtn{width:100%;justify-content:center;font-size:15.5px;padding:12px;margin-top:12px}
+.rtlflow{display:flex;flex-wrap:wrap;gap:2px .5em;justify-content:center}
+.trline.rtlflow{justify-content:flex-start}
+.chip .wn,.iw .wn{position:absolute;top:3px;left:5px;font-style:normal;font-size:10px;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:0 4px;line-height:15px}
+.iw{position:relative;padding-top:14px}
+.chip.lm{padding-top:16px}
 .ari{font-family:var(--ar);font-size:1.18em;unicode-bidi:isolate}
 .foot{font-size:11.5px;color:var(--muted);text-align:center;margin-top:20px;line-height:1.5}
 /* ---- shared ---- */
@@ -546,9 +551,10 @@ const today=()=>dkey(new Date());
 const SU=n=>SURAHS.find(s=>s.n===n);
 const TOTAL_AYAT=SURAHS.reduce((t,s)=>t+s.ayat.length,0);
 const STLBL=["New","Learning","Reviewing","Mastered"];
-const DEF={settings:{lang:'both',order:'ltr',tr:true,pron:'letter',goal:10,rate:1,name:''},ayah:{},words:{},days:{},quiz:{t:0,c:0},last:null,book:{},prayer:null,names:[],favs:[],stories:{},tasbih:null,challenges:{}};
+const DEF={settings:{lang:'both',order:'rtl',tr:true,pron:'letter',goal:10,rate:1,name:''},ayah:{},words:{},days:{},quiz:{t:0,c:0},last:null,book:{},prayer:null,names:[],favs:[],stories:{},tasbih:null,challenges:{}};
 let S;
 function load(){let o=null;try{o=JSON.parse(localStorage.getItem('mdc_v1'))}catch(e){}S=Object.assign(JSON.parse(JSON.stringify(DEF)),o||{});S.settings=Object.assign({},DEF.settings,(o&&o.settings)||{});}
+function migrateRTL(){if(!S.settings.rtlV2){S.settings.order='rtl';S.settings.rtlV2=true;save()}}
 function save(){try{localStorage.setItem('mdc_v1',JSON.stringify(S))}catch(e){}}
 function day(k){k=k||today();if(!S.days[k])S.days[k]={sec:0,xp:0,plays:0,recs:0};return S.days[k]}
 const ak=(s,a)=>s+':'+a;
@@ -600,6 +606,7 @@ function pron(word,mid){
   const joinNext=i<n-1&&!NOJOIN.includes(b)&&nc[0]!=='ء';
   res.push({d:(joinPrev?'\u0640':'')+c+(joinNext?'\u0640':''),t:t||'·'})}
  return res}
+function readHTML(text,cls){const ws=text.split(/\s+/);return `<div class="rtlflow ${cls||'iread'}" dir="rtl">${ws.map((w,i)=>`<span dir="ltr">${pron(w,i>0).map(p=>p.t).filter(t=>t!=='—'&&t!=='·').join('')}</span>`).join('')}</div>`}
 function readLine(text){return text.split(/\s+/).map((w,i)=>pron(w,i>0).map(p=>p.t).filter(t=>t!=='—'&&t!=='·').join('')).join(' ')}
 function letterRow(word,big,mid){return `<span class="lrow${big?' big':''}" dir="rtl">${pron(word,mid).map(p=>`<span class="lc"><span class="la" lang="ar">${p.d}</span><span class="lt${p.t==='—'?' sil':''}">${p.t}</span></span>`).join('')}</span>`}
 
@@ -697,7 +704,7 @@ function inspCard(greet){const dn=dayNum();const q=INSP[dn%INSP.length];const ch
  let extra='';if(st>=2)extra=T(`🔥 ${st} days in a row — keep the chain alive!`,`🔥 ${st} jours de suite — ne brisez pas la chaîne !`);else if(day().goalHit)extra=T('🎉 Today’s goal is done. Beautiful.','🎉 Objectif du jour atteint. Magnifique.');
  return `<div class="insp"><div class="pic">${picSVG(dn+picShift)}<div id="pichost"></div><div class="picov"><div class="pdate">${dateStr}</div><div class="pgreet">${greet}${S.settings.name?', '+S.settings.name:''}</div></div><button class="picbtn" data-act="newpic" aria-label="New picture">↻</button></div>
  <div class="ibody"><div class="ilabel">✦ ${T('Words for today','Paroles du jour')}</div>
- <p class="iar" dir="rtl" lang="ar">${q.ar}</p><div class="iwords" dir="rtl">${q.ar.split(/\s+/).map((w,i)=>`<span class="iw">${letterRow(w,false,i>0)}</span>`).join('')}</div><div class="iread">${readLine(q.ar)}</div><div class="lkey" style="text-align:center;margin:4px 0 8px">${T('“a a” = hold 2 beats · “—” = silent · read right ← left','« a a » = tenir 2 temps · « — » = muet · lire de droite ← à gauche')}</div>${meanHTML(q.en,q.fr)}<div class="iref">— ${q.ref}</div>
+ <p class="iar" dir="rtl" lang="ar">${q.ar}</p><div class="iwords" dir="rtl">${q.ar.split(/\s+/).map((w,i)=>`<span class="iw"><i class="wn">${i+1}</i>${letterRow(w,false,i>0)}</span>`).join('')}</div>${readHTML(q.ar)}<div class="lkey" style="text-align:center;margin:4px 0 8px">${T('“a a” = hold 2 beats · “—” = silent · read right ← left','« a a » = tenir 2 temps · « — » = muet · lire de droite ← à gauche')}</div>${meanHTML(q.en,q.fr)}<div class="iref">— ${q.ref}</div>
  <div class="cheer">💛 ${T(ch[0],ch[1])}${extra?`<br>${extra}`:''}</div>
  <div class="row" style="margin-top:10px"><button class="btn sm" data-act="insplisten">▶ ${T('Listen','Écouter')}</button><button class="btn sm" data-act="inspshare">↗ ${T('Share','Partager')}</button></div></div></div>`}
 
@@ -1156,8 +1163,8 @@ function duaCard(dd0){const dd=duaText(dd0);const fav=(S.favs||[]).includes(dd0.
  return `<div class="dua"><div class="when">${TL(dd0.when)}</div>
  ${dd0.alt?`<div class="seg" style="margin:4px 0 8px">${[[0,T('For a man','Pour un homme')],[1,T('For a woman','Pour une femme')]].map(([v,l])=>`<button class="${(!!duaFem[dd0.id])===!!v?'on':''}" data-act="duafem" data-id="${dd0.id}" data-v="${v}">${l}</button>`).join('')}</div>`:''}
  <p class="iar" dir="rtl" lang="ar">${dd.ar}</p>
- <div class="iwords" dir="rtl">${dd.ar.split(/\s+/).map((w,i)=>`<span class="iw">${letterRow(w,false,i>0)}</span>`).join('')}</div>
- <div class="iread">${readLine(dd.ar)}</div>
+ <div class="iwords" dir="rtl">${dd.ar.split(/\s+/).map((w,i)=>`<span class="iw"><i class="wn">${i+1}</i>${letterRow(w,false,i>0)}</span>`).join('')}</div>
+ ${readHTML(dd.ar)}
  <div style="margin-top:8px">${meanHTML(dd.en,dd.fr)}</div><div class="iref">— ${dd0.ref}</div>
  <div class="row" style="margin-top:10px"><button class="btn sm" data-act="dualisten" data-id="${dd0.id}">▶ ${T('Listen','Écouter')}</button><button class="btn sm ${fav?'gold':''}" data-act="duafav" data-id="${dd0.id}">${fav?'★':'☆'} ${T('Save','Favori')}</button><button class="btn sm" data-act="duashare" data-id="${dd0.id}">↗ ${T('Share','Partager')}</button></div></div>`}
 function vDuas(){const names=S.names||[];const cats=[...DUA_CATS,["favs","★","Saved","Favoris"]];
@@ -1241,7 +1248,7 @@ function vStory(){const s=STORIES.find(x=>x.id===ST.id);if(!s)return vStories();
   return head+`<div class="stage">${sceneSVG(s.scenes[n-1].v,s.scenes[n-1].t)}</div>${dots}
   <div class="card"><h3>💡 ${T('The lesson','La leçon')}</h3><p style="font-size:16px;line-height:1.5;margin:0">${TL(L)}</p></div>
   ${(()=>{const td=STORY_TODAY[s.id];if(!td)return '';const done=(S.challenges||{})[s.id];return `<div class="card today"><h3>🌍 ${T('In our world today','Dans notre monde aujourd’hui')}</h3><p style="font-size:15.5px;line-height:1.6;margin:0 0 12px">${TL(td[ST.mode])}</p><div class="chal ${done?'done':''}"><b>🎯 ${T('This week','Cette semaine')}</b><p>${TL(td.c)}</p><button class="btn sm ${done?'mastered':'pri'}" data-act="chaldone" data-id="${s.id}">${done?'✓ '+T('Done — well done!','Fait — bravo !'):T('I did it','Je l’ai fait')}</button></div></div>`})()}
-  <div class="dua"><div class="when">${T('Verse to remember','Verset à retenir')}</div><p class="iar" dir="rtl" lang="ar">${v.ar}</p><div class="iwords" dir="rtl">${v.ar.split(/\s+/).map((w,i)=>`<span class="iw">${letterRow(w,false,i>0)}</span>`).join('')}</div><div class="iread">${readLine(v.ar)}</div><div style="margin-top:8px">${meanHTML(v.en,v.fr)}</div><div class="iref">— ${v.ref}</div>
+  <div class="dua"><div class="when">${T('Verse to remember','Verset à retenir')}</div><p class="iar" dir="rtl" lang="ar">${v.ar}</p><div class="iwords" dir="rtl">${v.ar.split(/\s+/).map((w,i)=>`<span class="iw"><i class="wn">${i+1}</i>${letterRow(w,false,i>0)}</span>`).join('')}</div>${readHTML(v.ar)}<div style="margin-top:8px">${meanHTML(v.en,v.fr)}</div><div class="iref">— ${v.ref}</div>
   <div class="row" style="margin-top:10px"><button class="btn sm" data-act="sverse">▶ ${T('Listen to the recitation','Écouter la récitation')}</button></div></div>
   <div class="row" style="justify-content:center"><button class="btn" data-act="sreplay">↺ ${T('Watch again','Revoir')}</button>${(()=>{const k=STORIES.indexOf(s);const nx=STORIES[(k+1)%STORIES.length];return `<button class="btn pri" data-act="sopen" data-id="${nx.id}">${T('Next story','Histoire suivante')} →</button>`})()}</div>`}
  const sc=s.scenes[ST.i],txt=sc[ST.mode];
@@ -1509,8 +1516,8 @@ function vLearn(){
  return `<h2>${T('Lessons','Leçons')}</h2><p class="muted small" style="margin-top:-6px">${T('Six short surahs, in a beginner-friendly order.','Six courtes sourates, dans un ordre adapté aux débutants.')}</p>`+
  SURAHS.map((su,i)=>{const p=surahProg(su);return `<button class="surahcard" data-act="open" data-s="${su.n}"><span class="snum">${i+1}</span><span class="sname"><b>${su.name}</b><span class="small muted">${M(su.en,su.fr)} · ${su.ayat.length} ${T('verses','versets')}</span><div class="bar" style="margin-top:8px"><i style="width:${p.m/p.t*100}%"></i></div></span><span class="sar">${su.ar}</span></button>`}).join('')}
 
-function pronKey(){return S.settings.pron==='letter'?`<div class="lkey">${T('Sound under each letter · “a a” = hold 2 beats · “—” = silent letter · read each word right ← left','Son sous chaque lettre · « a a » = tenir 2 temps · « — » = lettre muette · lire chaque mot de droite ← à gauche')}</div>`:''}
-function chipHTML(su,n,w,j){const L=S.settings.lang,lm=S.settings.pron==='letter';return `<button class="chip${lm?' lm':''}" data-act="word" data-s="${su.n}" data-a="${n}" data-w="${j}">${lm?letterRow(w[0]):`<span class="car" lang="ar">${w[0]}</span>${S.settings.tr?`<span class="ctr">${w[1]}</span>`:''}`}${L!=='fr'?`<span class="cm">${w[2]}</span>`:''}${L!=='en'?`<span class="cm fr">${w[3]}</span>`:''}${w[4]?'<i class="dot"></i>':''}</button>`}
+function pronKey(){return S.settings.pron==='letter'?`<div class="lkey">${T('Read right ← left: start with card 1 on the right · sound under each letter · “a a” = hold 2 beats · “—” = silent','Lire de droite ← à gauche : commencez par la carte 1 à droite · son sous chaque lettre · « a a » = tenir 2 temps · « — » = muette')}</div>`:''}
+function chipHTML(su,n,w,j){const L=S.settings.lang,lm=S.settings.pron==='letter';return `<button class="chip${lm?' lm':''}" data-act="word" data-s="${su.n}" data-a="${n}" data-w="${j}"><i class="wn">${j+1}</i>${lm?letterRow(w[0]):`<span class="car" lang="ar">${w[0]}</span>${S.settings.tr?`<span class="ctr">${w[1]}</span>`:''}`}${L!=='fr'?`<span class="cm">${w[2]}</span>`:''}${L!=='en'?`<span class="cm fr">${w[3]}</span>`:''}${w[4]?'<i class="dot"></i>':''}</button>`}
 function vSurah(n){const su=SU(n),p=surahProg(su);
  let h=`<button class="btn sm" data-act="nav" data-v="learn">← ${T('Lessons','Leçons')}</button>
  <div class="card surahhead" style="margin-top:12px"><span class="sar" lang="ar">${su.ar}</span><b style="font-size:18px">${su.name}</b><div class="muted small">${su.en} · ${su.fr} · ${su.ayat.length} ${T('verses','versets')}</div>
@@ -1522,7 +1529,7 @@ function vSurah(n){const su=SU(n),p=surahProg(su);
  h+=su.ayat.map((a,i)=>{const k=i+1,st=ast(n,k);return `<article class="ayah ${st.s>=3?'done':''}" id="ay-${n}-${k}">
   <div class="ahead"><span class="anum">${k}</span><span class="stat s${st.s}">${T(STLBL[st.s],["Nouveau","En cours","Révision","Maîtrisé"][st.s])}${st.p?` · ▶${st.p}`:''}${st.r?` · 🎙${st.r}`:''}</span></div>
   <p class="arline" dir="rtl" lang="ar">${a.w.map(w=>w[0]).join(' ')} <span class="aend">﴿${arNum(k)}﴾</span></p>
-  ${S.settings.tr?`<p class="trline">${a.w.map(w=>w[1].replace(/·/g,'')).join(' ')}</p>`:''}
+  ${S.settings.tr?`<div class="trline rtlflow" dir="${S.settings.order}">${a.w.map(w=>`<span dir="ltr">${w[1].replace(/·/g,'')}</span>`).join('')}</div>`:''}
   ${i===0?pronKey():''}<div class="chips" dir="${S.settings.order}">${a.w.map((w,j)=>chipHTML(su,k,w,j)).join('')}</div>
   ${meanHTML(a.en,a.fr)}
   <div class="acts"><button class="btn" data-act="play" data-s="${n}" data-a="${k}">▶ ${T('Listen','Écouter')}</button><button class="btn" data-act="rep3" data-s="${n}" data-a="${k}">🔁 ×3</button><button class="btn" data-act="rec" data-s="${n}" data-a="${k}">🎙 ${T('Record','Enregistrer')}</button><button class="btn" data-act="cmp" data-s="${n}" data-a="${k}" ${st.r?'':'disabled'}>⇄ ${T('Compare','Comparer')}</button><button class="btn ${st.s>=3?'mastered':''}" data-act="master" data-s="${n}" data-a="${k}">${st.s>=3?'✓ '+T('Mastered','Maîtrisé'):T('Mark learned','Marquer appris')}</button></div>
@@ -1566,7 +1573,7 @@ function vLesson(id){const L=BOOK.find(x=>x.id===id),b=bst(id);const i=BOOK.inde
  <div class="note" style="margin:0 0 14px"><b>${T('From the teacher’s guide','Guide de l’enseignant')}</b><p>${bd(TL(L.tip))}</p></div>`;
  if(L.id===3)h+=`<div class="card"><h3>${T('The vowel marks at a glance','Les signes-voyelles en un coup d’œil')}</h3><div class="lgrid" dir="rtl">${HARAKAT.map((x,j)=>`<button class="lbtn" data-act="harakah" data-i="${j}"><span class="car">${x[0]}</span><small>${x[2]}</small></button>`).join('')}</div></div>`;
  h+=`<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><span></span><button class="btn sm" data-act="teach" data-i="${L.id}" data-p="grid">👩‍🏫 ${T('Teacher','Enseignant')}</button></div><h3>${L.gen==='letters'?T('Tap a letter','Touchez une lettre'):L.gen==='forms'?T('The 4 shapes of each letter','Les 4 formes de chaque lettre'):T('Read the grid aloud (right → left)','Lisez la grille à voix haute (de droite à gauche)')}</h3>${sylGrid(L)}<p class="small muted" style="margin:10px 0 0">${T('Tap to hear (device Arabic voice).','Touchez pour écouter (voix arabe de l’appareil).')}</p></div>`;
- if(L.words.length)h+=`<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h3 style="margin:0">${T('Words from the book','Mots du livre')}</h3><button class="btn sm" data-act="teach" data-i="${L.id}" data-p="words">👩‍🏫 ${T('Teacher','Enseignant')}</button></div>${pronKey()}<div class="chips" dir="${S.settings.order}">${L.words.map((w,j)=>`<button class="chip${S.settings.pron==='letter'?' lm':''}" data-tk="w${j}" data-act="lword" data-i="${L.id}" data-w="${j}">${S.settings.pron==='letter'?letterRow(w[0]):`<span class="car" lang="ar">${w[0]}</span>${S.settings.tr?`<span class="ctr">${w[1]}</span>`:''}`}${S.settings.lang!=='fr'?`<span class="cm">${w[2]}</span>`:''}${S.settings.lang!=='en'?`<span class="cm fr">${w[3]}</span>`:''}${w[4]?'<i class="dot"></i>':''}</button>`).join('')}</div></div>`;
+ if(L.words.length)h+=`<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h3 style="margin:0">${T('Words from the book','Mots du livre')}</h3><button class="btn sm" data-act="teach" data-i="${L.id}" data-p="words">👩‍🏫 ${T('Teacher','Enseignant')}</button></div>${pronKey()}<div class="chips" dir="${S.settings.order}">${L.words.map((w,j)=>`<button class="chip${S.settings.pron==='letter'?' lm':''}" data-tk="w${j}" data-act="lword" data-i="${L.id}" data-w="${j}"><i class="wn">${j+1}</i>${S.settings.pron==='letter'?letterRow(w[0]):`<span class="car" lang="ar">${w[0]}</span>${S.settings.tr?`<span class="ctr">${w[1]}</span>`:''}`}${S.settings.lang!=='fr'?`<span class="cm">${w[2]}</span>`:''}${S.settings.lang!=='en'?`<span class="cm fr">${w[3]}</span>`:''}${w[4]?'<i class="dot"></i>':''}</button>`).join('')}</div></div>`;
  const rd=Math.min(b.reads,L.target);
  h+=`<div class="card"><h3>${T('Your practice','Votre entraînement')}</h3>
  <div class="row" style="justify-content:space-between"><span class="small">${T('Read the whole lesson aloud','Lire toute la leçon à voix haute')}: <b>${rd}/${L.target}</b></span><button class="btn pri sm" data-act="readplus" data-i="${L.id}">+1 ${T('read','lecture')}</button></div>
@@ -1693,7 +1700,7 @@ function vProgress(){
 function openSettings(){const s=S.settings;const seg=(k,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button class="${String(s[k])===String(v)?'on':''}" data-act="set" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
  modal(`<h2>${T('Settings','Réglages')}</h2>
  <label class="lbl">${T('Meaning language','Langue du sens')}</label>${seg('lang',[['en','English'],['fr','Français'],['both','EN + FR']])}
- <label class="lbl">${T('Word-card order','Ordre des cartes-mots')}</label>${seg('order',[['ltr','1 → '+T('left to right','gauche à droite')],['rtl',T('right to left','droite à gauche')+' ← 1']])}
+ <label class="lbl">${T('Word-card order','Ordre des cartes-mots')}</label>${seg('order',[['rtl',T('Right to left (like Arabic)','De droite à gauche (comme l’arabe)')+' ← 1'],['ltr','1 → '+T('left to right','gauche à droite')]])}
  <label class="lbl">${T('Pronunciation shown','Prononciation affichée')}</label>${seg('pron',[['letter',T('Under each letter','Sous chaque lettre')],['word',T('Under each word','Sous chaque mot')]])}
  <label class="lbl">${T('Transliteration','Translittération')}</label>${seg('tr',[['true',T('Show','Afficher')],['false',T('Hide','Masquer')]])}
  <label class="lbl">${T('Daily goal (minutes)','Objectif quotidien (minutes)')}</label>${seg('goal',[[5,'5'],[10,'10'],[15,'15'],[20,'20'],[30,'30']])}
@@ -1797,7 +1804,7 @@ window.__androidBack=()=>{if(TCH){tchStop(false);return true}if(!$('#modal').cla
 let lastAct=Date.now();['pointerdown','keydown','scroll','touchstart'].forEach(ev=>addEventListener(ev,()=>lastAct=Date.now(),{passive:true}));
 setInterval(()=>{if(document.visibilityState!=='visible')return;if(Date.now()-lastAct<90000||!player.paused||rec){const d=day();d.sec+=10;if(!d.goalHit&&d.sec>=S.settings.goal*60){d.goalHit=true;d.xp+=25;toast(T('🎉 Daily goal reached! +25 XP','🎉 Objectif du jour atteint ! +25 XP'))}save();updateHeader()}},10000);
 
-load();render();
+load();migrateRTL();render();
 if(!AB&&location.protocol==='https:'&&'serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 setInterval(()=>{if(view==='today'&&S.prayer&&$('#modal').classList.contains('hidden')){const r=todayPrayers();const el=$('#pnext');if(el&&r){const hh=Math.floor(r.mins/60),mm=r.mins%60;el.innerHTML=`${T('Next','Prochaine')}: <b>${TL(PNAMES[r.next])}</b> ${T('in','dans')} <b>${(hh?hh+'h ':'')+mm}min</b>`;if(r.mins===0)toast('🕌 '+TL(PNAMES[r.next]))}}},60000);
 </script>
