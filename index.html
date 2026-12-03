@@ -1294,7 +1294,7 @@ function storyGo(i,autoplay){stopStory();const s=STORIES.find(x=>x.id===ST.id);S
 function vMore(){const tile=(act,v,ic,en,fr,sub)=>`<button class="tile" data-act="${act}" ${v?`data-v="${v}"`:''} style="text-align:left"><b>${ic}</b><span>${T(en,fr)}${sub?`<br><small>${sub}</small>`:''}</span></button>`;
  return `<h2>☰ ${T('More','Plus')}</h2><button class="gfeat" data-act="gopen" data-t=""><span style="font-size:34px">🌱</span><span style="flex:1;text-align:left"><b>${T('New Muslim guide','Guide du nouveau musulman')}</b><br><small>${T('The 5 daily prayers · holidays · obligations','Les 5 prières · les fêtes · les obligations')}</small></span><span>›</span></button><div class="grid2">
  ${tile('nav','quiz','✦','Quiz','Quiz')}${tile('nav','recs','🎙','Recordings','Enregistrements')}${tile('nav','progress','▦','Progress','Progression')}${tile('prayset','','🕌','Prayer times','Horaires de prière')}${tile('soundcheck','','🔊','Sound check','Test du son')}${tile('settings','','⚙︎','Settings','Réglages')}</div>
- <p class="foot">My Daily Coran · ${T('Read · Recognize · Understand','Lire · Reconnaître · Comprendre')}</p>`}
+ <p class="foot">My Daily Coran · ${T('Read · Recognize · Understand','Lire · Reconnaître · Comprendre')}<br><small>${T('Version','Version')} ${APP_VERSION}</small></p>`}
 
 /* ================= DAILY PHOTO (Wikimedia Commons featured pictures) ================= */
 // Every photo is a Commons "featured picture" under a free licence; credit and licence come from Commons itself.
@@ -1429,6 +1429,7 @@ function ntfSettingsHTML(){const N=ntf(),a=adhanCache();const seg=(act,opts,val)
  ${N.sound==='adhan'?`<p class="small muted" style="margin:0 0 6px">${a?`🕌 ${T('Adhan recording','Enregistrement de l’adhan')}: <a href="${a.page}" target="_blank" rel="noopener">${a.name}</a> · ${a.artist||'Wikimedia Commons'} · ${a.lic}`:T('The adhan recording loads from Wikimedia Commons when you are online; until then a gentle chime is used.','L’enregistrement de l’adhan se charge depuis Wikimedia Commons quand vous êtes en ligne ; en attendant, un carillon doux est utilisé.')}</p>`:''}
  ${exact}<p class="small muted" style="margin:0 0 14px">${AB?T('Alerts ring at each prayer time even when the app is closed (next 7 days, refreshed whenever you open the app).','Les alertes sonnent à chaque prière même quand l’application est fermée (7 prochains jours, mis à jour à chaque ouverture).'):T('On iPhone and in a browser, the call plays while My Daily Coran is open. For alerts when it is closed, use the Android app.','Sur iPhone et dans un navigateur, l’appel se fait quand My Daily Coran est ouvert. Pour des alertes application fermée, utilisez l’application Android.')}</p>`:''}`}
 
+const APP_VERSION='1.0.12'.indexOf('__')===0?'dev':'1.0.12';
 /* ================= NEW MUSLIM GUIDE ================= */
 let GD={t:null,p:'Fajr',q:null};
 function gd(){if(!S.guide)S.guide={done:{}};return S.guide}
