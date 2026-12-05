@@ -1,7 +1,7 @@
 // My Daily Coran — offline support for the installed web app (iPhone "Add to Home Screen").
 // The app page is network-first (a new version shows right away when online, the saved copy when offline);
 // icons and the manifest are cache-first. CACHE is stamped with the release number by the build.
-const CACHE = 'mdc-1.0.12';
+const CACHE = 'mdc-1.0.13';
 const CORE = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

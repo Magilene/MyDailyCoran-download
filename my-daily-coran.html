@@ -1268,7 +1268,7 @@ function narrate(text,cb){const tok=++storyTok;let fired=false;const done=()=>{i
  const timer=()=>{clearTimeout(storyTimer);storyTimer=setTimeout(done,Math.max(4500,text.split(/\s+/).length*390))};
  if(!ST.voice){timer();return}
  if(AB&&AB.speakLang){try{ttsCb=done;AB.speakLang(text,0.92*S.settings.rate,lang==='fr'?'fr-FR':'en-US');return}catch(e){}}
- if('speechSynthesis' in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==='fr'?'fr-FR':'en-US';const vv=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.toLowerCase().startsWith(lang));if(vv)u.voice=vv;u.rate=(ST.mode==='k'?.9:.97)*S.settings.rate;let started=false;u.onstart=()=>{started=true};u.onend=done;u.onerror=()=>{if(!started)timer();else done()};speechSynthesis.speak(u);setTimeout(()=>{if(tok===storyTok&&!started&&!speechSynthesis.speaking)timer()},2500);return}catch(e){}}
+ if('speechSynthesis' in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==='fr'?'fr-FR':'en-US';const vv=chosenVoice(lang);if(vv){u.voice=vv;u.lang=vv.lang}u.rate=(ST.mode==='k'?.9:.97)*S.settings.rate;let started=false;u.onstart=()=>{started=true};u.onend=done;u.onerror=()=>{if(!started)timer();else done()};speechSynthesis.speak(u);setTimeout(()=>{if(tok===storyTok&&!started&&!speechSynthesis.speaking)timer()},2500);return}catch(e){}}
  timer()}
 function vStory(){const s=STORIES.find(x=>x.id===ST.id);if(!s)return vStories();const n=s.scenes.length,end=ST.i>=n;
  const dots=`<div class="sdots">${s.scenes.map((_,i)=>`<i class="${i<ST.i?'done':i===ST.i?'on':''}"></i>`).join('')}<i class="${end?'on':''}" style="width:10px"></i></div>`;
@@ -1333,10 +1333,10 @@ async function loadDailyPhoto(force){
 let TCH=null,tchTok=0;
 function sayTo(text,lang,cb){const tok=++tchTok;let fired=false;const done=()=>{if(fired||tok!==tchTok)return;fired=true;cb&&cb()};
  const est=()=>setTimeout(done,Math.max(1200,text.length*(lang==='ar'?170:62)/S.settings.rate));
- if(AB){try{ttsCb=done;if(lang==='ar')AB.speak(text,0.7*S.settings.rate);else AB.speakLang(text,0.95*S.settings.rate,lang==='fr'?'fr-FR':'en-US');return}catch(e){}}
+ if(AB){try{ttsCb=done;if(lang==='ar')AB.speak(text,0.85*S.settings.rate);else AB.speakLang(text,0.95*S.settings.rate,lang==='fr'?'fr-FR':'en-US');return}catch(e){}}
  if('speechSynthesis' in window){const vs=speechSynthesis.getVoices();if(voicesLoaded&&(!vs.length||(lang==='ar'&&!arVoice))){if(lang==='ar')soundHelp('voice');est();return}
  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==='ar'?'ar-SA':lang==='fr'?'fr-FR':'en-US';
-  const vv=lang==='ar'?arVoice:speechSynthesis.getVoices().find(x=>x.lang&&x.lang.toLowerCase().startsWith(lang));if(vv)u.voice=vv;u.rate=(lang==='ar'?0.7:0.95)*S.settings.rate;
+  const vv=lang==='ar'?arVoice:chosenVoice(lang);if(vv){u.voice=vv;u.lang=vv.lang}u.rate=(lang==='ar'||(vv&&/^ar/i.test(vv.lang))?0.85:0.95)*S.settings.rate;
   let started=false;u.onstart=()=>{started=true};u.onend=done;u.onerror=()=>{if(!started)est();else done()};speechSynthesis.speak(u);
   setTimeout(()=>{if(tok===tchTok&&!started&&!speechSynthesis.speaking)est()},2500);return}catch(e){}}
  est()}
@@ -1429,7 +1429,7 @@ function ntfSettingsHTML(){const N=ntf(),a=adhanCache();const seg=(act,opts,val)
  ${N.sound==='adhan'?`<p class="small muted" style="margin:0 0 6px">${a?`🕌 ${T('Adhan recording','Enregistrement de l’adhan')}: <a href="${a.page}" target="_blank" rel="noopener">${a.name}</a> · ${a.artist||'Wikimedia Commons'} · ${a.lic}`:T('The adhan recording loads from Wikimedia Commons when you are online; until then a gentle chime is used.','L’enregistrement de l’adhan se charge depuis Wikimedia Commons quand vous êtes en ligne ; en attendant, un carillon doux est utilisé.')}</p>`:''}
  ${exact}<p class="small muted" style="margin:0 0 14px">${AB?T('Alerts ring at each prayer time even when the app is closed (next 7 days, refreshed whenever you open the app).','Les alertes sonnent à chaque prière même quand l’application est fermée (7 prochains jours, mis à jour à chaque ouverture).'):T('On iPhone and in a browser, the call plays while My Daily Coran is open. For alerts when it is closed, use the Android app.','Sur iPhone et dans un navigateur, l’appel se fait quand My Daily Coran est ouvert. Pour des alertes application fermée, utilisez l’application Android.')}</p>`:''}`}
 
-const APP_VERSION='1.0.12'.indexOf('__')===0?'dev':'1.0.12';
+const APP_VERSION='1.0.13'.indexOf('__')===0?'dev':'1.0.13';
 /* ================= NEW MUSLIM GUIDE ================= */
 let GD={t:null,p:'Fajr',q:null};
 function gd(){if(!S.guide)S.guide={done:{}};return S.guide}
@@ -1597,6 +1597,35 @@ function vGuide(){const D=gd().done;
  ${GTOPICS.map((t,i)=>`<button class="gtopic ${D[t[0]]?'done':''}" data-act="gopen" data-t="${t[0]}"><span class="gn">${D[t[0]]?'✓':i+1}</span><span class="gti">${t[1]}</span><b>${T(t[2],t[3])}</b><span class="muted">›</span></button>`).join('')}
  <p class="foot">${T('A gentle reminder: Islam came with ease. Learn a little each day, and ask a trusted local imam about the details of your school.','Un doux rappel : l’islam est venu avec la facilité. Apprenez un peu chaque jour, et interrogez un imam de confiance sur les détails de votre école.')}</p>`}
 
+/* ================= TEACHER VOICE (most natural voice on the device) ================= */
+const VOICE_GOOD=/natural|neural|enhanced|premium|siri|wavenet|journey|studio|online|network/i,VOICE_BAD=/compact|espeak|eloquence|novelty|robot|whisper|bells|bad news|zarvox|trinoids|albert|bahh|bubbles|cellos|organ|boing|jester|superstar/i;
+function vScore(v){const n=(v.name||'')+' '+(v.voiceURI||'');let s=0;if(VOICE_GOOD.test(n))s+=100;if(/natural|neural|premium/i.test(n))s+=40;if(/google/i.test(n))s+=25;if(VOICE_BAD.test(n))s-=300;if(/^ar[-_](SA|EG|XA)/i.test(v.lang||''))s+=8;if(v.localService===false)s+=5;return s}
+function isNatural(v){return vScore(v)>=100}
+let nativeVoices=null;// Android: [{name,lang,quality,network}]
+function loadNativeVoices(){if(!AB||!AB.getVoices)return [];try{nativeVoices=JSON.parse(AB.getVoices()||'[]')}catch(e){nativeVoices=[]}return nativeVoices}
+function nvLabel(v){const q=v.quality>=400||v.network;const lg=v.lang;return `${q?'⭐ ':''}${v.name.replace(/-x-|-local|-network/g,m=>m==='-network'?' ☁︎':m==='-local'?'':' ')} (${lg})`}
+function voicesFor(lang){if(!('speechSynthesis' in window))return [];return speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(lang)).sort((a,b)=>vScore(b)-vScore(a))}
+function chosenVoice(lang){if(!('speechSynthesis' in window))return null;const want=(S.settings.voices||{})[lang];if(want){const v=speechSynthesis.getVoices().find(x=>x.voiceURI===want||x.name===want);if(v)return v}return voicesFor(lang)[0]||null}
+function voiceSettingsHTML(){const V=S.settings.voices||{};const L=narrLang();
+ const opt=(val,label,sel)=>`<option value="${String(val).replace(/"/g,'&quot;')}" ${sel?'selected':''}>${label}</option>`;
+ let arSel='',exSel='',hasNatural=false;
+ if(AB&&AB.getVoices){const nv=loadNativeVoices();const ar=nv.filter(v=>/^ar/i.test(v.lang)),ex=nv.filter(v=>v.lang.toLowerCase().startsWith(L));hasNatural=ar.some(v=>v.quality>=400||v.network);
+  arSel=opt('',T('Automatic — most natural','Automatique — la plus naturelle'),!V.ar)+ar.map(v=>opt(v.name,nvLabel(v),V.ar===v.name)).join('');
+  exSel=opt('',T('Automatic — most natural','Automatique — la plus naturelle'),!V[L])+`<optgroup label="${T('Teacher with an Arabic accent','Enseignant avec un accent arabe')}">${ar.map(v=>opt(v.name,'🌙 '+nvLabel(v),V[L]===v.name)).join('')}</optgroup><optgroup label="${L==='fr'?'Français':'English'}">${ex.map(v=>opt(v.name,nvLabel(v),V[L]===v.name)).join('')}</optgroup>`}
+ else if('speechSynthesis' in window){const ar=voicesFor('ar'),ex=voicesFor(L);hasNatural=ar.some(isNatural);const lab=v=>`${isNatural(v)?'⭐ ':''}${v.name} (${v.lang})`;
+  arSel=opt('',T('Automatic — most natural','Automatique — la plus naturelle'),!V.ar)+ar.map(v=>opt(v.voiceURI,lab(v),V.ar===v.voiceURI)).join('');
+  exSel=opt('',T('Automatic — most natural','Automatique — la plus naturelle'),!V[L])+(ar.length?`<optgroup label="${T('Teacher with an Arabic accent','Enseignant avec un accent arabe')}">${ar.map(v=>opt(v.voiceURI,'🌙 '+lab(v),V[L]===v.voiceURI)).join('')}</optgroup>`:'')+`<optgroup label="${L==='fr'?'Français':'English'}">${ex.map(v=>opt(v.voiceURI,lab(v),V[L]===v.voiceURI)).join('')}</optgroup>`}
+ const how=/iPhone|iPad|Macintosh/.test(navigator.userAgent)?T('iPhone: Settings → Accessibility → Spoken Content → Voices → Arabic, and download a voice marked “Enhanced” or “Premium”. Then come back and choose it here.','iPhone : Réglages → Accessibilité → Contenu énoncé → Voix → Arabe, et téléchargez une voix « améliorée » ou « premium ». Revenez ensuite la choisir ici.')
+  :AB||/Android/.test(navigator.userAgent)?T('Android: Settings → System → Languages → Text-to-speech output → Speech Services by Google ⚙︎ → Install voice data → Arabic, and download the voices. The ☁︎ voices are the most human (they need internet).','Android : Paramètres → Système → Langues → Synthèse vocale → Services vocaux Google ⚙︎ → Installer les données vocales → Arabe, et téléchargez les voix. Les voix ☁︎ sont les plus humaines (elles nécessitent internet).')
+  :T('On a computer, Microsoft Edge has very natural “Online (Natural)” Arabic voices built in — open the app in Edge.','Sur ordinateur, Microsoft Edge propose des voix arabes très naturelles « Online (Natural) » — ouvrez l’application dans Edge.');
+ return `<label class="lbl">👩‍🏫 ${T('Teacher voice — Arabic','Voix de l’enseignant — arabe')}</label><div class="row" style="flex-wrap:nowrap;gap:6px;margin:6px 0"><select class="inp" data-vk="ar" style="flex:1;min-width:0">${arSel||opt('',T('No Arabic voice on this device','Aucune voix arabe sur cet appareil'),true)}</select><button class="btn sm" data-act="vprev" data-l="ar">▶</button></div>
+ <label class="lbl">👩‍🏫 ${T('Teacher voice — explanations','Voix de l’enseignant — explications')}</label><div class="row" style="flex-wrap:nowrap;gap:6px;margin:6px 0"><select class="inp" data-vk="${L}" style="flex:1;min-width:0">${exSel}</select><button class="btn sm" data-act="vprev" data-l="${L}">▶</button></div>
+ <p class="small muted" style="margin:0 0 6px">${T('⭐ = natural, human-sounding voice. 🌙 = explanations read by an Arabic voice, with an Arabic accent.','⭐ = voix naturelle, proche de l’humain. 🌙 = explications lues par une voix arabe, avec l’accent arabe.')}</p>
+ <p class="small ${hasNatural?'muted':''}" style="margin:0 0 14px;${hasNatural?'':'color:var(--bad)'}">${hasNatural?'':T('No natural Arabic voice is installed yet — that is why the teacher sounds robotic. ','Aucune voix arabe naturelle n’est encore installée — c’est pourquoi l’enseignant semble robotique. ')}${how}</p>`}
+function previewVoice(l){stopAudio();const tx=l==='ar'?'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ':l==='fr'?'Bonjour ! Je suis ton enseignant. Écoute, puis répète après moi : bismillāh.':'Hello! I am your teacher. Listen, then repeat after me: bismillāh.';sayTo(tx,l,()=>{})}
+document.addEventListener('change',e=>{const el=e.target;if(!el.dataset||!el.dataset.vk)return;const k=el.dataset.vk;S.settings.voices=Object.assign({},S.settings.voices,{[k]:el.value});save();
+ if(AB&&AB.setVoice){try{AB.setVoice(k,el.value)}catch(er){}}if(k==='ar'&&'speechSynthesis' in window)pickVoice();previewVoice(k)});
+
 /* ================= UI HELPERS ================= */
 let view='today',curS=1,curL=1;
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
@@ -1614,7 +1643,7 @@ const gAyah=(s,a)=>AYC.slice(0,s-1).reduce((t,x)=>t+x,0)+a;
 const ayUrl=(s,a)=>[`https://everyayah.com/data/Alafasy_128kbps/${p3(s)}${p3(a)}.mp3`,`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${gAyah(s,a)}.mp3`,`https://verses.quran.com/Alafasy/mp3/${p3(s)}${p3(a)}.mp3`];
 const wUrl=(s,a,w)=>[`https://audio.qurancdn.com/wbw/${p3(s)}_${p3(a)}_${p3(w)}.mp3`,`https://verses.quran.com/wbw/${p3(s)}_${p3(a)}_${p3(w)}.mp3`];
 let arVoice=null,voicesLoaded=false;
-function pickVoice(){const v=speechSynthesis.getVoices();if(v.length)voicesLoaded=true;arVoice=v.find(x=>/^ar/i.test(x.lang))||null}
+function pickVoice(){const v=speechSynthesis.getVoices();if(v.length)voicesLoaded=true;try{arVoice=chosenVoice('ar')}catch(e){arVoice=v.find(x=>/^ar/i.test(x.lang))||null}}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
 const helpShown={};
 function inPreview(){try{return window.self!==window.top}catch(e){return true}}
@@ -1626,10 +1655,10 @@ function soundHelp(kind,force){if(helpShown[kind]&&!force)return;helpShown[kind]
  modal(`<h2>🔇 ${k[0]}</h2><p style="line-height:1.6">${k[1]}</p>${noVoice?`<div class="note" style="margin:0 0 12px"><b>${T('Also','Aussi')}</b><p>${T('This device has no Arabic voice, so the backup voice is silent too.','Cet appareil n’a pas de voix arabe : la voix de secours est donc muette aussi.')} <a href="#" data-act="soundhelp" data-k="voice">${T('How to add one','Comment en ajouter une')}</a></p></div>`:''}<div class="row"><button class="btn pri" data-act="soundcheck">🔊 ${T('Run sound check','Tester le son')}</button><button class="btn" data-act="close">OK</button></div>`)}
 const AB=window.AndroidBridge||null;let ttsCb=null;window.__ttsDone=()=>{const c=ttsCb;ttsCb=null;c&&c()};
 function speak(text,cb,quiet){
- if(AB){try{if(!AB.hasArabic()&&!quiet)soundHelp('voice');ttsCb=cb||null;AB.speak(text,0.75*S.settings.rate);return}catch(e){}}
+ if(AB){try{if(!AB.hasArabic()&&!quiet)soundHelp('voice');ttsCb=cb||null;AB.speak(text,0.8*S.settings.rate);return}catch(e){}}
  if(!('speechSynthesis' in window)){if(!quiet)soundHelp('voice');cb&&cb();return}
  if(voicesLoaded&&!arVoice&&!quiet)soundHelp('voice');
- speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';if(arVoice)u.voice=arVoice;u.rate=0.75*S.settings.rate;
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';if(arVoice)u.voice=arVoice;u.rate=0.8*S.settings.rate;
  let started=false;u.onstart=()=>{started=true};u.onend=()=>cb&&cb();u.onerror=()=>{cb&&cb()};
  speechSynthesis.speak(u);setTimeout(()=>{if(!quiet&&!started&&!speechSynthesis.speaking&&!arVoice)soundHelp('voice')},2500)}
 let qToken=0,stallTimer=null;
@@ -1965,6 +1994,7 @@ function openSettings(){const s=S.settings;const seg=(k,opts)=>`<div class="seg"
  <label class="lbl">${T('Transliteration','Translittération')}</label>${seg('tr',[['true',T('Show','Afficher')],['false',T('Hide','Masquer')]])}
  <label class="lbl">${T('Daily goal (minutes)','Objectif quotidien (minutes)')}</label>${seg('goal',[[5,'5'],[10,'10'],[15,'15'],[20,'20'],[30,'30']])}
  <label class="lbl">${T('Recitation speed','Vitesse de récitation')}</label>${seg('rate',[[0.75,'0.75×'],[1,'1×'],[1.25,'1.25×']])}
+ ${voiceSettingsHTML()}
  <button class="btn" style="width:100%;justify-content:center;margin:4px 0 14px" data-act="soundcheck">🔊 ${T('Sound check — no audio?','Test du son — pas de son ?')}</button>
  <label class="lbl">${T('Your name','Votre prénom')}</label><input id="nm" value="${(s.name||'').replace(/"/g,'&quot;')}" style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin:6px 0" onchange="S.settings.name=this.value.trim();save();render()">`)}
 
@@ -2020,6 +2050,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  case 'gqa':{const q=GD.q,Q=GQ[q.i];q.a=+d.j;if(q.a===Q[2])q.ok++;render();break}
  case 'gqnext':GD.q.i++;GD.q.a=null;render();break;
  case 'gqreset':GD.q=null;render();break;
+ case 'vprev':previewVoice(d.l);break;
  case 'teach':startTeacher(+d.i,d.p);break;
  case 'tchplay':if(TCH){TCH.paused=!TCH.paused;if(TCH.paused){clearTimeout(TCH.timer);tchTok++;try{speechSynthesis.cancel()}catch(e){}if(AB){try{AB.stopSpeaking()}catch(e){}}tchBar()}else tchRun()}break;
  case 'tchstop':tchStop(false);break;
@@ -2078,7 +2109,7 @@ window.__androidBack=()=>{if(TCH){tchStop(false);return true}if(!$('#modal').cla
 let lastAct=Date.now();['pointerdown','keydown','scroll','touchstart'].forEach(ev=>addEventListener(ev,()=>lastAct=Date.now(),{passive:true}));
 setInterval(()=>{if(document.visibilityState!=='visible')return;if(Date.now()-lastAct<90000||!player.paused||rec){const d=day();d.sec+=10;if(!d.goalHit&&d.sec>=S.settings.goal*60){d.goalHit=true;d.xp+=25;toast(T('🎉 Daily goal reached! +25 XP','🎉 Objectif du jour atteint ! +25 XP'))}save();updateHeader()}},10000);
 
-load();migrateRTL();render();setTimeout(()=>{if(ntf().on){if(ntf().sound==='adhan')resolveAdhan().then(syncAdhan);else syncAdhan()}},1500);
+load();migrateRTL();render();setTimeout(()=>{if('speechSynthesis' in window)pickVoice();if(AB)loadNativeVoices()},0);setTimeout(()=>{if(ntf().on){if(ntf().sound==='adhan')resolveAdhan().then(syncAdhan);else syncAdhan()}},1500);
 if(!AB&&location.protocol==='https:'&&'serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 setInterval(()=>{if(view==='today'&&S.prayer&&$('#modal').classList.contains('hidden')){const r=todayPrayers();const el=$('#pnext');if(el&&r){const hh=Math.floor(r.mins/60),mm=r.mins%60;el.innerHTML=`${T('Next','Prochaine')}: <b>${TL(PNAMES[r.next])}</b> ${T('in','dans')} <b>${(hh?hh+'h ':'')+mm}min</b>`;if(r.mins===0)toast('🕌 '+TL(PNAMES[r.next]))}}},60000);
 </script>
