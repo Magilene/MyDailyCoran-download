@@ -245,6 +245,17 @@ label.lbl{font-size:13px;font-weight:600;color:var(--muted)}
 .glist2{display:flex;flex-direction:column;gap:8px}
 .gsoft{background:var(--soft)}
 .gdate{margin-top:10px;background:var(--soft);border-radius:10px;padding:8px 10px;font-weight:600;font-size:14px}
+.trin{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:17px;resize:vertical;min-height:96px}
+.trin:dir(rtl){font-family:var(--ar);font-size:22px}
+.trres .trtx{font-size:17px;line-height:1.5;margin:10px 0 2px;white-space:pre-wrap}
+.trres .trar{font-size:26px;margin:10px 0 4px}
+.trsrc{background:var(--soft)}
+.trkb{margin-top:10px;display:flex;flex-direction:column;gap:5px}
+.trkr{display:flex;gap:4px;direction:rtl}
+.trkr button{flex:1;min-width:0;padding:9px 0;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:var(--ar);font-size:19px}
+.trkr button.wide{flex:6;font-family:inherit;font-size:14px}
+.trh{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:inherit;padding:10px 2px;font:inherit}
+.btn.on{background:var(--pri);color:#fff;border-color:var(--pri)}
 .ari{font-family:var(--ar);font-size:1.18em;unicode-bidi:isolate}
 .foot{font-size:11.5px;color:var(--muted);text-align:center;margin-top:20px;line-height:1.5}
 /* ---- shared ---- */
@@ -1293,7 +1304,7 @@ function storyGo(i,autoplay){stopStory();const s=STORIES.find(x=>x.id===ST.id);S
 /* ================= MORE VIEW ================= */
 function vMore(){const tile=(act,v,ic,en,fr,sub)=>`<button class="tile" data-act="${act}" ${v?`data-v="${v}"`:''} style="text-align:left"><b>${ic}</b><span>${T(en,fr)}${sub?`<br><small>${sub}</small>`:''}</span></button>`;
  return `<h2>☰ ${T('More','Plus')}</h2><button class="gfeat" data-act="gopen" data-t=""><span style="font-size:34px">🌱</span><span style="flex:1;text-align:left"><b>${T('New Muslim guide','Guide du nouveau musulman')}</b><br><small>${T('The 5 daily prayers · holidays · obligations','Les 5 prières · les fêtes · les obligations')}</small></span><span>›</span></button><div class="grid2">
- ${tile('nav','quiz','✦','Quiz','Quiz')}${tile('nav','recs','🎙','Recordings','Enregistrements')}${tile('nav','progress','▦','Progress','Progression')}${tile('prayset','','🕌','Prayer times','Horaires de prière')}${tile('soundcheck','','🔊','Sound check','Test du son')}${tile('settings','','⚙︎','Settings','Réglages')}</div>
+ ${tile('nav','trans','🌐','Translator','Traducteur','العربية · FR · EN')}${tile('nav','quiz','✦','Quiz','Quiz')}${tile('nav','recs','🎙','Recordings','Enregistrements')}${tile('nav','progress','▦','Progress','Progression')}${tile('prayset','','🕌','Prayer times','Horaires de prière')}${tile('soundcheck','','🔊','Sound check','Test du son')}${tile('settings','','⚙︎','Settings','Réglages')}</div>
  <p class="foot">My Daily Coran · ${T('Read · Recognize · Understand','Lire · Reconnaître · Comprendre')}<br><small>${T('Version','Version')} ${APP_VERSION}</small></p>`}
 
 /* ================= DAILY PHOTO (Wikimedia Commons featured pictures) ================= */
@@ -1429,7 +1440,7 @@ function ntfSettingsHTML(){const N=ntf(),a=adhanCache();const seg=(act,opts,val)
  ${N.sound==='adhan'?`<p class="small muted" style="margin:0 0 6px">${a?`🕌 ${T('Adhan recording','Enregistrement de l’adhan')}: <a href="${a.page}" target="_blank" rel="noopener">${a.name}</a> · ${a.artist||'Wikimedia Commons'} · ${a.lic}`:T('The adhan recording loads from Wikimedia Commons when you are online; until then a gentle chime is used.','L’enregistrement de l’adhan se charge depuis Wikimedia Commons quand vous êtes en ligne ; en attendant, un carillon doux est utilisé.')}</p>`:''}
  ${exact}<p class="small muted" style="margin:0 0 14px">${AB?T('Alerts ring at each prayer time even when the app is closed (next 7 days, refreshed whenever you open the app).','Les alertes sonnent à chaque prière même quand l’application est fermée (7 prochains jours, mis à jour à chaque ouverture).'):T('On iPhone and in a browser, the call plays while My Daily Coran is open. For alerts when it is closed, use the Android app.','Sur iPhone et dans un navigateur, l’appel se fait quand My Daily Coran est ouvert. Pour des alertes application fermée, utilisez l’application Android.')}</p>`:''}`}
 
-const APP_VERSION='1.0.13'.indexOf('__')===0?'dev':'1.0.13';
+const APP_VERSION='1.0.14'.indexOf('__')===0?'dev':'1.0.14';
 /* ================= NEW MUSLIM GUIDE ================= */
 let GD={t:null,p:'Fajr',q:null};
 function gd(){if(!S.guide)S.guide={done:{}};return S.guide}
@@ -1626,6 +1637,66 @@ function previewVoice(l){stopAudio();const tx=l==='ar'?'بِسْمِ اللَّ�
 document.addEventListener('change',e=>{const el=e.target;if(!el.dataset||!el.dataset.vk)return;const k=el.dataset.vk;S.settings.voices=Object.assign({},S.settings.voices,{[k]:el.value});save();
  if(AB&&AB.setVoice){try{AB.setVoice(k,el.value)}catch(er){}}if(k==='ar'&&'speechSynthesis' in window)pickVoice();previewVoice(k)});
 
+/* ================= TRANSLATOR (Arabic · French · English) ================= */
+let TR={src:'auto',text:'',res:null,from:null,busy:false,kb:false,err:''};
+const TRL={ar:['Arabic','Arabe','العربية'],fr:['French','Français','Français'],en:['English','Anglais','English']};
+const trCache={};
+function trDetect(t){if(/[؀-ۿ]/.test(t))return 'ar';const w=(' '+t.toLowerCase().replace(/[^a-zàâçéèêëîïôûùüÿœæ' ]/g,' ')+' ');
+ let fr=/[àâçéèêëîïôûùüÿœæ]/.test(w)?3:0,en=0;
+ (w.match(/ (le|la|les|des|un|une|du|de|est|et|je|tu|il|elle|nous|vous|ils|que|qui|pour|dans|avec|pas|sur|mon|ma|mes|ton|son|ce|cette|bonjour|merci|oui|non|très|aussi|mais|où|comment|pourquoi|c'est|j'ai|l'|d') /g)||[]).forEach(()=>fr++);
+ (w.match(/ (the|and|is|are|was|you|i|to|of|in|it|that|with|for|this|my|your|we|they|he|she|hello|thank|thanks|yes|no|what|how|why|where|please|do|does|have|has|be) /g)||[]).forEach(()=>en++);
+ return fr>en?'fr':'en'}
+function trChunks(t){const parts=t.replace(/\s+/g,' ').trim().split(/(?<=[.!?؟。\n])\s+/);const out=[];let cur='';const bytes=s=>new TextEncoder().encode(s).length;
+ parts.forEach(p=>{while(bytes(p)>450){let cut=p.lastIndexOf(' ',Math.floor(p.length*450/bytes(p)));if(cut<1)cut=Math.floor(p.length/2);if(cur){out.push(cur);cur=''}out.push(p.slice(0,cut));p=p.slice(cut).trim()}
+  if(bytes(cur+' '+p)>450){if(cur)out.push(cur);cur=p}else cur=cur?cur+' '+p:p});if(cur)out.push(cur);return out}
+function trDecode(s){const d=document.createElement('textarea');d.innerHTML=s;return d.value}
+async function trOne(text,from,to){const key=from+to+text;if(trCache[key])return trCache[key];const out=[];
+ for(const c of trChunks(text)){const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),12000);
+  const r=await fetch('https://api.mymemory.translated.net/get?'+new URLSearchParams({q:c,langpair:from+'|'+to}),{signal:ctl.signal});clearTimeout(tm);
+  if(!r.ok)throw new Error(r.status===429?'quota':'http');const j=await r.json();const tx=(j.responseData||{}).translatedText||'';
+  if(+j.responseStatus===429||/MYMEMORY WARNING|USED ALL AVAILABLE FREE/i.test(tx))throw new Error('quota');if(+j.responseStatus!==200||!tx)throw new Error('http');out.push(trDecode(tx))}
+ return trCache[key]=out.join(' ')}
+async function doTranslate(){const t=TR.text.trim();if(!t){toast(T('Type or paste some text first','Saisissez ou collez d’abord un texte'));return}
+ const from=TR.src==='auto'?trDetect(t):TR.src;TR.from=from;TR.err='';TR.busy=true;TR.res={[from]:t};render();
+ if(!navigator.onLine){TR.busy=false;TR.err='offline';render();return}
+ try{const targets=['ar','fr','en'].filter(l=>l!==from);const rs=await Promise.all(targets.map(l=>trOne(t,from,l)));targets.forEach((l,i)=>TR.res[l]=rs[i]);
+  const H=S.trHist||(S.trHist=[]);const i=H.findIndex(h=>h.t===t);if(i>=0)H.splice(i,1);H.unshift({t,src:from,res:TR.res,at:Date.now()});H.length=Math.min(H.length,15);save()}
+ catch(e){TR.err=e.message==='quota'?'quota':'net'}
+ TR.busy=false;if(view==='trans')render()}
+// ---- matches from the app's own vetted content ----
+function trNorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ًͯ-ٰٟۥۦـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim()}
+let trDict=null;
+function trDictBuild(){const D=[];BOOK.forEach(L=>(L.words||[]).forEach(w=>D.push({ar:w[0],en:w[2],fr:w[3],src:T('Method · lesson '+L.id,'Méthode · leçon '+L.id)})));
+ NAMES.forEach(n=>D.push({ar:n[0],en:n[2]+' ('+n[1]+')',fr:n[3]+' ('+n[1]+')',src:T('99 Names of Allah','99 Noms d’Allah')}));
+ Object.values(GPHR).forEach(p=>D.push({ar:p.ar,en:p.en,fr:p.fr,src:T('New Muslim guide','Guide du nouveau musulman')}));
+ try{DUAS.forEach(d=>{const x=duaText(d);D.push({ar:x.ar,en:x.en,fr:x.fr,src:'Duas'})})}catch(e){}
+ D.forEach(d=>{d.n={ar:trNorm(d.ar),en:trNorm(d.en),fr:trNorm(d.fr)}});return D}
+function trMatches(t,from){if(!trDict)trDict=trDictBuild();const q=trNorm(t);if(q.length<2)return [];const words=q.split(' ').filter(w=>w.length>2||from==='ar');
+ const sc=d=>{const f=d.n[from]||'';if(f===q)return 100;if(f.split(' ').includes(q))return 60;if(q.length>3&&f.includes(q))return 40;if(words.length>1&&words.every(w=>f.includes(w)))return 30;return 0};
+ return trDict.map(d=>({d,s:sc(d)})).filter(x=>x.s&&(x.s>=60||(d=>(d.n[from]||'').length<=q.length*5)(x.d))).sort((a,b)=>b.s-a.s||a.d.ar.length-b.d.ar.length).slice(0,6).map(x=>x.d)}
+const AR_KEYS=['ض ص ث ق ف غ ع ه خ ح ج','ش س ي ب ل ا ت ن م ك ط','ء ئ ؤ ر ى ة و ز ظ د ذ','أ إ آ ـَ ـُ ـِ ـّ ـْ ـً ؟ ،'];
+function trKeypad(){return `<div class="trkb">${AR_KEYS.map(r=>`<div class="trkr">${r.split(' ').map(k=>`<button data-act="trkey" data-k="${k.replace('ـ','')}">${k}</button>`).join('')}</div>`).join('')}<div class="trkr"><button class="wide" data-act="trkey" data-k=" ">${T('space','espace')}</button><button data-act="trkey" data-k="⌫">⌫</button></div></div>`}
+function trCard(l,text,main){const ar=l==='ar';const hasH=ar&&/[ً-ْ]/.test(text);
+ return `<div class="card trres ${main?'trsrc':''}"><div class="row" style="justify-content:space-between;align-items:center"><b>${ar?'🇸🇦':l==='fr'?'🇫🇷':'🇬🇧'} ${T(TRL[l][0],TRL[l][1])}${main?` <span class="small muted">· ${T('your text','votre texte')}</span>`:''}</b>
+ <div class="row" style="gap:6px"><button class="btn sm" data-act="trsay" data-l="${l}" aria-label="Listen">🔊</button><button class="btn sm" data-act="trcopy" data-l="${l}" aria-label="Copy">📋</button>${main?'':`<button class="btn sm" data-act="truse" data-l="${l}" title="${T('Translate from here','Traduire depuis ici')}">⇅</button>`}</div></div>
+ <p class="${ar?'iar trar':'trtx'}" ${ar?'dir="rtl" lang="ar"':`lang="${l}"`}>${esc(text)}</p>${hasH&&text.length<220?readHTML(text):''}</div>`}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function vTrans(){const R=TR.res,from=TR.from;const ms=R&&from?trMatches(R[from],from):[];const H=S.trHist||[];
+ return `<button class="btn sm" data-act="nav" data-v="more" style="margin-bottom:10px">← ${T('More','Plus')}</button><h2 style="margin:0">🌐 ${T('Translator','Traducteur')}</h2>
+ <p class="muted small" style="margin:4px 0 12px">${T('Type or paste text in Arabic, French or English — get it in the other two languages, with audio.','Saisissez ou collez un texte en arabe, en français ou en anglais — obtenez-le dans les deux autres langues, avec l’audio.')}</p>
+ <div class="card"><div class="seg" style="margin-bottom:10px">${[['auto','✨ '+T('Detect','Détecter')],['ar','العربية'],['fr','Français'],['en','English']].map(([v,l])=>`<button class="${TR.src===v?'on':''}" data-act="trsrc" data-v="${v}">${l}</button>`).join('')}</div>
+ <textarea id="trin" class="trin" dir="auto" rows="4" maxlength="2000" placeholder="${T('e.g. السلام عليكم · Que la paix soit sur vous · Peace be upon you','ex. السلام عليكم · Que la paix soit sur vous · Peace be upon you')}" oninput="TR.text=this.value;document.getElementById('trn').textContent=this.value.length">${esc(TR.text)}</textarea>
+ <div class="row" style="justify-content:space-between;align-items:center;margin-top:8px"><span class="small muted"><span id="trn">${TR.text.length}</span>/2000</span>
+ <div class="row" style="gap:6px"><button class="btn sm ${TR.kb?'on':''}" data-act="trkb">⌨ ${T('Arabic','Arabe')}</button><button class="btn sm" data-act="trclear">✕</button><button class="btn pri" data-act="trgo" ${TR.busy?'disabled':''}>${TR.busy?'⏳ '+T('Translating…','Traduction…'):'🌐 '+T('Translate','Traduire')}</button></div></div>
+ ${TR.kb?trKeypad():''}</div>
+ ${TR.err?`<div class="card" style="border-color:var(--bad)"><p style="margin:0">${TR.err==='offline'?T('You are offline. Online translation needs internet — matches from the app’s lessons are shown below.','Vous êtes hors ligne. La traduction en ligne nécessite internet — les correspondances des leçons de l’application sont affichées ci-dessous.'):TR.err==='quota'?T('The free translation limit for today has been reached on this connection (about 5,000 characters a day). Please try again tomorrow.','La limite gratuite de traduction du jour est atteinte sur cette connexion (environ 5 000 caractères par jour). Réessayez demain.'):T('The translation service did not answer. Check your connection and try again.','Le service de traduction n’a pas répondu. Vérifiez votre connexion et réessayez.')}</p></div>`:''}
+ ${R&&from?trCard(from,R[from],true)+['ar','fr','en'].filter(l=>l!==from).map(l=>R[l]?trCard(l,R[l]):TR.busy?`<div class="card trres"><b>${T(TRL[l][0],TRL[l][1])}</b><p class="muted">⏳</p></div>`:'').join(''):''}
+ ${ms.length?`<div class="card"><h3>📚 ${T('From My Daily Coran','Dans My Daily Coran')}</h3><p class="small muted" style="margin-top:-4px">${T('Checked translations from the app’s lessons, with pronunciation.','Traductions vérifiées des leçons de l’application, avec la prononciation.')}</p>
+  ${ms.map((d,i)=>`<div class="gphr"><div class="when">${d.src}</div><div class="row" style="flex-wrap:nowrap;gap:10px;align-items:flex-start"><p class="iar" dir="rtl" lang="ar" style="flex:1;margin:0;font-size:22px">${d.ar}</p><button class="btn sm" data-act="trdsay" data-i="${i}">🔊</button></div>${d.ar.length<160?readHTML(d.ar):''}<div style="margin-top:6px">${meanHTML(d.en,d.fr)}</div></div>`).join('')}</div>`:''}
+ ${R&&!TR.busy&&!TR.err?`<p class="small muted" style="margin:0 4px 14px">ℹ️ ${T('Machine translation (MyMemory) — good for everyday text; check anything important with a person. For the Quran, use the verse meanings in the lessons.','Traduction automatique (MyMemory) — bien pour le texte courant ; faites vérifier tout ce qui est important par une personne. Pour le Coran, utilisez le sens des versets dans les leçons.')}</p>`:''}
+ ${H.length?`<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">🕘 ${T('Recent','Récents')}</h3><button class="btn sm" data-act="trhclear">${T('Clear','Effacer')}</button></div>${H.map((h,i)=>`<button class="trh" data-act="trhist" data-i="${i}"><span class="small muted">${h.src.toUpperCase()}</span> <span dir="auto">${esc(h.t.slice(0,70))}${h.t.length>70?'…':''}</span></button>`).join('')}</div>`:''}`}
+function trSpeak(l,text){stopAudio();sayTo(text,l,()=>{})}
+
 /* ================= UI HELPERS ================= */
 let view='today',curS=1,curL=1;
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
@@ -1740,7 +1811,7 @@ function recExt(type){return /mp4|aac|m4a/.test(type)?'m4a':/ogg/.test(type)?'og
 
 /* ================= VIEWS ================= */
 function render(){
- const TABMAP={today:'today',book:'book',lesson:'book',learn:'book',surah:'book',duas:'duas',tasbih:'tasbih',stories:'stories',story:'stories',more:'more',guide:'more',quiz:'more',recs:'more',progress:'more'};document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===(TABMAP[view]||view)));
+ const TABMAP={today:'today',book:'book',lesson:'book',learn:'book',surah:'book',duas:'duas',tasbih:'tasbih',stories:'stories',story:'stories',more:'more',guide:'more',trans:'more',quiz:'more',recs:'more',progress:'more'};document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===(TABMAP[view]||view)));
  const m=$('#main');
  if(view==='today'){m.innerHTML=vToday();loadDailyPhoto(picShift!==0)}
  else if(view==='learn')m.innerHTML=vLearn();
@@ -1756,6 +1827,7 @@ function render(){
  else if(view==='story')m.innerHTML=vStory();
  else if(view==='more')m.innerHTML=vMore();
  else if(view==='guide')m.innerHTML=vGuide();
+ else if(view==='trans')m.innerHTML=vTrans();
  updateHeader()}
 
 function vToday(){
@@ -2051,6 +2123,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  case 'gqnext':GD.q.i++;GD.q.a=null;render();break;
  case 'gqreset':GD.q=null;render();break;
  case 'vprev':previewVoice(d.l);break;
+ case 'trsrc':TR.src=d.v;render();break;
+ case 'trgo':{const el=$('#trin');if(el)TR.text=el.value;doTranslate();break}
+ case 'trclear':TR.text='';TR.res=null;TR.err='';render();setTimeout(()=>{const el=$('#trin');if(el)el.focus()},50);break;
+ case 'trkb':TR.kb=!TR.kb;if(TR.kb)TR.src='ar';render();break;
+ case 'trkey':{const el=$('#trin');if(!el)break;const k=d.k;const a=el.selectionStart??el.value.length,b=el.selectionEnd??a;
+  if(k==='⌫'){const st=a===b?Math.max(0,a-1):a;el.value=el.value.slice(0,st)+el.value.slice(b);el.selectionStart=el.selectionEnd=st}
+  else{el.value=el.value.slice(0,a)+k+el.value.slice(b);el.selectionStart=el.selectionEnd=a+k.length}TR.text=el.value;$('#trn').textContent=el.value.length;break}
+ case 'trsay':trSpeak(d.l,TR.res[d.l]);break;
+ case 'trdsay':{const ms=trMatches(TR.res[TR.from],TR.from);if(ms[+d.i])speak(ms[+d.i].ar);break}
+ case 'trcopy':{const t=TR.res[d.l];(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(T('Copied ✓','Copié ✓'))).catch(()=>{if(AB){try{AB.share(t)}catch(e){}}});break}
+ case 'truse':TR.text=TR.res[d.l];TR.src=d.l;doTranslate();scrollTo(0,0);break;
+ case 'trhist':{const h=(S.trHist||[])[+d.i];if(h){TR.text=h.t;TR.src=h.src;TR.from=h.src;TR.res=h.res;TR.err='';render();scrollTo(0,0)}break}
+ case 'trhclear':S.trHist=[];save();render();break;
  case 'teach':startTeacher(+d.i,d.p);break;
  case 'tchplay':if(TCH){TCH.paused=!TCH.paused;if(TCH.paused){clearTimeout(TCH.timer);tchTok++;try{speechSynthesis.cancel()}catch(e){}if(AB){try{AB.stopSpeaking()}catch(e){}}tchBar()}else tchRun()}break;
  case 'tchstop':tchStop(false);break;
@@ -2103,7 +2188,7 @@ $('#importfile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)r
 if(AB){document.addEventListener('click',async e=>{const a=e.target.closest&&e.target.closest('a[download]');if(!a)return;e.preventDefault();
  try{const blob=await (await fetch(a.href)).blob();const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(blob)});
   const ok=AB.saveFile(b64,a.getAttribute('download')||'file',blob.type||'application/octet-stream');toast(ok?T('Saved to Downloads ✓','Enregistré dans Téléchargements ✓'):T('Could not save the file','Impossible d’enregistrer le fichier'))}catch(err){toast(T('Could not save the file','Impossible d’enregistrer le fichier'))}},true)}
-window.__androidBack=()=>{if(TCH){tchStop(false);return true}if(!$('#modal').classList.contains('hidden')){closeModal();return true}if(rec){stopRec();return true}if(view==='guide'){GD.t?GD.t=null:view='more';render();scrollTo(0,0);return true}if(view==='story'){stopStory();view='stories';render();return true}if(view==='surah'){view='book';render();return true}if(view==='lesson'){view='book';render();return true}if(view!=='today'){Q=null;view='today';render();scrollTo(0,0);return true}return false};
+window.__androidBack=()=>{if(TCH){tchStop(false);return true}if(!$('#modal').classList.contains('hidden')){closeModal();return true}if(rec){stopRec();return true}if(view==='trans'){view='more';render();return true}if(view==='guide'){GD.t?GD.t=null:view='more';render();scrollTo(0,0);return true}if(view==='story'){stopStory();view='stories';render();return true}if(view==='surah'){view='book';render();return true}if(view==='lesson'){view='book';render();return true}if(view!=='today'){Q=null;view='today';render();scrollTo(0,0);return true}return false};
 
 /* ================= TIME TRACKING ================= */
 let lastAct=Date.now();['pointerdown','keydown','scroll','touchstart'].forEach(ev=>addEventListener(ev,()=>lastAct=Date.now(),{passive:true}));
