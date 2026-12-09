@@ -1,6 +1,7 @@
 {
  "haram": {
   "file": "sites/haram.jpg",
+  "small": "sites/haram-s.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Edited_Great_Mosque_of_Mecca1_5-2019-ccsa4.0_(cropped).jpg",
   "artist": "Saudipics.com",
   "lic": "CC BY-SA 4.0",
@@ -10,6 +11,7 @@
  },
  "kaaba": {
   "file": "sites/kaaba.jpg",
+  "small": "sites/kaaba-s.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:The_Ka%27ba,_Great_Mosque_of_Mecca,_Saudi_Arabia_(4).jpg",
   "artist": "Richard Mortel",
   "lic": "CC BY 2.0",
@@ -19,6 +21,7 @@
  },
  "aswad": {
   "file": "sites/aswad.jpg",
+  "small": "sites/aswad-s.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Black_stone.jpg",
   "artist": "Unknown authorUnknown author",
   "lic": "CC BY-SA 4.0",
@@ -28,6 +31,7 @@
  },
  "yamani": {
   "file": "sites/yamani.jpg",
+  "small": "sites/yamani-s.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Al-Haram_mosque_-_Flickr_-_Al_Jazeera_English.jpg",
   "artist": "Al Jazeera English",
   "lic": "CC BY-SA 2.0",
@@ -37,6 +41,7 @@
  },
  "maqam": {
   "file": "sites/maqam.jpg",
+  "small": "sites/maqam-s.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Pilgrims_begin_this_year%27s_Hajj_rituals_with_a_circumambulation_of_the_Kaaba_(2025)_(2).jpg",
   "artist": "Unknown authorUnknown author",
   "lic": "CC BY-SA 4.0",
@@ -46,6 +51,7 @@
  },
  "hijr": {
   "file": "sites/hijr.jpg",
+  "small": "sites/hijr-s.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Calligraphy_on_Cover_of_Kaba.jpg",
   "artist": "King Eliot",
   "lic": "CC BY-SA 4.0",
@@ -55,6 +61,7 @@
  },
  "zamzam": {
   "file": "sites/zamzam.jpg",
+  "small": "sites/zamzam-s.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:%D8%A8%D8%A6%D8%B1_%D8%B2%D9%85%D8%B2%D9%85_%D8%A7%D9%84%D8%A3%D8%AB%D8%B1%D9%8A.jpg",
   "artist": "Mohammad Bahareth",
   "lic": "CC BY-SA 2.0",
@@ -64,6 +71,7 @@
  },
  "safa": {
   "file": "sites/safa.jpg",
+  "small": "sites/safa-s.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Mount_Safa_Mecca.jpg",
   "artist": "Swerveut (talk)",
   "lic": "CC BY-SA 3.0",
@@ -73,6 +81,7 @@
  },
  "tanim": {
   "file": "sites/tanim.jpg",
+  "small": "sites/tanim-s.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Masjid_Aisha_(1).jpg",
   "artist": "Imam Khairul Annas",
   "lic": "CC BY-SA 4.0",
@@ -82,6 +91,7 @@
  },
  "mina": {
   "file": "sites/mina.jpg",
+  "small": "sites/mina-s.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Mina_Overview.JPG",
   "artist": "Mubeen Rahman",
   "lic": "CC BY 3.0",
@@ -91,6 +101,7 @@
  },
  "arafah": {
   "file": "sites/arafah.jpg",
+  "small": "sites/arafah-s.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Pilgrims_cover_Arafat%27s_roads,_plains_and_mountain_-_Flickr_-_Al_Jazeera_English.jpg",
   "artist": "Al Jazeera English",
   "lic": "CC BY-SA 2.0",
@@ -100,6 +111,7 @@
  },
  "muzdalifah": {
   "file": "sites/muzdalifah.jpg",
+  "small": "sites/muzdalifah-s.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Fajr_in_Muzdalifah.jpg",
   "artist": "Arisdp",
   "lic": "CC BY-SA 4.0",
@@ -109,6 +121,7 @@
  },
  "jamarat": {
   "file": "sites/jamarat.jpg",
+  "small": "sites/jamarat-s.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Jamaraat_Bridge_2.jpg",
   "artist": "saudipics",
   "lic": "CC BY-SA 4.0",
@@ -118,6 +131,7 @@
  },
  "hira": {
   "file": "sites/hira.jpg",
+  "small": "sites/hira-s.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Jabal_al-Nour_And_cave_Hira.jpg",
   "artist": "Sadath i",
   "lic": "CC BY-SA 4.0",
@@ -127,6 +141,7 @@
  },
  "thawr": {
   "file": "sites/thawr.jpg",
+  "small": "sites/thawr-s.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Jabele_thor_-_panoramio.jpg",
   "artist": "Abdul Razzaq Phulpot…",
   "lic": "CC BY-SA 3.0",
@@ -136,6 +151,7 @@
  },
  "mualla": {
   "file": "sites/mualla.jpg",
+  "small": "sites/mualla-s.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Jannat_ul_Mualla_Cemetery.jpg",
   "artist": "Tubi719",
   "lic": "CC BY-SA 4.0",
