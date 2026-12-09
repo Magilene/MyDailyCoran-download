@@ -190,8 +190,8 @@ label.lbl{font-size:13px;font-weight:600;color:var(--muted)}
 .iw{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px 8px 6px}
 .iw .la{font-size:24px}
 .iread{text-align:center;font-style:italic;font-weight:600;color:var(--pri);font-size:15px;line-height:1.5}
-.pic .dphoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
-.pic .dphoto.ok{opacity:1}
+.pic .dphoto,.sthumb .dphoto,.sitehero .dphoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s;z-index:1}
+.pic .dphoto.ok,.sthumb .dphoto.ok,.sitehero .dphoto.ok{opacity:1}
 .pic{height:220px}
 .pcredit{position:absolute;right:8px;top:8px;max-width:70%;font-size:9.5px;line-height:1.3;color:#fff;background:rgba(0,0,0,.38);padding:3px 7px;border-radius:8px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:2}
 .picbtn{z-index:3;top:auto;bottom:12px}
@@ -1462,7 +1462,7 @@ function ntfSettingsHTML(){const N=ntf(),a=adhanCache();const seg=(act,opts,val)
  ${N.sound==='adhan'?`<p class="small muted" style="margin:0 0 6px">${a?`🕌 ${T('Adhan recording','Enregistrement de l’adhan')}: <a href="${a.page}" target="_blank" rel="noopener">${a.name}</a> · ${a.artist||'Wikimedia Commons'} · ${a.lic}`:T('The adhan recording loads from Wikimedia Commons when you are online; until then a gentle chime is used.','L’enregistrement de l’adhan se charge depuis Wikimedia Commons quand vous êtes en ligne ; en attendant, un carillon doux est utilisé.')}</p>`:''}
  ${exact}<p class="small muted" style="margin:0 0 14px">${AB?T('Alerts ring at each prayer time even when the app is closed (next 7 days, refreshed whenever you open the app).','Les alertes sonnent à chaque prière même quand l’application est fermée (7 prochains jours, mis à jour à chaque ouverture).'):T('On iPhone and in a browser, the call plays while My Daily Coran is open. For alerts when it is closed, use the Android app.','Sur iPhone et dans un navigateur, l’appel se fait quand My Daily Coran est ouvert. Pour des alertes application fermée, utilisez l’application Android.')}</p>`:''}`}
 
-const APP_VERSION='1.0.21'.indexOf('__')===0?'dev':'1.0.21';
+const APP_VERSION='1.0.22'.indexOf('__')===0?'dev':'1.0.22';
 /* ================= NEW MUSLIM GUIDE ================= */
 let GD={t:null,p:'Fajr',q:null};
 function gd(){if(!S.guide)S.guide={done:{}};return S.guide}
