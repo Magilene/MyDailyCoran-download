@@ -267,6 +267,13 @@ label.lbl{font-size:13px;font-weight:600;color:var(--muted)}
 .sitehero{position:relative;height:230px;border-radius:18px;overflow:hidden}
 .stag{display:inline-block;background:var(--soft);color:var(--pri);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
 .sjrow{padding:10px 0;border-top:1px solid var(--line)}.sjrow:first-of-type{border-top:0}.sjrow b{font-size:13.5px;line-height:1.45;display:block}
+.arline .aw{border-radius:10px;padding:0 3px;transition:background .18s,color .18s,text-shadow .18s,opacity .25s}
+.arline .aw.lit{color:#8a5a00;background:linear-gradient(180deg,#fff3c4,#ffe08a);text-shadow:0 0 14px rgba(255,200,60,.85);box-shadow:0 0 0 2px #f2d28a}
+.ayah.playing .arline .aw.past{opacity:.6}
+.trline > span.lit{color:#8a5a00;font-weight:700;background:#fff3c4;border-radius:6px}
+.chips > .chip.lit{border-color:#e0b04a;background:#fff3c4;box-shadow:0 0 0 2px #f2d28a,0 4px 14px rgba(224,176,74,.45);transform:translateY(-2px)}
+.chips > .chip{transition:background .18s,box-shadow .18s,transform .18s}
+[data-theme=dark] .arline .aw.lit,.dark .arline .aw.lit{color:#2a1e06}
 .ari{font-family:var(--ar);font-size:1.18em;unicode-bidi:isolate}
 .foot{font-size:11.5px;color:var(--muted);text-align:center;margin-top:20px;line-height:1.5}
 /* ---- shared ---- */
@@ -606,7 +613,7 @@ const STLBL=["New","Learning","Reviewing","Mastered"];
 const DEF={settings:{lang:'both',order:'rtl',tr:true,pron:'letter',goal:10,rate:1,name:''},ayah:{},words:{},days:{},quiz:{t:0,c:0},last:null,book:{},prayer:null,names:[],favs:[],stories:{},tasbih:null,challenges:{}};
 let S;
 function load(){let o=null;try{o=JSON.parse(localStorage.getItem('mdc_v1'))}catch(e){}S=Object.assign(JSON.parse(JSON.stringify(DEF)),o||{});S.settings=Object.assign({},DEF.settings,(o&&o.settings)||{});}
-function migrateRTL(){if(S.settings.human===undefined)S.settings.human=true;if(!S.settings.rtlV2){S.settings.order='rtl';S.settings.rtlV2=true;save()}}
+function migrateRTL(){if(S.settings.lite===undefined)S.settings.lite=true;if(S.settings.human===undefined)S.settings.human=true;if(!S.settings.rtlV2){S.settings.order='rtl';S.settings.rtlV2=true;save()}}
 function save(){try{localStorage.setItem('mdc_v1',JSON.stringify(S))}catch(e){}}
 function day(k){k=k||today();if(!S.days[k])S.days[k]={sec:0,xp:0,plays:0,recs:0};return S.days[k]}
 const ak=(s,a)=>s+':'+a;
@@ -1455,7 +1462,7 @@ function ntfSettingsHTML(){const N=ntf(),a=adhanCache();const seg=(act,opts,val)
  ${N.sound==='adhan'?`<p class="small muted" style="margin:0 0 6px">${a?`🕌 ${T('Adhan recording','Enregistrement de l’adhan')}: <a href="${a.page}" target="_blank" rel="noopener">${a.name}</a> · ${a.artist||'Wikimedia Commons'} · ${a.lic}`:T('The adhan recording loads from Wikimedia Commons when you are online; until then a gentle chime is used.','L’enregistrement de l’adhan se charge depuis Wikimedia Commons quand vous êtes en ligne ; en attendant, un carillon doux est utilisé.')}</p>`:''}
  ${exact}<p class="small muted" style="margin:0 0 14px">${AB?T('Alerts ring at each prayer time even when the app is closed (next 7 days, refreshed whenever you open the app).','Les alertes sonnent à chaque prière même quand l’application est fermée (7 prochains jours, mis à jour à chaque ouverture).'):T('On iPhone and in a browser, the call plays while My Daily Coran is open. For alerts when it is closed, use the Android app.','Sur iPhone et dans un navigateur, l’appel se fait quand My Daily Coran est ouvert. Pour des alertes application fermée, utilisez l’application Android.')}</p>`:''}`}
 
-const APP_VERSION='1.0.17'.indexOf('__')===0?'dev':'1.0.17';
+const APP_VERSION='1.0.18'.indexOf('__')===0?'dev':'1.0.18';
 /* ================= NEW MUSLIM GUIDE ================= */
 let GD={t:null,p:'Fajr',q:null};
 function gd(){if(!S.guide)S.guide={done:{}};return S.guide}
@@ -1910,10 +1917,10 @@ function speakTTS(text,cb,quiet){
  let started=false;u.onstart=()=>{started=true};u.onend=()=>cb&&cb();u.onerror=()=>{cb&&cb()};
  speechSynthesis.speak(u);setTimeout(()=>{if(!quiet&&!started&&!speechSynthesis.speaking&&!arVoice)soundHelp('voice')},2500)}
 let qToken=0,stallTimer=null;
-function stopAudio(){qToken++;try{if(TCH)tchStop(false)}catch(e){}try{storyTok++;clearTimeout(storyTimer)}catch(e){}if(AB){try{AB.stopSpeaking()}catch(e){}}clearTimeout(stallTimer);player.pause();player.onended=null;player.onerror=null;player.onplaying=null;if('speechSynthesis' in window)speechSynthesis.cancel();document.querySelectorAll('.ayah.playing').forEach(e=>e.classList.remove('playing'))}
+function stopAudio(){qToken++;try{litClear()}catch(e){}try{if(TCH)tchStop(false)}catch(e){}try{storyTok++;clearTimeout(storyTimer)}catch(e){}if(AB){try{AB.stopSpeaking()}catch(e){}}clearTimeout(stallTimer);player.pause();player.onended=null;player.onerror=null;player.onplaying=null;if('speechSynthesis' in window)speechSynthesis.cancel();document.querySelectorAll('.ayah.playing').forEach(e=>e.classList.remove('playing'))}
 // items: [{url: string | string[], text, onstart}]
 function playItems(items,done){stopAudio();const tok=qToken;let i=0;
- const next=()=>{if(tok!==qToken)return;clearTimeout(stallTimer);if(i>=items.length){document.querySelectorAll('.ayah.playing').forEach(e=>e.classList.remove('playing'));done&&done();return}
+ const next=()=>{if(tok!==qToken)return;clearTimeout(stallTimer);if(i>=items.length){try{litClear()}catch(e){}document.querySelectorAll('.ayah.playing').forEach(e=>e.classList.remove('playing'));done&&done();return}
   const it=items[i++];it.onstart&&it.onstart();const urls=Array.isArray(it.url)?it.url:[it.url];let u=0;
   const fail=()=>{if(tok!==qToken)return;clearTimeout(stallTimer);player.onerror=null;
    if(u<urls.length){tryUrl();return}
@@ -1942,11 +1949,32 @@ function scTest(k){const out=$('#scres');if(!out)return;
  const tryNext=()=>{if(u>=urls.length){out.innerHTML='⚠️ '+T('Recitation could not load from any source. Check internet, or open the file directly in Safari/Chrome.','Impossible de charger la récitation. Vérifiez internet ou ouvrez le fichier directement dans Safari/Chrome.');return}
   const src=urls[u++];player.onerror=tryNext;player.onplaying=()=>{out.innerHTML='✅ '+T('Recitation is playing (source ','La récitation joue (source ')+u+'). '+T('Can you hear it?','L’entendez-vous ?')};player.onended=null;player.src=src;const pr=player.play();if(pr&&pr.catch)pr.catch(err=>{if(err&&err.name==='NotAllowedError'){out.innerHTML='⚠️ '+T('The browser blocked playback. Open the file directly in Safari or Chrome.','Le navigateur a bloqué la lecture. Ouvrez le fichier directement dans Safari ou Chrome.')}else if(!(err&&err.name==='AbortError'))tryNext()})};
  tryNext()}
-function hl(s,a){return()=>{document.querySelectorAll('.ayah.playing').forEach(e=>e.classList.remove('playing'));const el=document.getElementById(`ay-${s}-${a}`);if(el){el.classList.add('playing');el.scrollIntoView({behavior:'smooth',block:'center'})}}}
+function hl(s,a){return()=>{litStart(s,a);document.querySelectorAll('.ayah.playing').forEach(e=>e.classList.remove('playing'));const el=document.getElementById(`ay-${s}-${a}`);if(el){el.classList.add('playing');el.scrollIntoView({behavior:'smooth',block:'center'})}}}
 function ayText(s,a){return SU(s).ayat[a-1].w.map(w=>w[0]).join(' ')}
 function countPlay(s,a){const st=ast(s,a);setA(s,a,{p:st.p+1,s:Math.max(1,st.s)});day().plays++;S.last={s,a};save();updateHeader()}
 function playAyah(s,a,times){const items=[];for(let k=0;k<(times||1);k++)items.push({url:ayUrl(s,a),text:ayText(s,a),onstart:hl(s,a)});countPlay(s,a);playItems(items)}
 function playWord(s,a,w){const word=SU(s).ayat[a-1].w[w];playItems([{url:wUrl(s,a,w+1),text:word[0]}])}
+
+/* ================= LIGHT UP THE WORDS DURING RECITATION ================= */
+// Follows the reciter word by word: the Arabic word, its reading and its card light up together.
+// Timing is estimated from each word's length (letters, long vowels, shadda) and the audio's real duration.
+let litAyah=null,litRAF=0,litLast=-1;
+function wordWeight(w){const b=w.replace(/[ً-ْٰۡـ]/g,'');let x=1.6+b.length;
+ x+=(w.match(/[َ]ا|[ُ]و|[ِ]ي|ٰ|آ/g)||[]).length*0.9;x+=(w.match(/ّ/g)||[]).length*0.6;if(/[ً-ٍ]$/.test(w))x+=0.5;return x}
+function litTimes(s,a){const ws=SU(s).ayat[a-1].w.map(w=>w[0]);const wt=ws.map(wordWeight);wt[wt.length-1]*=1.7;// verse end is drawn out
+ const tot=wt.reduce((m,v)=>m+v,0);let acc=0;return wt.map(v=>(acc+=v)/tot)}
+function litSet(j){if(!litAyah)return;const el=document.getElementById(`ay-${litAyah.s}-${litAyah.a}`);if(!el)return;if(j===litLast)return;litLast=j;
+ [el.querySelectorAll('.arline .aw'),el.querySelectorAll('.trline > span'),el.querySelectorAll('.chips > .chip')].forEach(list=>list.forEach((w,k)=>{w.classList.toggle('lit',k===j);w.classList.toggle('past',j>=0&&k<j)}));
+ if(j>=0){const c=el.querySelectorAll('.chips > .chip')[j];if(c&&c.scrollIntoView&&c.parentElement.scrollWidth>c.parentElement.clientWidth)c.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})}}
+function litClear(){if(litAyah){litLast=-2;litSet(-1)}litAyah=null;litLast=-1;cancelAnimationFrame(litRAF)}
+function litTick(){cancelAnimationFrame(litRAF);if(!litAyah||player.paused)return;const d=player.duration;
+ if(d&&isFinite(d)){const lead=Math.min(0.45,d*0.06),tail=Math.min(0.6,d*0.05);const p=(player.currentTime-lead)/Math.max(0.5,d-lead-tail);
+  const tm=litAyah.t;let j=p<0?-1:tm.findIndex(x=>p<x);if(j<0&&p>=0)j=tm.length-1;litSet(j)}
+ litRAF=requestAnimationFrame(litTick)}
+function litStart(s,a){if(S.settings.lite===false)return;litClear();litAyah={s,a,t:litTimes(s,a)}}
+player.addEventListener('playing',()=>{if(litAyah)litTick()});
+player.addEventListener('ended',()=>{if(litAyah){litSet(litAyah.t.length);setTimeout(()=>{if(player.paused)litClear()},400)}});
+player.addEventListener('pause',()=>cancelAnimationFrame(litRAF));
 
 /* ================= RECORDINGS (IndexedDB) ================= */
 let dbp=null,memRecs=[],memId=1;
@@ -2066,7 +2094,7 @@ function vSurah(n){const su=SU(n),p=surahProg(su);
  if(n!==1)h+=`<div class="bism" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`;
  h+=su.ayat.map((a,i)=>{const k=i+1,st=ast(n,k);return `<article class="ayah ${st.s>=3?'done':''}" id="ay-${n}-${k}">
   <div class="ahead"><span class="anum">${k}</span><span class="stat s${st.s}">${T(STLBL[st.s],["Nouveau","En cours","Révision","Maîtrisé"][st.s])}${st.p?` · ▶${st.p}`:''}${st.r?` · 🎙${st.r}`:''}</span></div>
-  <p class="arline" dir="rtl" lang="ar">${a.w.map(w=>w[0]).join(' ')} <span class="aend">﴿${arNum(k)}﴾</span></p>
+  <p class="arline" dir="rtl" lang="ar">${a.w.map((w,j)=>`<span class="aw">${w[0]}</span>`).join(' ')} <span class="aend">﴿${arNum(k)}﴾</span></p>
   ${S.settings.tr?`<div class="trline rtlflow" dir="${S.settings.order}">${a.w.map(w=>`<span dir="ltr">${w[1].replace(/·/g,'')}</span>`).join('')}</div>`:''}
   ${i===0?pronKey():''}<div class="chips" dir="${S.settings.order}">${a.w.map((w,j)=>chipHTML(su,k,w,j)).join('')}</div>
   ${meanHTML(a.en,a.fr)}
@@ -2244,6 +2272,7 @@ function openSettings(){const s=S.settings;const seg=(k,opts)=>`<div class="seg"
  <label class="lbl">${T('Transliteration','Translittération')}</label>${seg('tr',[['true',T('Show','Afficher')],['false',T('Hide','Masquer')]])}
  <label class="lbl">${T('Daily goal (minutes)','Objectif quotidien (minutes)')}</label>${seg('goal',[[5,'5'],[10,'10'],[15,'15'],[20,'20'],[30,'30']])}
  <label class="lbl">${T('Recitation speed','Vitesse de récitation')}</label>${seg('rate',[[0.75,'0.75×'],[1,'1×'],[1.25,'1.25×']])}
+ <label class="lbl">✨ ${T('Light up words during recitation','Illuminer les mots pendant la récitation')}</label>${seg('lite',[['true',T('On','Activé')],['false',T('Off','Désactivé')]])}
  <label class="lbl">🎙 ${T('Arabic voice','Voix arabe')}</label>${seg('human',[['true',T('Human recordings first','Enregistrements humains d’abord')],['false',T('Device voice only','Voix de l’appareil seulement')]])}
  <p class="small muted" style="margin:-6px 0 12px">${T('Words and phrases found in the Quran are spoken by the same human reciter as the Word of the day (Quran.com, needs internet). Letters and syllables use the device voice.','Les mots et phrases présents dans le Coran sont prononcés par le même récitateur humain que le Mot du jour (Quran.com, internet nécessaire). Les lettres et syllabes utilisent la voix de l’appareil.')}</p>
  ${voiceSettingsHTML()}
@@ -2358,7 +2387,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  case 'quitquiz':Q=null;stopAudio();render();break;
  case 'rdel':recDel(+d.id).then(render);break;
  case 'settings':openSettings();break;
- case 'set':{let v=d.v;if(d.k==='tr'||d.k==='human')v=v==='true';else if(d.k==='goal'||d.k==='rate')v=+v;S.settings[d.k]=v;save();openSettings();render();break}
+ case 'set':{let v=d.v;if(d.k==='tr'||d.k==='human'||d.k==='lite')v=v==='true';else if(d.k==='goal'||d.k==='rate')v=+v;S.settings[d.k]=v;save();openSettings();render();break}
  case 'close':closeModal();break;
  case 'export':{const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download=`my-daily-coran-progress-${today()}.json`;document.body.appendChild(l);l.click();l.remove();break}
  case 'import':$('#importfile').click();break;
