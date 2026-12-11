@@ -274,6 +274,18 @@ label.lbl{font-size:13px;font-weight:600;color:var(--muted)}
 .chips > .chip.lit{border-color:#e0b04a;background:#fff3c4;box-shadow:0 0 0 2px #f2d28a,0 4px 14px rgba(224,176,74,.45);transform:translateY(-2px)}
 .chips > .chip{transition:background .18s,box-shadow .18s,transform .18s}
 [data-theme=dark] .arline .aw.lit,.dark .arline .aw.lit{color:#2a1e06}
+.flipgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.flipc{perspective:900px;min-height:200px}
+.flipin{position:relative;width:100%;height:100%;min-height:200px;transition:transform .55s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.flipc.on .flipin{transform:rotateY(180deg)}
+.fface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:16px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 8px;text-align:center}
+.ffront .far{font-family:var(--ar);font-size:38px;line-height:1.5;color:var(--ink)}
+.fback{transform:rotateY(180deg);background:linear-gradient(160deg,#fffaf0,#fff3d6);border-color:#f2d28a}
+.fback .fpron{transform:scale(.9)}.fback .ftr{font-weight:700;color:var(--pri);font-size:15px}.fback .fmean{font-size:12.5px;color:#6b5a33}
+.flipc .wn{position:absolute;top:6px;left:8px}.flipc .fk{position:absolute;top:6px;right:8px;font-style:normal;color:var(--pri);font-weight:800}
+.flipc.known .ffront{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri)}
+.flipc.speaking .fface{box-shadow:0 0 0 3px #f2d28a}
+.linkb{border:0;background:none;color:var(--pri);text-decoration:underline;padding:0;font:inherit}
 .ari{font-family:var(--ar);font-size:1.18em;unicode-bidi:isolate}
 .foot{font-size:11.5px;color:var(--muted);text-align:center;margin-top:20px;line-height:1.5}
 /* ---- shared ---- */
@@ -1462,7 +1474,7 @@ function ntfSettingsHTML(){const N=ntf(),a=adhanCache();const seg=(act,opts,val)
  ${N.sound==='adhan'?`<p class="small muted" style="margin:0 0 6px">${a?`🕌 ${T('Adhan recording','Enregistrement de l’adhan')}: <a href="${a.page}" target="_blank" rel="noopener">${a.name}</a> · ${a.artist||'Wikimedia Commons'} · ${a.lic}`:T('The adhan recording loads from Wikimedia Commons when you are online; until then a gentle chime is used.','L’enregistrement de l’adhan se charge depuis Wikimedia Commons quand vous êtes en ligne ; en attendant, un carillon doux est utilisé.')}</p>`:''}
  ${exact}<p class="small muted" style="margin:0 0 14px">${AB?T('Alerts ring at each prayer time even when the app is closed (next 7 days, refreshed whenever you open the app).','Les alertes sonnent à chaque prière même quand l’application est fermée (7 prochains jours, mis à jour à chaque ouverture).'):T('On iPhone and in a browser, the call plays while My Daily Coran is open. For alerts when it is closed, use the Android app.','Sur iPhone et dans un navigateur, l’appel se fait quand My Daily Coran est ouvert. Pour des alertes application fermée, utilisez l’application Android.')}</p>`:''}`}
 
-const APP_VERSION='1.0.22'.indexOf('__')===0?'dev':'1.0.22';
+const APP_VERSION='1.0.23'.indexOf('__')===0?'dev':'1.0.23';
 /* ================= NEW MUSLIM GUIDE ================= */
 let GD={t:null,p:'Fajr',q:null};
 function gd(){if(!S.guide)S.guide={done:{}};return S.guide}
@@ -1884,6 +1896,11 @@ function siteHTML(){const s=MK.find(x=>x.id===SITE.id);const i=MK.indexOf(s),pv=
 function vSites(){return SITE.id?siteHTML():siteListHTML()}
 function afterSites(){if(SITE.id){const s=MK.find(x=>x.id===SITE.id);loadSitePhoto(s,'sitebig')}else{let k=0;const run=()=>{const s=MK[k++];if(!s||view!=='sites'||SITE.id)return;loadSitePhoto(s,'st-'+s.id,true).then(()=>setTimeout(run,40))};run()}}
 
+/* ================= FLIP CARDS (Words from the book) ================= */
+function flipCard(L,w,k,known){return `<div class="flipc${known?' known':''}" data-tk="w${k}" id="fc-${L.id}-${k}"><div class="flipin">
+ <div class="fface ffront"><i class="wn">${k+1}</i>${known?'<i class="fk">✓</i>':''}<span class="far" lang="ar" dir="rtl">${w[0]}</span><span class="small muted">${T('Read it aloud','Lisez-le à voix haute')}</span><button class="btn sm fhint" data-act="flip" data-i="${L.id}" data-w="${k}">💡 ${T('Hint','Indice')}</button></div>
+ <div class="fface fback"><i class="wn">${k+1}</i><div class="fpron">${letterRow(w[0])}</div><span class="ftr">${w[1]}</span><span class="fmean">${S.settings.lang!=='fr'?w[2]:''}${S.settings.lang==='both'||!S.settings.lang?' · ':''}${S.settings.lang!=='en'?w[3]:''}</span>
+ <div class="row" style="gap:5px;justify-content:center;flex-wrap:wrap"><button class="btn sm" data-act="lword" data-i="${L.id}" data-w="${k}" aria-label="Listen">🔊</button><button class="btn sm" data-act="fknow" data-i="${L.id}" data-w="${k}" data-v="1">✓ ${T('I knew it','Je savais')}</button><button class="btn sm" data-act="fknow" data-i="${L.id}" data-w="${k}" data-v="0">↺</button></div></div></div></div>`}
 /* ================= UI HELPERS ================= */
 let view='today',curS=1,curL=1;
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
@@ -2143,7 +2160,11 @@ function vLesson(id){const L=BOOK.find(x=>x.id===id),b=bst(id);const i=BOOK.inde
  <div class="note" style="margin:0 0 14px"><b>${T('From the teacher’s guide','Guide de l’enseignant')}</b><p>${bd(TL(L.tip))}</p></div>`;
  if(L.id===3)h+=`<div class="card"><h3>${T('The vowel marks at a glance','Les signes-voyelles en un coup d’œil')}</h3><div class="lgrid" dir="rtl">${HARAKAT.map((x,j)=>`<button class="lbtn" data-act="harakah" data-i="${j}"><span class="car">${x[0]}</span><small>${x[2]}</small></button>`).join('')}</div></div>`;
  h+=`<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><span></span><button class="btn sm" data-act="teach" data-i="${L.id}" data-p="grid">👩‍🏫 ${T('Teacher','Enseignant')}</button></div><h3>${L.gen==='letters'?T('Tap a letter','Touchez une lettre'):L.gen==='forms'?T('The 4 shapes of each letter','Les 4 formes de chaque lettre'):T('Read the grid aloud (right → left)','Lisez la grille à voix haute (de droite à gauche)')}</h3>${sylGrid(L)}<p class="small muted" style="margin:10px 0 0">${T('Tap to hear (device Arabic voice).','Touchez pour écouter (voix arabe de l’appareil).')}</p></div>`;
- if(L.words.length)h+=`<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h3 style="margin:0">${T('Words from the book','Mots du livre')}</h3><button class="btn sm" data-act="teach" data-i="${L.id}" data-p="words">👩‍🏫 ${T('Teacher','Enseignant')}</button></div>${pronKey()}<div class="chips" dir="${S.settings.order}">${L.words.map((w,j)=>`<button class="chip${S.settings.pron==='letter'?' lm':''}" data-tk="w${j}" data-act="lword" data-i="${L.id}" data-w="${j}"><i class="wn">${j+1}</i>${S.settings.pron==='letter'?letterRow(w[0]):`<span class="car" lang="ar">${w[0]}</span>${S.settings.tr?`<span class="ctr">${w[1]}</span>`:''}`}${S.settings.lang!=='fr'?`<span class="cm">${w[2]}</span>`:''}${S.settings.lang!=='en'?`<span class="cm fr">${w[3]}</span>`:''}${w[4]?'<i class="dot"></i>':''}</button>`).join('')}</div></div>`;
+ if(L.words.length){const fm=S.settings.flip!==false,F=S.flip||{},known=L.words.filter((w,k)=>F[L.id+'-'+k]).length;
+ h+=`<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h3 style="margin:0">${T('Words from the book','Mots du livre')}</h3><button class="btn sm" data-act="teach" data-i="${L.id}" data-p="words">👩‍🏫 ${T('Teacher','Enseignant')}</button></div>
+ <div class="seg" style="margin:10px 0 8px"><button class="${fm?'on':''}" data-act="flipmode" data-v="1">🃏 ${T('Flip cards — practise','Cartes à retourner — s’entraîner')}</button><button class="${fm?'':'on'}" data-act="flipmode" data-v="0">👁 ${T('Show all','Tout afficher')}</button></div>
+ ${fm?`<p class="small muted" style="margin:0 0 10px">${T('Read each word aloud on your own, then tap 💡 Hint to check the pronunciation.','Lisez chaque mot à voix haute tout seul, puis touchez 💡 Indice pour vérifier la prononciation.')} <b>✓ ${known}/${L.words.length}</b> ${T('mastered','maîtrisés')}${known?` · <button class="linkb" data-act="flipreset" data-i="${L.id}">${T('reset','réinitialiser')}</button>`:''}</p>
+ <div class="flipgrid" dir="${S.settings.order}">${L.words.map((w,k)=>flipCard(L,w,k,F[L.id+'-'+k])).join('')}</div>`:`${pronKey()}<div class="chips" dir="${S.settings.order}">${L.words.map((w,j)=>`<button class="chip${S.settings.pron==='letter'?' lm':''}" data-tk="w${j}" data-act="lword" data-i="${L.id}" data-w="${j}"><i class="wn">${j+1}</i>${S.settings.pron==='letter'?letterRow(w[0]):`<span class="car" lang="ar">${w[0]}</span>${S.settings.tr?`<span class="ctr">${w[1]}</span>`:''}`}${S.settings.lang!=='fr'?`<span class="cm">${w[2]}</span>`:''}${S.settings.lang!=='en'?`<span class="cm fr">${w[3]}</span>`:''}${w[4]?'<i class="dot"></i>':''}</button>`).join('')}`}</div>`}
  const rd=Math.min(b.reads,L.target);
  h+=`<div class="card"><h3>${T('Your practice','Votre entraînement')}</h3>
  <div class="row" style="justify-content:space-between"><span class="small">${T('Read the whole lesson aloud','Lire toute la leçon à voix haute')}: <b>${rd}/${L.target}</b></span><button class="btn pri sm" data-act="readplus" data-i="${L.id}">+1 ${T('read','lecture')}</button></div>
@@ -2354,6 +2375,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  case 'sitesay':{const st=MK.find(x=>x.id===SITE.id);if(st&&st.ph)speak(st.ph.ar);break}
  case 'siteverse':playItems([{url:ayUrl(+d.s,+d.a)}]);break;
  case 'sitedone':siteDone()[SITE.id]=1;save();toast('✓ '+T('Site learned','Lieu appris'));render();break;
+ case 'flipmode':S.settings.flip=d.v==='1';save();render();break;
+ case 'flip':{const c=document.getElementById(`fc-${d.i}-${d.w}`);if(c){c.classList.add('on');const L=BOOK.find(x=>x.id===+d.i);if(L&&S.settings.autoplayFlip!==false)setTimeout(()=>speak(L.words[+d.w][0]),350)}break}
+ case 'fknow':{const k=d.i+'-'+d.w;S.flip=S.flip||{};if(d.v==='1'){S.flip[k]=1;toast('✓ '+T('Well done!','Bravo !'))}else delete S.flip[k];save();const y=scrollY;render();scrollTo(0,y);break}
+ case 'flipreset':{const L=BOOK.find(x=>x.id===+d.i);S.flip=S.flip||{};L.words.forEach((w,k)=>delete S.flip[L.id+'-'+k]);save();const y=scrollY;render();scrollTo(0,y);break}
  case 'teach':startTeacher(+d.i,d.p);break;
  case 'tchplay':if(TCH){TCH.paused=!TCH.paused;if(TCH.paused){clearTimeout(TCH.timer);tchTok++;try{speechSynthesis.cancel()}catch(e){}if(AB){try{AB.stopSpeaking()}catch(e){}}tchBar()}else tchRun()}break;
  case 'tchstop':tchStop(false);break;
