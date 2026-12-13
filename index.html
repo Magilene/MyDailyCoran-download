@@ -227,8 +227,8 @@ label.lbl{font-size:13px;font-weight:600;color:var(--muted)}
 .pglass{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.3)!important;color:#fff!important}
 .qibla .qwrap{display:flex;justify-content:center;margin:4px 0 2px}
 .qibla .qbig{font-size:26px;font-weight:800;color:#b8862e;line-height:1}
-.qibla .qt{fill:var(--ink);font-size:16px;font-weight:700}
-.qibla .qs{fill:var(--muted);font-size:12px;font-weight:600}
+.qibla .qt{fill:#0b2a57;font-size:16px;font-weight:800}
+.qibla .qs{fill:#2f5d9a;font-size:13px;font-weight:700}
 .qibla .qok{color:#0f8a6c;font-weight:700}
 .adhanov{text-align:center}.adhanic{font-size:44px;animation:pulse 2.4s ease-in-out infinite}
 .gfeat{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:18px;padding:16px;margin-bottom:12px;color:#fff;background:linear-gradient(135deg,#0f6b5c,#173f6a);box-shadow:0 8px 22px rgba(15,107,92,.3);font-size:15px}
@@ -892,13 +892,13 @@ function updateQiblaNeedle(){const dial=document.getElementById('qdial');
  dial.setAttribute('transform',`rotate(${(-(QB.h||0)).toFixed(1)})`);
  const m=qiblaMsg(brg),el=document.getElementById('qmsg');if(el){el.className='small '+m.c;el.textContent=m.t}}
 function qiblaCard(){const P=S.prayer;if(!P)return '';const {brg,km}=qiblaInfo(P);const h=QB.h||0;
- const btn=QB.on?'':`<button class="btn sm pri" data-act="qiblaon">📱 ${T('Use phone compass','Utiliser la boussole du téléphone')}</button>`;
+ const btn=QB.on?'':`<button class="btn sm pri" data-act="qiblaon">▶ ${T('Start compass','Démarrer la boussole')}</button>`;
  const m=qiblaMsg(brg);
  return `<div class="card qibla">
  <div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><div><h3 style="margin:0">🧭 ${T('Qibla direction','Direction de la qibla')} <span lang="ar" dir="rtl" style="font-weight:400">القبلة</span></h3><div class="small muted">📍 ${P.name}</div></div><div class="qbig">${Math.round(brg)}°</div></div>
  <div class="qwrap"><svg viewBox="-140 -140 280 280" width="240" height="240" role="img" aria-label="${T('Qibla compass','Boussole de la qibla')}">
-  <circle r="104" fill="none" stroke="var(--line)" stroke-width="2"/>
-  <circle r="70" fill="none" stroke="var(--line)" stroke-dasharray="3 5"/>
+  <circle r="104" fill="#0b2a57" stroke="#2f5d9a" stroke-width="3"/>
+  <circle r="70" fill="none" stroke="#2f5d9a" stroke-width="1.5" stroke-dasharray="3 5"/>
   <g id="qdial" transform="rotate(${(-h).toFixed(1)})">
    <text class="qt" x="0" y="-112" text-anchor="middle">N</text>
    <text class="qs" x="0" y="126" text-anchor="middle">S</text>
@@ -1534,7 +1534,7 @@ function ntfSettingsHTML(){const N=ntf(),a=adhanCache();const seg=(act,opts,val)
  ${N.sound==='adhan'?`<p class="small muted" style="margin:0 0 6px">${a?`🕌 ${T('Adhan recording','Enregistrement de l’adhan')}: <a href="${a.page}" target="_blank" rel="noopener">${a.name}</a> · ${a.artist||'Wikimedia Commons'} · ${a.lic}`:T('The adhan recording loads from Wikimedia Commons when you are online; until then a gentle chime is used.','L’enregistrement de l’adhan se charge depuis Wikimedia Commons quand vous êtes en ligne ; en attendant, un carillon doux est utilisé.')}</p>`:''}
  ${exact}<p class="small muted" style="margin:0 0 14px">${AB?T('Alerts ring at each prayer time even when the app is closed (next 7 days, refreshed whenever you open the app).','Les alertes sonnent à chaque prière même quand l’application est fermée (7 prochains jours, mis à jour à chaque ouverture).'):T('On iPhone and in a browser, the call plays while My Daily Coran is open. For alerts when it is closed, use the Android app.','Sur iPhone et dans un navigateur, l’appel se fait quand My Daily Coran est ouvert. Pour des alertes application fermée, utilisez l’application Android.')}</p>`:''}`}
 
-const APP_VERSION='1.0.24'.indexOf('__')===0?'dev':'1.0.24';
+const APP_VERSION='1.0.25'.indexOf('__')===0?'dev':'1.0.25';
 /* ================= NEW MUSLIM GUIDE ================= */
 let GD={t:null,p:'Fajr',q:null};
 function gd(){if(!S.guide)S.guide={done:{}};return S.guide}
