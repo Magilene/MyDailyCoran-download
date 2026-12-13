@@ -225,6 +225,11 @@ label.lbl{font-size:13px;font-weight:600;color:var(--muted)}
 .card.pray .pcell.on{background:linear-gradient(160deg,#f2d28a,#d9a94a);border-color:#f2d28a;color:#2a1e06;box-shadow:0 4px 14px rgba(217,169,74,.45)}
 .card.pray .pcell.on small,.card.pray .pcell.on .par{color:#4a3510}
 .pglass{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.3)!important;color:#fff!important}
+.qibla .qwrap{display:flex;justify-content:center;margin:4px 0 2px}
+.qibla .qbig{font-size:26px;font-weight:800;color:#b8862e;line-height:1}
+.qibla .qt{fill:var(--ink);font-size:16px;font-weight:700}
+.qibla .qs{fill:var(--muted);font-size:12px;font-weight:600}
+.qibla .qok{color:#0f8a6c;font-weight:700}
 .adhanov{text-align:center}.adhanic{font-size:44px;animation:pulse 2.4s ease-in-out infinite}
 .gfeat{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:18px;padding:16px;margin-bottom:12px;color:#fff;background:linear-gradient(135deg,#0f6b5c,#173f6a);box-shadow:0 8px 22px rgba(15,107,92,.3);font-size:15px}
 .gfeat small{opacity:.85}
@@ -852,6 +857,61 @@ function prayerCard(){const P=S.prayer;
  <div class="pnext" id="pnext">${T('Next','Prochaine')}: <b>${TL(PNAMES[r.next])}</b> ${T('in','dans')} <b>${cd}</b></div>
  <div class="pgrid">${Object.keys(r.pt).map(k=>`<div class="pcell ${k===r.next?'on':''} ${k==='Sunrise'?'sr':''}"><span class="par">${PNAMES[k][2]}</span><b>${fmtH(r.pt[k])}</b><small>${TL(PNAMES[k])}</small></div>`).join('')}</div>
  <div class="small muted" style="margin-top:8px">${(PT_METHODS[P.method]||{}).n} · Asr ${P.asr===2?'Hanafi':T('standard','standard')} · ${P.tz}</div></div>`}
+/* ================= QIBLA COMPASS ================= */
+const KAABA=[21.422487,39.826206];
+const QB={on:false,h:null,nocompass:false};
+function qiblaInfo(P){const r=x=>x*Math.PI/180,dg=x=>x*180/Math.PI;const la=r(P.lat),ka=r(KAABA[0]),dl=r(KAABA[1]-P.lon);
+ const brg=(dg(Math.atan2(Math.sin(dl)*Math.cos(ka),Math.cos(la)*Math.sin(ka)-Math.sin(la)*Math.cos(ka)*Math.cos(dl)))+360)%360;
+ const a=Math.sin((ka-la)/2)**2+Math.cos(la)*Math.cos(ka)*Math.sin(dl/2)**2;
+ return{brg,km:2*6371*Math.asin(Math.sqrt(a))}}
+function qiblaHandler(e){const abs=e.type==='deviceorientationabsolute'||e.absolute===true;let h=null;
+ if(typeof e.webkitCompassHeading==='number'&&e.webkitCompassHeading>=0)h=e.webkitCompassHeading;
+ else if(abs&&e.alpha!=null)h=(360-e.alpha)%360;
+ if(h==null)return;
+ QB.h=QB.h==null?h:(QB.h+(((h-QB.h)%360+540)%360-180)*0.25+360)%360;
+ updateQiblaNeedle()}
+function qiblaDetach(){window.removeEventListener('deviceorientationabsolute',qiblaHandler);window.removeEventListener('deviceorientation',qiblaHandler);QB.on=false;QB.h=null}
+function qiblaGo(){if(QB.on)return;QB.on=true;QB.nocompass=false;
+ window.addEventListener('deviceorientationabsolute',qiblaHandler);window.addEventListener('deviceorientation',qiblaHandler);
+ setTimeout(()=>{if(QB.on&&QB.h==null){QB.nocompass=true;render()}},2500);
+ render()}
+function qiblaStart(){
+ if(typeof DeviceOrientationEvent==='undefined'){toast(T('No compass on this device','Pas de boussole sur cet appareil'));QB.nocompass=true;render();return}
+ const ask=DeviceOrientationEvent.requestPermission;
+ if(typeof ask==='function'){ask.call(DeviceOrientationEvent).then(st=>{if(st==='granted')qiblaGo();else{toast(T('Motion access was refused. Allow it in Settings → Safari → Motion & Orientation.','Accès au mouvement refusé. Autorisez-le dans Réglages → Safari → Mouvement et orientation.'));render()}}).catch(()=>{toast(T('Compass not available','Boussole indisponible'));QB.nocompass=true;render()})}
+ else qiblaGo()}
+function qiblaMsg(brg){const h=QB.h;
+ if(h==null){const wait=QB.on&&!QB.nocompass;return{c:'muted',t:wait?T('Waiting for the compass…','En attente de la boussole…'):T(`No compass in use. Face North, then turn ${Math.round(brg)}° clockwise to face the Qibla.`,`Sans boussole : face au Nord, puis tournez de ${Math.round(brg)}° dans le sens horaire vers la qibla.`)}}
+ const d=((brg-h+540)%360)-180;
+ if(Math.abs(d)<=4)return{c:'qok',t:T('✓ You are facing the Qibla','✓ Vous faites face à la qibla')};
+ const n=Math.round(Math.abs(d));
+ return{c:'muted',t:d>0?T(`Turn ${n}° right to face the Qibla`,`Tournez de ${n}° à droite vers la qibla`):T(`Turn ${n}° left to face the Qibla`,`Tournez de ${n}° à gauche vers la qibla`)}}
+function updateQiblaNeedle(){const dial=document.getElementById('qdial');
+ if(!dial){if(QB.on)qiblaDetach();return}
+ const P=S.prayer;if(!P)return;const {brg}=qiblaInfo(P);
+ dial.setAttribute('transform',`rotate(${(-(QB.h||0)).toFixed(1)})`);
+ const m=qiblaMsg(brg),el=document.getElementById('qmsg');if(el){el.className='small '+m.c;el.textContent=m.t}}
+function qiblaCard(){const P=S.prayer;if(!P)return '';const {brg,km}=qiblaInfo(P);const h=QB.h||0;
+ const btn=QB.on?'':`<button class="btn sm pri" data-act="qiblaon">📱 ${T('Use phone compass','Utiliser la boussole du téléphone')}</button>`;
+ const m=qiblaMsg(brg);
+ return `<div class="card qibla">
+ <div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><div><h3 style="margin:0">🧭 ${T('Qibla direction','Direction de la qibla')} <span lang="ar" dir="rtl" style="font-weight:400">القبلة</span></h3><div class="small muted">📍 ${P.name}</div></div><div class="qbig">${Math.round(brg)}°</div></div>
+ <div class="qwrap"><svg viewBox="-140 -140 280 280" width="240" height="240" role="img" aria-label="${T('Qibla compass','Boussole de la qibla')}">
+  <circle r="104" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <circle r="70" fill="none" stroke="var(--line)" stroke-dasharray="3 5"/>
+  <g id="qdial" transform="rotate(${(-h).toFixed(1)})">
+   <text class="qt" x="0" y="-112" text-anchor="middle">N</text>
+   <text class="qs" x="0" y="126" text-anchor="middle">S</text>
+   <text class="qs" x="118" y="5" text-anchor="middle">E</text>
+   <text class="qs" x="-118" y="5" text-anchor="middle">W</text>
+   <g transform="rotate(${brg.toFixed(1)})">
+    <line x1="0" y1="-18" x2="0" y2="-70" stroke="#c9a24a" stroke-width="3" stroke-linecap="round"/>
+    <rect x="-11" y="-98" width="22" height="22" rx="3" fill="#111" stroke="#c9a24a" stroke-width="2.5"/>
+   </g>
+  </g></svg></div>
+ <div id="qmsg" class="small ${m.c}" style="text-align:center;min-height:20px">${m.t}</div>
+ <div class="row" style="justify-content:center;margin-top:6px">${btn}</div>
+ <p class="small muted" style="text-align:center;margin:6px 0 0">${Math.round(km).toLocaleString()} km ${T('to the Kaʿbah','jusqu’à la Kaʿba')} · ${T('Hold your phone flat; the black gold-edged box is the Kaʿbah.','Tenez le téléphone à plat ; le carré noir bordé d’or est la Kaʿba.')}</p></div>`}
 let prayDraft=null;
 function openPraySetup(mode){const P=S.prayer||{};prayDraft=prayDraft||{mode:'region',ci:0,ki:0,ri:0,xi:0,method:P.manual||'',asr:P.asr||1,cc:'us',zip:''};if(mode)prayDraft.mode=mode;const D=prayDraft;
  const segB=(m,l)=>`<button class="${D.mode===m?'on':''}" data-act="praymode" data-m="${m}">${l}</button>`;
@@ -1474,7 +1534,7 @@ function ntfSettingsHTML(){const N=ntf(),a=adhanCache();const seg=(act,opts,val)
  ${N.sound==='adhan'?`<p class="small muted" style="margin:0 0 6px">${a?`🕌 ${T('Adhan recording','Enregistrement de l’adhan')}: <a href="${a.page}" target="_blank" rel="noopener">${a.name}</a> · ${a.artist||'Wikimedia Commons'} · ${a.lic}`:T('The adhan recording loads from Wikimedia Commons when you are online; until then a gentle chime is used.','L’enregistrement de l’adhan se charge depuis Wikimedia Commons quand vous êtes en ligne ; en attendant, un carillon doux est utilisé.')}</p>`:''}
  ${exact}<p class="small muted" style="margin:0 0 14px">${AB?T('Alerts ring at each prayer time even when the app is closed (next 7 days, refreshed whenever you open the app).','Les alertes sonnent à chaque prière même quand l’application est fermée (7 prochains jours, mis à jour à chaque ouverture).'):T('On iPhone and in a browser, the call plays while My Daily Coran is open. For alerts when it is closed, use the Android app.','Sur iPhone et dans un navigateur, l’appel se fait quand My Daily Coran est ouvert. Pour des alertes application fermée, utilisez l’application Android.')}</p>`:''}`}
 
-const APP_VERSION='1.0.23'.indexOf('__')===0?'dev':'1.0.23';
+const APP_VERSION='1.0.24'.indexOf('__')===0?'dev':'1.0.24';
 /* ================= NEW MUSLIM GUIDE ================= */
 let GD={t:null,p:'Fajr',q:null};
 function gd(){if(!S.guide)S.guide={done:{}};return S.guide}
@@ -2066,7 +2126,7 @@ function vToday(){
   <p class="arline" dir="rtl" lang="ar" style="font-size:26px">${a.w.map(w=>w[0]).join(' ')}</p>${meanHTML(a.en,a.fr)}
   <div class="row" style="margin-top:10px"><button class="btn pri" data-act="open" data-s="${nx.s}" data-a="${nx.a}">📖 ${T('Open lesson','Ouvrir la leçon')}</button><button class="btn" data-act="play" data-s="${nx.s}" data-a="${nx.a}">▶ ${T('Listen','Écouter')}</button></div></div>`}
  else cont=`<div class="card"><h3>🎉 ${T('All verses mastered!','Tous les versets maîtrisés !')}</h3><p class="muted">${T('Keep them fresh with a daily quiz and a full recitation.','Entretenez-les avec un quiz quotidien et une récitation complète.')}</p></div>`;
- return `${installCard()}${inspCard(greet)}${prayerCard()}<div class="card hero"><div class="row" style="flex-wrap:nowrap;gap:16px">${ring(mn,g,84)}<div><div style="font-size:19px;font-weight:700">${T('Today’s goal','Objectif du jour')}</div>
+ return `${installCard()}${inspCard(greet)}${prayerCard()}${qiblaCard()}<div class="card hero"><div class="row" style="flex-wrap:nowrap;gap:16px">${ring(mn,g,84)}<div><div style="font-size:19px;font-weight:700">${T('Today’s goal','Objectif du jour')}</div>
   <div class="muted small" style="margin-top:4px">${mn>=g?T('Daily goal reached — beautiful work.','Objectif du jour atteint — très beau travail.'):T(`${g-mn} min to today’s goal`,`${g-mn} min avant l’objectif du jour`)}</div>
   <div class="muted small" style="margin-top:2px">🔥 ${st} ${T('day streak','jours de suite')} · ⭐ ${day().xp} XP ${T('today',"aujourd’hui")}</div></div></div></div>
   ${methodCard()}
@@ -2344,6 +2404,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  case 'tnames':tsS().sayNames=d.v==='1';save();render();break;
  case 'ntfon':enableNotifications(d.v==='1').then(()=>openSettings());break;
  case 'ntfquick':enableNotifications(!ntf().on);break;
+ case 'qiblaon':qiblaStart();break;
  case 'ntfsound':ntf().sound=d.v;save();if(d.v==='adhan')resolveAdhan().then(()=>{syncAdhan();openSettings()});else syncAdhan();openSettings();break;
  case 'ntfp':{const N=ntf();N.p[d.k]=N.p[d.k]?0:1;save();syncAdhan();openSettings();break}
  case 'ntfpreview':playAdhanSound(ntf().sound==='silent'?'chime':ntf().sound);break;
