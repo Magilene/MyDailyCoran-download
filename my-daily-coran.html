@@ -891,24 +891,33 @@ function updateQiblaNeedle(){const dial=document.getElementById('qdial');
  const P=S.prayer;if(!P)return;const {brg}=qiblaInfo(P);
  dial.setAttribute('transform',`rotate(${(-(QB.h||0)).toFixed(1)})`);
  const m=qiblaMsg(brg),el=document.getElementById('qmsg');if(el){el.className='small '+m.c;el.textContent=m.t}}
+function qiblaRose(h,brg){
+ const at=(a,r)=>[(r*Math.sin(a*Math.PI/180)).toFixed(2),(-r*Math.cos(a*Math.PI/180)).toFixed(2)];
+ let ticks='';
+ for(let d=0;d<360;d+=5){const big=d%30===0,mid=d%15===0,L=big?13:mid?9:5;const [x1,y1]=at(d,104),[x2,y2]=at(d,104-L);
+  ticks+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${big?'#ffffff':'#8fb0dc'}" stroke-width="${big?1.8:1}"/>`}
+ let labels='';
+ const cards=[['N',0,'#ff6b5e',19,800],['NE',45,'#cfe0f5',10,600],['E',90,'#ffffff',17,800],['SE',135,'#cfe0f5',10,600],['S',180,'#ffffff',17,800],['SW',225,'#cfe0f5',10,600],['W',270,'#ffffff',17,800],['NW',315,'#cfe0f5',10,600]];
+ for(const [t,a,c,fs,fw] of cards){const [x,y]=at(a,a%90===0?80:76);labels+=`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" fill="${c}" font-size="${fs}" font-weight="${fw}">${t}</text>`}
+ for(const a of [30,60,120,150,210,240,300,330]){const [x,y]=at(a,80);labels+=`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" fill="#cfe0f5" font-size="9">${a}</text>`}
+ return `<circle r="120" fill="#c9a24a"/><circle r="114" fill="#0a1a33"/>
+ <g id="qdial" transform="rotate(${(-h).toFixed(1)})">
+  <circle r="104" fill="#0b2a57"/>
+  <circle r="66" fill="none" stroke="#2f5d9a" stroke-width="1.2"/>
+  ${ticks}${labels}
+  <g transform="rotate(${brg.toFixed(1)})">
+   <line x1="0" y1="-14" x2="0" y2="-48" stroke="#c9a24a" stroke-width="3" stroke-linecap="round"/>
+   <rect x="-8" y="-64" width="16" height="16" rx="2" fill="#111" stroke="#c9a24a" stroke-width="2"/>
+  </g>
+ </g>
+ <polygon points="0,-104 -7,-119 7,-119" fill="#ffd36b" stroke="#7a5a12" stroke-width="1"/>
+ <circle r="6" fill="#c9a24a" stroke="#0a1a33" stroke-width="1.5"/>`}
 function qiblaCard(){const P=S.prayer;if(!P)return '';const {brg,km}=qiblaInfo(P);const h=QB.h||0;
  const btn=QB.on?'':`<button class="btn sm pri" data-act="qiblaon">▶ ${T('Start compass','Démarrer la boussole')}</button>`;
  const m=qiblaMsg(brg);
  return `<div class="card qibla">
  <div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><div><h3 style="margin:0">🧭 ${T('Qibla direction','Direction de la qibla')} <span lang="ar" dir="rtl" style="font-weight:400">القبلة</span></h3><div class="small muted">📍 ${P.name}</div></div><div class="qbig">${Math.round(brg)}°</div></div>
- <div class="qwrap"><svg viewBox="-140 -140 280 280" width="240" height="240" role="img" aria-label="${T('Qibla compass','Boussole de la qibla')}">
-  <circle r="104" fill="#0b2a57" stroke="#2f5d9a" stroke-width="3"/>
-  <circle r="70" fill="none" stroke="#2f5d9a" stroke-width="1.5" stroke-dasharray="3 5"/>
-  <g id="qdial" transform="rotate(${(-h).toFixed(1)})">
-   <text class="qt" x="0" y="-112" text-anchor="middle">N</text>
-   <text class="qs" x="0" y="126" text-anchor="middle">S</text>
-   <text class="qs" x="118" y="5" text-anchor="middle">E</text>
-   <text class="qs" x="-118" y="5" text-anchor="middle">W</text>
-   <g transform="rotate(${brg.toFixed(1)})">
-    <line x1="0" y1="-18" x2="0" y2="-70" stroke="#c9a24a" stroke-width="3" stroke-linecap="round"/>
-    <rect x="-11" y="-98" width="22" height="22" rx="3" fill="#111" stroke="#c9a24a" stroke-width="2.5"/>
-   </g>
-  </g></svg></div>
+ <div class="qwrap"><svg viewBox="-140 -140 280 280" width="240" height="240" role="img" aria-label="${T('Qibla compass','Boussole de la qibla')}">${qiblaRose(h,brg)}</svg></div>
  <div id="qmsg" class="small ${m.c}" style="text-align:center;min-height:20px">${m.t}</div>
  <div class="row" style="justify-content:center;margin-top:6px">${btn}</div>
  <p class="small muted" style="text-align:center;margin:6px 0 0">${Math.round(km).toLocaleString()} km ${T('to the Kaʿbah','jusqu’à la Kaʿba')} · ${T('Hold your phone flat; the black gold-edged box is the Kaʿbah.','Tenez le téléphone à plat ; le carré noir bordé d’or est la Kaʿba.')}</p></div>`}
@@ -1534,7 +1543,7 @@ function ntfSettingsHTML(){const N=ntf(),a=adhanCache();const seg=(act,opts,val)
  ${N.sound==='adhan'?`<p class="small muted" style="margin:0 0 6px">${a?`🕌 ${T('Adhan recording','Enregistrement de l’adhan')}: <a href="${a.page}" target="_blank" rel="noopener">${a.name}</a> · ${a.artist||'Wikimedia Commons'} · ${a.lic}`:T('The adhan recording loads from Wikimedia Commons when you are online; until then a gentle chime is used.','L’enregistrement de l’adhan se charge depuis Wikimedia Commons quand vous êtes en ligne ; en attendant, un carillon doux est utilisé.')}</p>`:''}
  ${exact}<p class="small muted" style="margin:0 0 14px">${AB?T('Alerts ring at each prayer time even when the app is closed (next 7 days, refreshed whenever you open the app).','Les alertes sonnent à chaque prière même quand l’application est fermée (7 prochains jours, mis à jour à chaque ouverture).'):T('On iPhone and in a browser, the call plays while My Daily Coran is open. For alerts when it is closed, use the Android app.','Sur iPhone et dans un navigateur, l’appel se fait quand My Daily Coran est ouvert. Pour des alertes application fermée, utilisez l’application Android.')}</p>`:''}`}
 
-const APP_VERSION='1.0.25'.indexOf('__')===0?'dev':'1.0.25';
+const APP_VERSION='1.0.26'.indexOf('__')===0?'dev':'1.0.26';
 /* ================= NEW MUSLIM GUIDE ================= */
 let GD={t:null,p:'Fajr',q:null};
 function gd(){if(!S.guide)S.guide={done:{}};return S.guide}
