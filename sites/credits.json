@@ -79,16 +79,6 @@
   "w": 2592,
   "h": 1944
  },
- "tanim": {
-  "file": "sites/tanim.jpg",
-  "small": "sites/tanim-s.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Masjid_Aisha_(1).jpg",
-  "artist": "Imam Khairul Annas",
-  "lic": "CC BY-SA 4.0",
-  "name": "Masjid Aisha (1).jpg",
-  "w": 3264,
-  "h": 2448
- },
  "mina": {
   "file": "sites/mina.jpg",
   "small": "sites/mina-s.jpg",
@@ -128,16 +118,6 @@
   "name": "Jamaraat Bridge 2.jpg",
   "w": 4537,
   "h": 3025
- },
- "hira": {
-  "file": "sites/hira.jpg",
-  "small": "sites/hira-s.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Jabal_al-Nour_And_cave_Hira.jpg",
-  "artist": "Sadath i",
-  "lic": "CC BY-SA 4.0",
-  "name": "Jabal al-Nour And cave Hira.jpg",
-  "w": 1600,
-  "h": 1066
  },
  "thawr": {
   "file": "sites/thawr.jpg",
